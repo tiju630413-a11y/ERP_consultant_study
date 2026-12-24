@@ -32,12 +32,19 @@ from sources8 import S8
 from cards8 import CATS8, NEW8, ABBR8
 from start8 import SAPB, ECC, ITB, COVER, COOPS
 from quiz8 import ORDER8, MCQ8, PAIRS8, WHY8, CASES8
-S.update(S6); S.update(S7); S.update(S8)
+from sources9 import S9
+from whys9 import WG, WHYS, TG9, TROUBLES9, TR_UPD, CODES9
+from quiz9 import WHY9, MCQ9, CASES9
+S.update(S6); S.update(S7); S.update(S8); S.update(S9)
+TG = TG + TG9
+for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
+TROUBLES = TROUBLES + TROUBLES9
+CODES = CODES + CODES9
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]] + CATS7
 CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8
-CASES = CASES + CASES7 + CASES8
+CASES = CASES + CASES7 + CASES8 + CASES9
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -80,8 +87,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8
-WHY = WHY + WHY5 + WHY7 + WHY8
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8
+WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -252,6 +259,16 @@ for t in TROUBLES:
     if t['g'] not in TG or t['k'] not in KS or not (t['cause'] and t['check'] and t['fix']): err.append(('trouble', t['id']))
     err += [('tcard', t['id'], x) for x in t['cards'] if x not in ids]
     err += [('tsrc', t['id'], x) for x in t['src'] if x not in S]
+ANM = set(AREA['names'])
+WIDS = [w['id'] for w in WHYS]
+if len(WIDS) != len(set(WIDS)): err.append(('dup why',))
+for t in TROUBLES:
+    err += [('twhy', t['id'], x) for x in t.get('why', []) if x not in WIDS] + [('twho', t['id'], x) for x in t.get('who', []) if x not in ANM]
+    if 'who' not in t: err.append(('nowho', t['id']))
+TIDS = {t['id'] for t in TROUBLES}
+for w in WHYS:
+    if w['g'] not in WG or not w['sec'] or any(sc[1] not in KS or not sc[2] for sc in w['sec']) or w.get('fig') not in (None, 'mmpv', 'price', 'recon'): err.append(('why', w['id']))
+    err += [('wcard', w['id'], x) for x in w['cards'] if x not in ids] + [('wsrc', w['id'], x) for x in w['src'] if x not in S] + [('wtr', w['id'], x) for x in w['tr'] if x not in TIDS]
 for a in ASIS:
     err += [('acard', x) for x in a['cards'] if x not in ids] + [('asrc', x) for x in a['src'] if x not in S]
     if a['k'] not in KS: err.append(('ak', a['t']))
@@ -292,7 +309,7 @@ for c in CONFIG:
     err += [('ccard', c[0], x) for x in c[6] if x not in ids] + [('csrc', c[0], x) for x in c[8] if x not in S]
     if c[7] not in KSET: err.append(('ck', c[0]))
 if len({c[0] for c in CONFIG}) != len(CONFIG): err.append(('dup config',))
-fids = [x['id'] for x in FORMS + TROUBLES] + [w['id'] for w in WHY]
+fids = [x['id'] for x in FORMS + TROUBLES] + [w['id'] for w in WHY] + WIDS
 if len(fids) != len(set(fids)) or set(fids) & (ids | set(qids)): err.append(('field ids',))
 # ---- はじめの一歩・ケース ----
 sid = lambda tag, a: [(tag, x) for x in a if x and x not in S]
@@ -361,8 +378,8 @@ if [r[0] for r in COVER] != [r[0] for r in TECH['stack']] or any(set(r[1]) != se
 if len(COOPS) != len(AREA['coop']) or any(len(COOPS[i]) != len(AREA['coop'][i][1]) for i in range(len(COOPS))): err.append(('coops',))
 cid = [c['id'] for c in CASES]
 if len(cid) != len(set(cid)) or set(cid) & (ids | set(qids) | set(fids)): err.append(('case ids',))
-used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2"'
-unused = [k for k in list(S6) + list(S7) + list(S8) if '"' + k + '"' not in used]
+used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -407,7 +424,7 @@ now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
             ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
-            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
+            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
             start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
