@@ -12,9 +12,14 @@ from quiz2 import ORDER2, MCQ2, PAIRS2
 from cards3 import CATS3, NEW3, PATCH3
 from flows3 import IND, LAWV, TRACE3, TRACE_NAMES, TABLE_NAMES3, COURSE, ABBR
 from quiz3 import ORDER3, MCQ3, PAIRS3
+from cards4 import NEW4
+from field import FG, FORMS, TG, TROUBLES, ASIS, ASIS_NOTE, JARGON, ENJP
+from quiz4 import WHY
 import re
-CATS = CATS3
-CARDS = CARDS + NEW + NEW3
+CATS = CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:]
+CARDS = CARDS + NEW + NEW3 + NEW4
+COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
+  cards=[c['id'] for c in NEW4])]
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -81,13 +86,22 @@ for c in CARDS:
         if s in ('定期請求', 'マイルストーン請求'): continue
         print('UNPARSED CODE', c['id'], s)
 gadd('特殊在庫 O', '区分・カテゴリ', '外注先在庫（外注先に渡した構成品）', 'subcon')
+for t, m, cd in [('PURCHASE_ORDER', '購買発注の出力タイプ（新しい出力管理）', 'po'), ('GOODS_RECEIPT_PO_SLIP', '入庫票の出力タイプ（新しい出力管理）', 'matdoc'),
+  ('BA00', '受注確認の出力タイプ（従来の方式）', 'so'), ('LD00', '出荷伝票の出力タイプ（従来の方式）', 'dlv'), ('EK00', 'ピッキングリストの出力タイプ（従来の方式）', 'pick'),
+  ('WE01', '入庫票の出力タイプ（従来の方式・版1）', 'matdoc'), ('WE02', '入庫票の出力タイプ（従来の方式・版2）', 'matdoc'), ('WE03', '入庫票の出力タイプ（従来の方式・まとめて）', 'matdoc'),
+  ('WA01', '出庫票の出力タイプ（従来の方式・版1）', 'matdoc'), ('WA02', '出庫票の出力タイプ（従来の方式・版2）', 'matdoc'), ('WA03', '出庫票の出力タイプ（従来の方式・まとめて）', 'matdoc')]:
+    gadd(t, '出力タイプ', m, cd)
+for t, m, cd in [('F110', '自動支払', 'pay'), ('F.17', '得意先の残高確認（従来の画面）', 'openitem'), ('CO04N', '製造指図の印刷', 'prodord'), ('MMPV', '在庫管理の期間を進める', 'getsuji'),
+  ('OB52', '会計の転記期間の開け閉め', 'getsuji'), ('MB5S', 'GR/IR の残高の一覧', 'grir'), ('MRBR', '支払ブロックの解除', 'block'), ('VKM1', '与信でブロックされた販売伝票', 'credit'),
+  ('VF04', '請求の対象の一覧', 'bill'), ('SU53', '権限チェックの結果を見る', 'it_acl'), ('AFAB', '減価償却の転記（従来の画面）', 'genka')]:
+    gadd(t, 'トランザクション', m, cd)
 TCARD = {'EBAN': 'pr', 'EKKO': 'po', 'EKPO': 'po', 'EKBE': 'po', 'MATDOC': 'matdoc', 'ACDOCA': 'it_acdoca', 'BKPF': 'acdoc', 'BSEG': 'acdoc', 'RBKP': 'iv', 'RSEG': 'iv',
   'VBAK': 'so', 'VBAP': 'so', 'PRCD_ELEMENTS': 'cond', 'LIKP': 'dlv', 'LIPS': 'dlv', 'VBRK': 'bill', 'VBRP': 'bill', 'VBFA': 'docflow', 'AFKO': 'prodord', 'AFPO': 'prodord',
   'RESB': 'prodord', 'AFRU': 'confirm', 'CDHDR': 'law_itgc', 'CDPOS': 'law_itgc', 'BUT000': 'bp', 'KNA1': 'bp', 'LFA1': 'bp'}
 for t, n in TABLE_NAMES.items(): gadd(t, 'テーブル', n, TCARD.get(t, 'it_tables'))
 for c in CARDS:
     for t in c.get('tables', []): gadd(t[0], 'テーブル', t[1], TCARD.get(t[0], c['id']))
-GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '区分・カテゴリ', '設定', 'ABAP の命令'].index(g[1]), g[0]))
+GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '出力タイプ', '区分・カテゴリ', '設定', 'ABAP の命令'].index(g[1]), g[0]))
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = '2026-12-24'
@@ -157,13 +171,38 @@ if miss: err.append(('course miss', miss))
 err += [('gloss', g[0]) for g in GLOSS if g[3] not in ids]
 for on in ORDER_NOTE.values():
     err += [('on', x) for x in on['src'] if x not in S]
+KS = ('k1', 'k2', 'k3', 'k4', 'k5')
+for f in FORMS:
+    if f['card'] not in ids: err.append(('form card', f['id']))
+    err += [('fsrc', f['id'], x) for x in f['src'] if x not in S]
+    if f['g'] not in FG or f['law'][1] not in KS or f['sap'][1] not in KS: err.append(('form', f['id']))
+    sm = f['sample']
+    if any(len(r) != len(sm['cols']) for r in sm['rows']): err.append(('sample', f['id']))
+for t in TROUBLES:
+    if t['g'] not in TG or t['k'] not in KS or not (t['cause'] and t['check'] and t['fix']): err.append(('trouble', t['id']))
+    err += [('tcard', t['id'], x) for x in t['cards'] if x not in ids]
+    err += [('tsrc', t['id'], x) for x in t['src'] if x not in S]
+for a in ASIS:
+    err += [('acard', x) for x in a['cards'] if x not in ids] + [('asrc', x) for x in a['src'] if x not in S]
+    if a['k'] not in KS: err.append(('ak', a['t']))
+for n in ASIS_NOTE:
+    err += [('ansrc', x) for x in n[3] if x not in S]
+err += [('jargon', j[0]) for j in JARGON if j[3] not in ids]
+err += [('enjp', e[0]) for e in ENJP if e[2] not in ids or e[3] not in S]
+for w in WHY:
+    if w['card'] not in ids or len(set(w['a'])) != 4: err.append(('why', w['id']))
+    err += [('wsrc', w['id'], x) for x in w['src'] if x not in S]
+fids = [x['id'] for x in FORMS + TROUBLES] + [w['id'] for w in WHY]
+if len(fids) != len(set(fids)) or set(fids) & (ids | set(qids)): err.append(('field ids',))
 if err:
     print('ERRORS', err); sys.exit(1)
+EJ = sorted([[c['en'], c['name'], c['jp'], c['id']] for c in CARDS] + [[e[0], e[1], 'L', e[2]] for e in ENJP], key=lambda r: r[0].lower())
 
 now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
-            ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
+            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
@@ -179,4 +218,4 @@ man = {"name": "ERPコンサルタント学習ツール", "short_name": "ERP学�
                  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                  {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 open(os.path.join(OUT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1))
-print('built', ver, len(html), 'bytes;', len(CARDS), 'cards,', len(MCQ), 'mcq,', sum(len(p['s']) for p in PAIRS), 'pair items,', len(ORDER), 'order,', len(GLOSS), 'gloss')
+print('built', ver, len(html), 'bytes;', len(CARDS), 'cards,', len(MCQ), 'mcq,', sum(len(p['s']) for p in PAIRS), 'pair items,', len(ORDER), 'order,', len(GLOSS), 'gloss,', len(FORMS), 'forms,', len(TROUBLES), 'troubles,', len(EJ), 'enjp')
