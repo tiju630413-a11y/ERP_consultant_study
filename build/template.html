@@ -346,6 +346,143 @@ details.sd summary{color:var(--data);cursor:pointer}
 .gen{font-size:calc(12px*var(--z));color:var(--ink2)}
 .cl0{font-size:calc(12.5px*var(--z));color:var(--mut);align-self:center;flex:0 0 auto}
 .pn{display:flex;gap:8px;margin-top:12px}.pn .btn{font-size:calc(13.5px*var(--z));font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl{text-decoration:underline dotted;text-decoration-color:#8fa3c4;text-underline-offset:3px;cursor:pointer}
+.svx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svx>svg{width:calc(100% * var(--z));min-width:100%}
+.svx>.lanesvg{max-width:calc(520px * var(--z))}.svx>.orgsvg{max-width:calc(480px * var(--z))}
+.guide{background:#fff;border:1px solid #b7dcd6;border-radius:12px;padding:10px 12px;margin:2px 0 10px}
+.guide>b{font-size:calc(15px*var(--z))}.guide p{font-size:calc(13.5px*var(--z));color:var(--ink2);margin:2px 0 6px}
+.gstep{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--acc2);border:0;border-radius:10px;padding:8px 10px;margin:5px 0;cursor:pointer}
+.gstep>i{font-style:normal;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:calc(13px*var(--z));display:flex;align-items:center;justify-content:center}
+.gstep b{display:block;font-size:calc(14.5px*var(--z))}.gstep small{display:block;font-size:calc(12px*var(--z));color:var(--ink2)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 4px}
+.prog div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;line-height:1.3}
+.prog b{font-size:calc(18px*var(--z));color:var(--acc)}.prog span{display:block;font-size:calc(11px*var(--z));color:var(--mut)}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}.tiles.t2 .tile{border-color:#b7dcd6;background:#fbfefd}
+.seg.f4{display:grid;grid-template-columns:repeat(4,1fr)}.seg.f4 button{font-size:calc(13px*var(--z));padding:8px 2px;line-height:1.3}
+.shot{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}
+.shh{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}.shh b{font-size:calc(15.5px*var(--z))}
+.mock{position:relative;border:1px solid #c9d1db;border-radius:10px;overflow:hidden;background:#f5f6f7;font-size:calc(12px*var(--z));line-height:1.4;color:#1d2d3e;user-select:none}
+.mock .mn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d1453b;color:#fff;font-style:normal;font-size:11px;font-weight:700;margin-left:4px;flex:0 0 auto;vertical-align:middle;line-height:1}
+.m-shell{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #dde2e7;padding:6px 8px}
+.m-logo{font-size:calc(10px*var(--z));border:1px dashed #9aa6b2;border-radius:4px;padding:1px 5px;color:#5b6b7c}.m-t{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-ic{display:inline-flex;align-items:center}.m-ic svg{width:16px;height:16px;stroke:#3b5168;fill:none;stroke-width:2}
+.m-av{display:inline-flex;align-items:center}.m-av>span{width:22px;height:22px;border-radius:50%;background:#5b738b;color:#fff;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
+.m-tabs{display:flex;align-items:center;gap:12px;background:#fff;padding:5px 10px 0;border-bottom:1px solid #dde2e7;flex-wrap:wrap}
+.m-tabs span{padding-bottom:4px;color:#556b82}.m-tabs span.on{color:#0a6ed1;border-bottom:2px solid #0a6ed1;font-weight:700}
+.m-sec{padding:8px 10px 2px;font-weight:700;color:#3b5168}
+.m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 10px 10px}
+.m-tile{position:relative;background:#fff;border-radius:8px;box-shadow:0 0 0 1px #dde2e7;padding:6px 6px 22px;min-height:70px}
+.m-tile b{display:block;font-size:calc(11.5px*var(--z));line-height:1.35}.m-tile small{display:block;color:#6a7d90;font-size:calc(10px*var(--z))}
+.m-tile em{position:absolute;left:6px;bottom:3px;font-style:normal;font-size:calc(16px*var(--z));color:#0a6ed1;font-weight:700}
+.m-tile .mn{position:absolute;right:4px;bottom:4px}
+.m-var{display:flex;align-items:center;padding:6px 10px 2px;font-weight:700;font-size:calc(13px*var(--z))}.m-ast{color:#d1453b}
+.m-fb{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:4px 10px 8px;background:#fff;border-bottom:1px solid #dde2e7}
+.m-fb label{display:flex;flex-direction:column;font-size:calc(10.5px*var(--z));color:#556b82;min-width:0}
+.m-in{display:flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid #9aa6b2;border-radius:4px;background:#fff;padding:2px 4px;min-height:22px;color:#1d2d3e;font-size:calc(11.5px*var(--z))}
+.m-in svg{width:13px;height:13px;stroke:#0a6ed1;fill:none;stroke-width:1.6;flex:0 0 auto}
+.m-go{align-self:end;justify-self:start;background:#0a6ed1;color:#fff;border-radius:6px;padding:3px 12px;font-weight:700}
+.m-tbl{width:100%;border-collapse:collapse;background:#fff;font-size:calc(11px*var(--z))}
+.m-tbl th{text-align:left;color:#556b82;font-weight:400;border-bottom:1px solid #dde2e7;padding:4px 6px}.m-tbl td{border-bottom:1px solid #eef1f4;padding:4px 6px;white-space:nowrap}
+.m-tbl tr.sel td{background:#e8f1fb}.m-tbl .nm{text-align:right}
+.m-arr{text-align:center;color:#556b82;padding:3px 0;font-size:calc(11px*var(--z))}
+.m-obj{background:#fff;margin:0 8px 8px;border-radius:8px;box-shadow:0 0 0 1px #dde2e7;padding:6px 8px}.m-obj>b{display:block;font-size:calc(13px*var(--z))}.m-obj>small{color:#6a7d90}
+.m-items{margin-top:4px;border-top:1px solid #eef1f4;padding-top:3px;font-size:calc(11px*var(--z))}.m-items div{display:flex;justify-content:space-between;gap:8px}
+.g-menu{background:#eef0f3;padding:3px 8px;border-bottom:1px solid #d4d9df;font-size:calc(11px*var(--z));color:#3b5168;white-space:nowrap;overflow:hidden}
+.g-tool{display:flex;align-items:center;gap:6px;background:#f7f8f9;padding:4px 8px;border-bottom:1px solid #d4d9df}
+.g-ok{color:#2b7d2b;font-weight:700}.g-cmd{flex:0 1 150px;min-width:80px;border:1px solid #8796a5;background:#fff;border-radius:3px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(11.5px*var(--z))}
+.g-icons{display:flex;gap:4px;margin-left:auto}.g-icons i{width:12px;height:12px;border:1px solid #8796a5;border-radius:2px;display:inline-block}
+.g-title{background:#fff;padding:5px 10px;font-weight:700;font-size:calc(13px*var(--z));border-bottom:1px solid #e3e7eb}
+.g-tree{background:#fff;padding:6px 10px 8px;min-height:92px}.g-tree div{padding:1px 0}.g-tree .g-i{padding-left:18px;color:#3b5168}
+.g-status{display:flex;align-items:center;gap:6px;background:#eef0f3;border-top:1px solid #d4d9df;padding:4px 8px;font-size:calc(11.5px*var(--z))}
+.g-s{display:inline-flex;width:15px;height:15px;border-radius:50%;background:#2b7d2b;color:#fff;font-size:10px;align-items:center;justify-content:center;flex:0 0 auto}
+.mk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mk li{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:baseline;font-size:calc(13.5px*var(--z))}
+.mk i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#d1453b;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(3px)}
+.mk b{white-space:nowrap}.mk span{color:var(--ink2);min-width:0}
+.tb2{display:grid;gap:4px;font-size:calc(13.5px*var(--z))}
+.tb2>div{display:grid;grid-template-columns:minmax(5.5em,32%) 1fr;gap:8px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.tb2 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;overflow-wrap:anywhere}.tb2 span{color:var(--ink2);min-width:0}
+.tb2 .chip{margin:2px 0 0}
+.msgt{display:grid;gap:5px}
+.msgt>div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:calc(13.5px*var(--z))}
+.msgt b{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(14px*var(--z))}
+.msgt em{font-style:normal;font-weight:700;color:var(--ink)}.msgt span{color:var(--ink2)}
+.mt-S b{background:#2b7d2b}.mt-I b{background:#1f4fb8}.mt-W b{background:#b87a00}.mt-E b{background:#b3361f}.mt-A b{background:#6e2a8c}.mt-X b{background:#3d4f66}
+.tsteps{margin:4px 0;padding:0;list-style:none;counter-reset:ts}
+.tsteps li{position:relative;padding:6px 0 6px 30px;border-top:1px solid #e9ecef;counter-increment:ts;font-size:calc(13.5px*var(--z))}
+.tsteps li:first-child{border-top:0}
+.tsteps li:before{content:counter(ts);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:calc(12px*var(--z));font-weight:700;display:flex;align-items:center;justify-content:center}
+.tsteps b{display:block;font-size:calc(14.5px*var(--z))}.tsteps li>span{display:block;color:var(--ink2)}.tsteps .chip{margin-top:4px}
+.bsx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bsb{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.bst{font-size:calc(12px*var(--z));font-weight:700;text-align:center;margin-bottom:4px;line-height:1.35}
+.bsg{display:grid;grid-template-columns:1fr 1fr;gap:3px;min-height:110px}
+.bsg>div{display:flex;flex-direction:column;gap:3px}
+.bsg .gb1{flex:1;border-radius:7px;padding:5px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.bsg .gb1 b{font-size:calc(14px*var(--z))}.bsg .gb1 small{font-size:calc(10.5px*var(--z));color:var(--ink2)}
+.gdr{background:#e8eefb}.gcr{background:#fbf0e3}
+.bsx-lr{display:flex;justify-content:space-between;font-size:calc(11px*var(--z));color:var(--mut);margin-top:3px}
+.bkst{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:10px 0}
+.bkst .bkh{display:flex;gap:8px;align-items:flex-start}.bkst .bkh i{font-style:normal;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:calc(12.5px*var(--z));display:flex;align-items:center;justify-content:center}
+.bkst .bkh b{font-size:calc(14.5px*var(--z));line-height:1.45}
+.bkst .sapn{font-size:calc(13px*var(--z));color:var(--ink2);background:#f5f7f9;border-radius:8px;padding:5px 8px;margin-top:6px}
+.tacs{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(150px * var(--z)),1fr));gap:8px;margin:8px 0}
+.tac{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:calc(12.5px*var(--z))}
+.tac h5{margin:0 0 2px;text-align:center;font-size:calc(13.5px*var(--z));border-bottom:2px solid var(--ink);padding-bottom:2px;display:flex;justify-content:center;gap:6px;align-items:baseline}
+.tac h5 small{font-weight:400;color:var(--mut);font-size:calc(10.5px*var(--z))}
+.tac .tg2{display:grid;grid-template-columns:1fr 1fr;min-height:40px}
+.tac .tg2>div{padding:2px 4px;display:flex;flex-direction:column;gap:1px}.tac .tg2>div:first-child{border-right:2px solid var(--ink)}
+.tac .tg2 span{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.tac .tg2 span i{font-style:normal;color:var(--mut)}
+.tac .tbal{border-top:1px dashed var(--line);margin-top:3px;padding-top:2px;text-align:center;color:var(--ink2);font-size:calc(11.5px*var(--z))}
+.tbt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:calc(13px*var(--z));overflow:hidden}
+.tbt th,.tbt td{padding:5px 8px;border-bottom:1px solid #eef0f2;text-align:right}.tbt th:nth-child(2),.tbt td:nth-child(2){text-align:center}
+.tbt th{background:#f3f5f7;font-size:calc(12px*var(--z));color:var(--ink2)}.tbt tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.eqn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:calc(13.5px*var(--z))}
+.eqn div{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:2px 0}.eqn b{color:var(--acc)}
+.ph{list-style:none;margin:8px 0;padding:0}
+.ph>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 12px}
+.ph .phn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ph .phn i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:calc(12px*var(--z));display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.ph .phn b{font-size:calc(16px*var(--z))}.ph .phn span{color:var(--mut);font-size:calc(13px*var(--z))}
+.ph .core{font-size:calc(11px*var(--z));background:var(--acc2);color:var(--acc);border-radius:6px;padding:0 6px}
+.ph dl{margin:5px 0 0;font-size:calc(13.5px*var(--z))}.ph dl div{display:grid;grid-template-columns:auto 1fr;gap:6px;padding:2px 0}
+.ph dt{font-size:calc(11.5px*var(--z));font-weight:700;border-radius:6px;padding:1px 6px;background:#eef1f4;color:var(--ink2);white-space:nowrap;align-self:start;margin-top:1px}
+.ph dd{margin:0;color:var(--ink2)}
+.qg{display:flex;align-items:center;gap:6px;justify-content:center;font-size:calc(11.5px*var(--z));color:var(--acc);font-weight:700;padding:3px 0}
+.qg:before,.qg:after{content:"";height:1px;background:#b7dcd6;flex:1}
+.land{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:2px;margin:8px 0}
+.land .ls1{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 4px;text-align:center;line-height:1.3}
+.land .ls1 b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(15px*var(--z))}.land .ls1 span{font-size:calc(12px*var(--z));color:var(--ink2)}
+.land .ls1.prd{border-color:var(--rev)}
+.land .la{font-size:calc(18px*var(--z));color:var(--mut);text-align:center}
+.landl{display:grid;gap:4px;font-size:calc(13px*var(--z))}
+.landl div{display:grid;grid-template-columns:3.2em 1fr;gap:6px}.landl code{font-weight:700}
+.ttl{display:grid;gap:5px;margin:6px 0}
+.ttl>div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:6px 9px;font-size:calc(13px*var(--z))}
+.ttl b{display:block;font-size:calc(14px*var(--z))}.ttl span{color:var(--ink2)}.ttl small{display:inline-block;margin-left:4px;font-size:calc(11px*var(--z));background:#eef1f4;border-radius:5px;padding:0 5px;color:var(--ink2)}
+.ttl>div.after{border-left-color:var(--data)}
+.cutl{list-style:none;margin:6px 0;padding:0 0 0 14px;border-left:3px solid #b7dcd6}
+.cutl li{position:relative;padding:4px 0 6px 8px;font-size:calc(13.5px*var(--z))}
+.cutl li:before{content:"";position:absolute;left:-21px;top:9px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.cutl b{display:block}.cutl span{color:var(--ink2)}.cutl em{font-style:normal;font-size:calc(10.5px*var(--z));background:var(--acc2);color:var(--acc);border-radius:5px;padding:0 5px;margin-right:4px;font-weight:700}
+.ckl{display:grid;gap:5px;margin:6px 0}
+.ckl>div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.ckb{flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:2px solid #9aa6b2;background:#fff;cursor:pointer;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0}
+.ckb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc)}
+.ckl span{flex:1;min-width:0;font-size:calc(13.5px*var(--z))}.ckl .ckg{flex:0 0 auto;border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;padding:4px;font-size:calc(13px*var(--z))}
+.rolec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0;font-size:calc(13.5px*var(--z))}
+.rolec b{font-size:calc(14.5px*var(--z))}.rolec p{margin:2px 0;color:var(--ink2)}.rolec small{display:block;color:var(--mut);font-size:calc(12px*var(--z))}
+.road{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.road h4{margin:0 0 2px;font-size:calc(14.5px*var(--z));color:var(--acc)}.road ul{margin:0;padding-left:18px;font-size:calc(13.5px*var(--z));color:var(--ink2)}
+.certl{display:grid;gap:5px}.certl>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:calc(13.5px*var(--z))}
+.certl a{font-size:calc(11.5px*var(--z));margin-left:4px}
+.story{background:#fff8eb;border:1px solid #f0d9a8;border-radius:10px;padding:8px 10px;margin:6px 0 10px;font-size:calc(13.5px*var(--z))}
+.story b{display:block;font-size:calc(14px*var(--z))}.story p{margin:3px 0}.story small{color:var(--mut)}
+.wl{display:grid;gap:4px}
+.wr{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:calc(13px*var(--z));width:100%}
+.wr .wt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wr b{font-size:calc(14px*var(--z));overflow-wrap:anywhere}.wr>span:last-child{display:block;color:var(--ink2)}
+html[data-fz="1.12"] .seg.f4,html[data-fz="1.25"] .seg.f4{grid-template-columns:1fr 1fr}
+.qcases{display:grid;gap:5px}.qcases button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;font-size:calc(13.5px*var(--z))}
 .hl{animation:hl 1.6s ease-out}
 @keyframes hl{0%{box-shadow:0 0 0 3px #3fb6a8}100%{box-shadow:0 0 0 0 transparent}}
 </style>
@@ -375,9 +512,10 @@ const KN = {k1:'明確（公式に記載）', k2:'標準設定の場合', k3:'�
 const EZACC = {'GR/IR 勘定':'仮のお金（届いたが請求前）','仕入先（買掛金）':'お店に払うお金','得意先（売掛金）':'お客さまからもらうお金','在庫':'在庫（品物の金額）','売上原価':'売った品物の原価','税（出力税）':'消費税（あずかった分）','銀行':'銀行の預金','売上':'売上'};
 // ---------- 保存 ----------
 const KEY = 'erp-study-v1';
-let ST = {easy:false, q:{}, c:{}, s:{}, bm:[], rc:[], fz:1, last:null};
+let ST = {easy:false, q:{}, c:{}, s:{}, bm:[], rc:[], fz:1, last:null, ck:{}, nl:0, gd:0};
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && typeof j === 'object') ST = Object.assign(ST, j); } catch (e) {}
 if (!Array.isArray(ST.bm)) ST.bm = [];
+if (!ST.ck || typeof ST.ck !== 'object') ST.ck = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); };
 const INT = [0, 0, 1, 3, 7, 14];
@@ -390,7 +528,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'home', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:''};
+const V = {tab:'home', sv:'ops', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:''};
 const FD = D.field, FM = {}, TR = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -408,6 +546,24 @@ function je(rows, k, note) {
 }
 function srcList(ids) {
   return `<ul class="src">${ids.map(i => { const s = D.src[i]; if (!s) return ''; return `<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a>${s[3] ? `<small>${esc(s[3])}</small>` : ''}</li>`; }).join('')}</ul>`;
+}
+// ---------- 検索のことば・用語のリンク ----------
+const norm = x => String(x == null ? '' : x).normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+const LKM = {}; D.links.forEach(([t, id]) => LKM[t] = id);
+const LKRE = new RegExp(D.links.map(x => x[0].replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|'), 'g');
+const isAN = ch => !!ch && /[A-Za-z0-9]/.test(ch);
+function lk(text, self) {
+  const h = esc(text);
+  if (ST.nl) return h;
+  const seen = new Set(); let n = 0;
+  return h.replace(LKRE, (m, off, str) => {
+    const id = LKM[m];
+    if (!id || id === self || seen.has(id) || n >= 8 || !C[id]) return m;
+    if (isAN(m[0]) && isAN(str[off - 1])) return m;
+    if (isAN(m[m.length - 1]) && isAN(str[off + m.length])) return m;
+    seen.add(id); n++;
+    return `<span class="tl" data-card="${id}">${m}</span>`;
+  });
 }
 // ---------- 流れ ----------
 const FIGS = [['flow', '流れ'], ['ind', '業種'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う'], ['law', '法令']];
@@ -448,7 +604,7 @@ function orgSvg() {
   });
   g += `<text x="${ON.pgrp[0] + OW / 2}" y="${ON.pgrp[1] + OH + 13}" text-anchor="middle" class="ol">割当なし</text>`;
   g += `<text x="${ON.sarea[0] + 2}" y="${ON.sarea[1] + OH + 12}" class="ol sm">＝販売組織＋流通チャネル＋製品部門</text>`;
-  return `<svg class="orgsvg" viewBox="0 0 340 406" role="img" aria-label="組織の全体図">${g}</svg>`;
+  return `<div class="svx"><svg class="orgsvg" viewBox="0 0 340 406" role="img" aria-label="組織の全体図">${g}</svg></div>`;
 }
 function viewOrg() {
   const O = D.org;
@@ -490,7 +646,7 @@ function viewInd() {
   <div class="legend"><span class="lg-d">データ（伝票）</span><span class="lg-m">モノ（在庫）</span><span class="lg-k">カネ（会計）</span></div>`;
   I.scenes.forEach(sc => {
     h += `<div class="scene"><div class="sh" data-card="${sc.card}"><span class="sl1"><b>${esc(sc.title)}</b></span><span class="go">カード ›</span></div><ol class="isteps">` +
-      sc.steps.map(st => `<li><b>${esc(st[0])}</b><dl class="rows"><div><dt class="rd">データ</dt><dd>${esc(st[1])}</dd></div><div><dt class="rm">モノ</dt><dd>${esc(st[2])}</dd></div><div><dt class="rk">カネ</dt><dd>${esc(st[3])}</dd></div></dl></li>`).join('') +
+      sc.steps.map(st => `<li><b>${esc(st[0])}</b><dl class="rows"><div><dt class="rd">データ</dt><dd>${lk(st[1])}</dd></div><div><dt class="rm">モノ</dt><dd>${lk(st[2])}</dd></div><div><dt class="rk">カネ</dt><dd>${lk(st[3])}</dd></div></dl></li>`).join('') +
       `</ol>${ibox('だれのものか（所有・支配）', sc.own)}${ibox('原価・売上・仕訳の考え方', sc.cost)}<div class="chips">${sc.cards.map(cardChip).join('')}</div>${srcDet(sc.src)}</div>`;
   });
   return h;
@@ -516,12 +672,12 @@ function viewFlow() {
     h += `<li class="step" id="st-${s.card}"><div class="num">${i + 1}</div><div class="box">
       <div class="sh" data-card="${s.card}"><span class="sl1"><b>${esc(ST.easy ? s.easy : s.label)}</b>${ST.easy ? `<span class="ez">${esc(s.label)}</span>` : ''}</span><span class="go">カード ›</span></div>
       ${codeChips(s.codes)}
-      <dl class="rows"><div><dt class="rd">データ</dt><dd>${esc(s.data)}</dd></div><div><dt class="rm">モノ</dt><dd>${esc(s.mono)}</dd></div><div><dt class="rk">カネ</dt><dd>${esc(s.kane)}</dd></div></dl>
+      <dl class="rows"><div><dt class="rd">データ</dt><dd>${lk(s.data, s.card)}</dd></div><div><dt class="rm">モノ</dt><dd>${lk(s.mono, s.card)}</dd></div><div><dt class="rk">カネ</dt><dd>${lk(s.kane, s.card)}</dd></div></dl>
       ${je(s.je, s.jek, s.jenote)}
-      ${s.warn ? `<div class="warn">${esc(s.warn)}</div>` : ''}
+      ${s.warn ? `<div class="warn">${lk(s.warn, s.card)}</div>` : ''}
       ${(s.masters.length || s.orgs.length) ? `<div class="mlabel">使うマスタ・組織</div><div class="chips">${s.masters.concat(s.orgs).map(cardChip).join('')}</div>` : ''}
       ${rv ? '' : bizBlock(V.flow, s)}
-      ${rv && s.rev ? `<div class="revs"><div class="rh">取消・返品</div>${s.rev.map(r => `<div class="rv1" data-card="${r.card}"><b>${esc(r.label)}</b> ${r.k ? kbadge(r.k, true) : ''}${codeChips(r.codes)}<p>${esc(r.text)}</p>${je(r.je)}</div>`).join('')}</div>` : ''}
+      ${rv && s.rev ? `<div class="revs"><div class="rh">取消・返品</div>${s.rev.map(r => `<div class="rv1" data-card="${r.card}"><b>${esc(r.label)}</b> ${r.k ? kbadge(r.k, true) : ''}${codeChips(r.codes)}<p>${lk(r.text, r.card)}</p>${je(r.je)}</div>`).join('')}</div>` : ''}
     </div></li>`;
   });
   h += '</ol>';
@@ -545,11 +701,11 @@ function viewGloss() {
   ${ST.easy ? '<p class="note">やさしい版でも、この一覧ではコードを表示します。</p>' : ''}<div class="gl" id="glist">${glossList()}</div></div>`;
 }
 function glossList() {
-  const q = V.gq.trim().toLowerCase();
-  const l = D.gloss.filter(g => (V.gk === 'all' || g[1] === V.gk) && (V.ga === 'all' || g[4] === V.ga) && (!q || (g[0] + ' ' + g[2] + ' ' + g[6] + ' ' + (C[g[3]] ? C[g[3]].name : '')).toLowerCase().includes(q)));
+  const q = norm(V.gq);
+  const l = D.gloss.filter(g => (V.gk === 'all' || g[1] === V.gk) && (V.ga === 'all' || g[4] === V.ga) && (!q || norm(g[0] + ' ' + g[2] + ' ' + g[6] + ' ' + g[8] + ' ' + (C[g[3]] ? C[g[3]].name : '')).includes(q)));
   return l.length ? l.map(glossItem).join('') : '<p class="empty">見つかりませんでした。</p>';
 }
-const glossItem = g => `<div class="gr"><div class="gt"><code>${esc(g[0])}</code><span class="gk">${esc(g[1])}</span></div>${g[6] ? `<div class="gen">${esc(g[6])}</div>` : ''}<p>${esc(g[2])}</p><div class="gb"><button class="chip" data-card="${g[3]}">カード：${esc(cname(g[3]))} ›</button>${g[5].length && D.src[g[5][0]] ? `<a class="gs" href="${esc(D.src[g[5][0]][2])}" target="_blank" rel="noopener">出典：${esc(D.src[g[5][0]][1])}</a>` : ''}</div></div>`;
+const glossItem = g => `<div class="gr"><div class="gt"><code>${esc(g[0])}</code><span class="gk">${esc(g[1])}</span></div>${g[6] ? `<div class="gen">${esc(g[6])}</div>` : ''}${g[8] ? `<div class="gen">日本語の画面：${esc(g[8])}（SAP Learning 日本語版）</div>` : ''}<p>${esc(g[2])}</p><div class="gb"><button class="chip" data-card="${g[3]}">カード：${esc(cname(g[3]))} ›</button>${g[5].length && D.src[g[5][0]] ? `<a class="gs" href="${esc(D.src[g[5][0]][2])}" target="_blank" rel="noopener">出典：${esc(D.src[g[5][0]][1])}</a>` : ''}</div></div>`;
 function viewCards() {
   if (V.card && C[V.card]) return viewCard(C[V.card]);
   if (V.cv === 'gloss') return viewGloss();
@@ -559,9 +715,9 @@ function viewCards() {
   <div id="clist">${cardList()}</div></div>`;
 }
 function cardList() {
-  const q = V.q.trim().toLowerCase();
+  const q = norm(V.q);
   const co = D.cats.map(x => x[0]);
-  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')].join(' ').toLowerCase().includes(q))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
+  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || norm([c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')].join(' ')).includes(q))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
   V.lastList = list.map(c => c.id);
   const more = searchMore(q);
   return (q ? `<div class="srh">用語カード（${list.length}）${V.cat !== 'all' ? '・' + esc(CATN[V.cat]) + 'だけ' : ''}</div>` : '') + (list.length ? `<div class="list">${list.map(cardItem).join('')}</div>` : more ? '' : '<p class="empty">見つかりませんでした。</p>') + more;
@@ -574,16 +730,16 @@ function inFlow(id) {
 function viewCard(c) {
   const showDef = ST.easy ? V.alt : !V.alt;
   const fl = inFlow(c.id);
-  const sec = (t, body, cls, extra) => body ? `<div class="sec ${cls || ''}"><h4>${t}${extra || ''}</h4><p>${esc(body)}</p></div>` : '';
+  const sec = (t, body, cls, extra) => body ? `<div class="sec ${cls || ''}"><h4>${t}${extra || ''}</h4><p>${lk(body, c.id)}</p></div>` : '';
   let h = `<div class="wrap dt"><button class="back" data-back>‹ もどる</button>
   <div class="dh"><span class="qk">${esc(CATN[c.cat])}</span>${bmBtn(c.id)}</div><h2>${esc(c.name)}</h2><div class="en">${esc(c.en)}</div>
   <div class="jp">日本語：${JPN[c.jp] || JPN.A}</div>
   <div class="one">${esc(c.one)}</div><div class="badges">${c.ks.map(k => kbadge(k[0])).join('')}</div>`;
   if (c.ipa) h += `<div class="sec ipa"><h4>ITパスポートでは ${kbadge('k3', true)}</h4><p>${esc(c.text)}</p><p class="kn">${esc(c.ipa)}</p></div>`;
-  h += `<div class="sec"><h4>${showDef ? (c.cat === 'it' ? 'SAP では（公式資料の要約）' : '公式資料の要約') : 'やさしく言うと'}</h4><p>${esc(showDef ? c.df : c.easy)}</p><button class="sw2" data-alt>${showDef ? 'やさしい説明を見る' : 'くわしい説明を見る'}</button></div>`;
+  h += `<div class="sec"><h4>${showDef ? (c.cat === 'it' ? 'SAP では（公式資料の要約）' : '公式資料の要約') : 'やさしく言うと'}</h4><p>${lk(showDef ? c.df : c.easy, c.id)}</p><button class="sw2" data-alt>${showDef ? 'やさしい説明を見る' : 'くわしい説明を見る'}</button></div>`;
   h += sec('日常のたとえ', c.ana) + sec('現場では', c.field) + sec('なぜそうするか', c.why);
   if (c.rev) h += sec('取消・返品のとき', c.rev, 'rv');
-  if (c.pair && C[c.pair]) h += `<div class="sec"><h4>まちがえやすい相手</h4><div class="chips">${cardChip(c.pair)}</div><p class="kn">${esc(c.pn || '')}</p></div>`;
+  if (c.pair && C[c.pair]) h += `<div class="sec"><h4>まちがえやすい相手</h4><div class="chips">${cardChip(c.pair)}</div><p class="kn">${lk(c.pn || '', c.id)}</p></div>`;
   else if (c.pn) h += sec('まちがえやすいところ', c.pn);
   if (c.codes && c.codes.length) h += ST.easy ? `<div class="sec"><h4>コード</h4><button class="sw2" data-codes>コード（トランザクション・移動タイプ）を見る</button><div id="cdx" hidden><div class="chips">${c.codes.map(codeBtn).join('')}</div></div></div>` : `<div class="sec"><h4>コード（トランザクション・アプリ・移動タイプ）</h4><div class="chips">${c.codes.map(codeBtn).join('')}</div><p class="note">タップすると、略語・コードの一覧で意味と出典を見られます。</p></div>`;
   if (c.tables && c.tables.length) { const tb = `<div class="tbls">${c.tables.map(t => `<div><code>${esc(t[0])}</code><span>${esc(t[1])}</span></div>`).join('')}</div>`;
@@ -597,6 +753,124 @@ function viewCard(c) {
   h += `<div class="btns"><button class="btn ghost" data-cmark="0">もう一度</button><button class="btn pri" data-cmark="1">覚えた</button></div>${doneMark(c.id) ? `<p class="note" style="text-align:center;margin-top:6px">${doneMark(c.id)}</p>` : ''}</div>`;
   return h;
 }
+// ---------- はじめの一歩 ----------
+const SV = [['ops', 'SAPの操作'], ['book', '簿記'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
+const SVN = {ops:'SAP の操作', book:'簿記の超入門', prj:'プロジェクトの仕事', career:'キャリア'};
+const yen = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP');
+const mn = n => `<i class="mn">${n}</i>`;
+const icSearch = '<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
+const icVh = '<svg viewBox="0 0 16 16"><rect x="2" y="4.5" width="8" height="9" rx="1"/><path d="M6 4.5V2.5h8v9h-4"/></svg>';
+const MOCK = {
+  s_flp: () => `<div class="mock" role="img" aria-label="SAP Fiori ランチパッドの見本の画面">
+    <div class="m-shell"><span class="m-logo">会社のロゴ</span><span class="m-t">ホーム</span><span class="m-ic">${icSearch}${mn(3)}</span><span class="m-av"><span>AB</span>${mn(4)}</span></div>
+    <div class="m-tabs"><span class="on">購買</span><span>在庫</span><span>会計</span>${mn(1)}</div>
+    <div class="m-sec">発注と入庫</div>
+    <div class="m-tiles"><div class="m-tile"><b>購買発注管理</b><small>発注</small><em>12</em>${mn(2)}</div><div class="m-tile"><b>購買伝票の入庫転記</b><small>入庫</small></div><div class="m-tile"><b>サプライヤ請求書登録</b><small>請求書</small></div></div></div>`,
+  s_lr: () => `<div class="mock" role="img" aria-label="一覧と詳細の画面の見本">
+    <div class="m-shell"><span>‹</span><span class="m-t">購買発注管理</span></div>
+    <div class="m-var">標準<span class="m-ast">*</span>&nbsp;▾${mn(1)}</div>
+    <div class="m-fb"><label>購買組織${mn(2)}<span class="m-in">1000${icVh}</span></label><label>仕入先${mn(3)}<span class="m-in">${icVh}</span></label><label>伝票日付<span class="m-in">20XX/05/01–05/31</span></label><span class="m-go">実行</span></div>
+    <table class="m-tbl"><tr><th>購買発注${mn(4)}</th><th>仕入先</th><th class="nm">金額</th></tr><tr class="sel"><td>4500000101</td><td>みほん商事</td><td class="nm">120,000</td></tr><tr><td>4500000102</td><td>学習部品</td><td class="nm">48,500</td></tr><tr><td>4500000103</td><td>みほん商事</td><td class="nm">9,800</td></tr></table>
+    <div class="m-arr">↓ 1件をえらぶと詳細へ</div>
+    <div class="m-obj"><b>購買発注 4500000101</b><small>みほん商事株式会社</small><div class="m-items"><div><span>明細 10　部品A</span><span>100 個</span></div><div><span>明細 20　部品B</span><span>50 個</span></div></div></div></div>`,
+  s_gui: () => `<div class="mock" role="img" aria-label="SAP GUI の見本の画面">
+    <div class="g-menu">メニュー　編集　お気に入り　その他</div>
+    <div class="g-tool"><span class="g-ok">✓</span><span class="g-cmd">/nME23N</span>${mn(1)}<span class="g-icons"><i></i><i></i><i></i></span></div>
+    <div class="g-title">SAP Easy Access</div>
+    <div class="g-tree"><div>▸ お気に入り</div><div>▾ SAP メニュー ${mn(2)}</div><div class="g-i">▸ 購買</div><div class="g-i">▸ 在庫</div><div class="g-i">▸ 会計</div></div>
+    <div class="g-status"><span class="g-s">✓</span><span>購買発注 4500000101 を保存しました</span>${mn(3)}</div></div>`,
+};
+function viewStart() {
+  const body = V.sv === 'book' ? bookPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
+  return `<div class="wrap"><h2>はじめの一歩</h2><div class="seg f4">${SV.map(([k, n]) => `<button data-sv="${k}" aria-pressed="${V.sv === k}">${n}</button>`).join('')}</div>${body}</div>`;
+}
+const chipsOf = a => `<div class="chips">${a.map(cardChip).join('')}</div>`;
+function opsPage() {
+  const O = D.start.ops;
+  let h = `<p class="lead">${lk(O.intro)}</p>`;
+  O.shots.forEach(sh => {
+    h += `<div class="shot"><div class="shh"><b>${esc(sh.title)}</b>${kbadge(sh.k, true)}</div>${MOCK[sh.id]()}
+    <ol class="mk">${sh.marks.map(m => `<li><i>${m[0]}</i><b>${esc(m[1])}</b><span>${lk(m[2])}</span></li>`).join('')}</ol>
+    <p class="note">${esc(sh.note)}</p>${chipsOf([sh.card])}${srcDet(sh.src)}</div>`;
+  });
+  h += `<h3>コマンド欄に入れるもの ${kbadge('k1', true)}</h3><div class="tb2">${O.cmds.map(c => `<div><code>${esc(c[0])}</code><span>${esc(c[1])}</span></div>`).join('')}</div>
+  <p class="note">/n で移ると、保存していない入力は消えます（作成者の注意）。SAP GUI for HTML では、設定でコマンド欄を出します。</p>${srcDet(O.cmdsrc)}`;
+  h += `<h3>よく使うキー ${kbadge('k1', true)}</h3><div class="tb2">${O.keys.map(k => `<div><code>${esc(k[0])}</code><span>${esc(k[1])}${k[2] ? `<br>${cardChip(k[2])}` : ''}</span></div>`).join('')}</div>${srcDet(['x6_gui'])}`;
+  h += `<h3>メッセージの種類 ${kbadge('k1', true)}</h3><div class="msgt">${O.msgs.map(m => `<div class="mt-${m[0]}"><b>${m[0]}</b><span><em>${esc(m[1])}</em>（${esc(m[2])}）<br>${esc(m[3])}</span></div>`).join('')}</div>
+  <p class="note">種類ごとの動きは SAP ヘルプにもとづきます。「どうするか」は作成者の説明で、出かたは画面やアプリの作りで変わります。</p>${srcDet(O.msgsrc)}`;
+  h += `<h3>困ったときの順番 ${kbadge('k3', true)}</h3><ol class="tsteps">${O.trouble.map(t => `<li><b>${esc(t[0])}</b><span>${lk(t[1])}</span>${t[2] ? cardChip(t[2]) : ''}</li>`).join('')}</ol>
+  <div class="btns"><button class="btn ghost" data-go="field|fv=trouble">現場のお困りごとを見る</button></div>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(O.cards)}`;
+}
+function bookCalc() {
+  const B = D.start.book, bal = {}, ent = {};
+  B.steps.forEach((st, i) => st.rows.forEach(([s, a, v]) => { bal[a] = (bal[a] || 0) + (s === 'dr' ? v : -v); (ent[a] = ent[a] || {dr:[], cr:[]})[s].push([i, v]); }));
+  return {bal, ent};
+}
+const CIRC = '⓪①②③④⑤⑥⑦⑧⑨';
+function bookPage() {
+  const B = D.start.book, {bal, ent} = bookCalc();
+  const gb = g => { const x = B.groups.find(y => y[0] === g); return `<div class="gb1 ${x[2] === 'dr' ? 'gdr' : 'gcr'}"><b>${esc(g)}</b><small>${x[2] === 'dr' ? '借方' : '貸方'}で増える</small></div>`; };
+  let h = `<p class="lead">${lk(B.intro)}</p><h3>5つのグループ ${kbadge('k1', true)}</h3>
+  <div class="bsx"><div class="bsb"><div class="bst">貸借対照表<br><small>いま何があるか</small></div><div class="bsg"><div>${gb('資産')}</div><div>${gb('負債')}${gb('純資産')}</div></div><div class="bsx-lr"><span>借方（左）</span><span>貸方（右）</span></div></div>
+  <div class="bsb"><div class="bst">損益計算書<br><small>どれだけもうかったか</small></div><div class="bsg"><div>${gb('費用')}</div><div>${gb('収益')}</div></div><div class="bsx-lr"><span>借方（左）</span><span>貸方（右）</span></div></div></div>
+  <div class="tb2">${B.groups.map(g => `<div><code style="font-family:inherit">${esc(g[0])}</code><span>${esc(g[1])}。${g[2] === 'dr' ? '増えると借方、減ると貸方' : '増えると貸方、減ると借方'}。例：${esc(g[3])}</span></div>`).join('')}</div>`;
+  h += `<h3>学習商店の取引を仕訳にする</h3><p class="note">金額は架空です（円）。それぞれの取引で、借方と貸方の合計は同じです。</p>`;
+  B.steps.forEach((st, i) => {
+    h += `<div class="bkst"><div class="bkh"><i>${i}</i><b>${esc(st.t)}</b></div>${je(st.rows.map(([sd, a, v]) => sd === 'dr' ? [a, '', yen(v)] : ['', a, yen(v)]))}<div class="sapn">${lk(st.sap)}</div>${chipsOf(st.cards)}</div>`;
+  });
+  const order = ['銀行', '在庫', '売掛金', '買掛金', '資本金', '売上', '売上原価'];
+  h += `<h3>T 字の図（勘定ごとの記録）</h3><p class="note">左が借方、右が貸方。丸の数字は、上の取引の番号です。</p><div class="tacs">` + order.map(a => {
+    const e = ent[a] || {dr:[], cr:[]}, b = bal[a] || 0, col = side => e[side].map(([i, v]) => `<span><i>${CIRC[i]}</i>${yen(v)}</span>`).join('');
+    return `<div class="tac"><h5>${esc(a)}<small>${esc(B.acct[a])}</small></h5><div class="tg2"><div>${col('dr')}</div><div>${col('cr')}</div></div><div class="tbal">残高：${b === 0 ? '0' : (b > 0 ? '借方 ' : '貸方 ') + yen(Math.abs(b))}</div></div>`;
+  }).join('') + '</div>';
+  let td = 0, tc = 0;
+  const rows = order.filter(a => bal[a]).map(a => { const b = bal[a]; if (b > 0) td += b; else tc -= b; return `<tr><td>${b > 0 ? yen(b) : ''}</td><td>${esc(a)}</td><td>${b < 0 ? yen(-b) : ''}</td></tr>`; }).join('');
+  h += `<h3>試算表 ${kbadge('k1', true)}</h3><table class="tbt"><tr><th>借方の残高</th><th>勘定</th><th>貸方の残高</th></tr>${rows}<tr class="tot"><td>${yen(td)}</td><td>合計</td><td>${yen(tc)}</td></tr></table>`;
+  const g = k => order.filter(a => B.acct[a] === k).reduce((t, a) => t + (bal[a] || 0), 0);
+  const asset = g('資産'), liab = -g('負債'), eq = -g('純資産'), rev = -g('収益'), exp = g('費用'), prof = rev - exp;
+  h += `<div class="eqn"><div>損益計算書：収益 ${yen(rev)} − 費用 ${yen(exp)} ＝ <b>利益 ${yen(prof)}</b></div><div>貸借対照表：資産 ${yen(asset)} ＝ 負債 ${yen(liab)} ＋ 純資産 ${yen(eq)} ＋ 利益 ${yen(prof)}</div></div>
+  <p class="note">利益は、純資産を増やします。だから左右の合計がそろいます。</p>${srcDet(B.src)}`;
+  h += `<h3>仕訳を読むコツ ${kbadge('k3', true)}</h3><ol class="tsteps">${B.read.map(r => `<li><b>${esc(r[0])}</b><span>${lk(r[1])}</span></li>`).join('')}</ol>`;
+  h += `<h3>SAP の会計伝票では ${kbadge('k1', true)}</h3><p class="lead">会計伝票の明細では、転記キーが借方・貸方と勘定の種類を決めます。データの上では、借方は S、貸方は H です。</p>
+  <table class="tbt"><tr><th>借方</th><th>勘定の種類</th><th>貸方</th></tr>${B.pkeys.map(r => `<tr><td>${r[1]}</td><td>${esc(r[0])}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="note">標準の初期値です。入庫や請求などで自動でできる伝票では、転記キーはシステムが決めます。</p>${srcDet(B.pksrc)}`;
+  h += `<div class="btns"><button class="btn" data-quiz="case:c_book">ケースのクイズで仕訳を読む</button></div><p class="note">もっと練習したい人は、簿記の検定（${srcA('x6_boki')}）を目標にするのもよい方法です（作成者のすすめ）。</p>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(B.cards)}`;
+}
+const srcA = id => D.src[id] ? `<a href="${esc(D.src[id][2])}" target="_blank" rel="noopener">${esc(D.src[id][1])}</a>` : '';
+function prjPage() {
+  const P = D.start.proj;
+  let h = `<p class="lead">${lk(P.intro)}</p><h3>SAP Activate の6つのフェーズ</h3><p class="note">「目的」は SAP の資料 ${kbadge('k1', true)}、「新人がすること」は作成者の説明 ${kbadge('k3', true)} です。</p><ol class="ph">`;
+  P.phases.forEach((ph, i) => {
+    if (i) h += `<div class="qg">Q ゲート（品質ゲート）</div>`;
+    h += `<li><div class="phn"><i>${i + 1}</i><b>${esc(ph.k)}</b><span>${esc(ph.ja)}</span>${i >= 1 && i <= 4 ? '<span class="core">中心の4つ</span>' : ''}</div>
+    <dl><div><dt>目的</dt><dd>${lk(ph.aim)}</dd></div><div><dt>新人がすること</dt><dd>${lk(ph.you)}</dd></div><div><dt>主な成果</dt><dd>${lk(ph.out)}</dd></div></dl>${srcDet(ph.src)}</li>`;
+  });
+  h += `</ol><p class="note">${esc(P.phnote)}</p>${srcDet(P.qsrc)}`;
+  h += `<h3>日本の工程の呼び方との対応 ${kbadge('k3', true)}</h3><div class="tb2">${P.jpmap.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${esc(r[1])}</span></div>`).join('')}</div><p class="note">会社やプロジェクトによってちがいます。</p>`;
+  h += `<h3>開発 → 品質保証 → 本番 ${kbadge('k1', true)}</h3><div class="land">${P.land.map((l, i) => `${i ? `<div class="la">→</div>` : ''}<div class="ls1${l[0] === 'PRD' ? ' prd' : ''}"><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}</div>
+  <div class="landl">${P.land.map(l => `<div><code>${l[0]}</code><span>${lk(l[2])}</span></div>`).join('')}</div><p class="note">変更は移送依頼に記録し、解放して品質保証のシステムへ送り、テストがすんだら本番へ取り込みます。</p>${chipsOf(['trreq', 'it_env'])}${srcDet(P.landsrc)}`;
+  h += `<h3>テストの種類 ${kbadge('k1', true)}</h3><div class="ttl">${P.tests.map((t, i) => `<div class="${i === 4 ? 'after' : ''}"><b>${esc(t[0])}<small>${esc(t[3])}</small></b><span>ためすもの：${esc(t[1])}／行う人：${esc(t[2])}</span></div>`).join('')}</div>${chipsOf(['testtype'])}${srcDet(P.testsrc)}`;
+  h += `<h3>移行のシナリオ ${kbadge('k1', true)}</h3><div class="tb2">${P.scen.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${esc(r[1])}（${esc(r[2])}）</span></div>`).join('')}</div>${srcDet(P.scensrc)}
+  <h3>データ移行の順番の例 ${kbadge('k3', true)}</h3><ol class="tsteps">${P.migorder.map(r => `<li><b>${esc(r[0])}</b><span>${lk(r[1])}</span></li>`).join('')}</ol>${chipsOf(['trans3', 'mig'])}${srcDet(P.migsrc)}`;
+  h += `<h3>本番稼働までの流れ ${kbadge('k3', true)}</h3><ul class="cutl">${P.cut.map(r => `<li><b><em>${esc(r[0])}</em>${esc(r[1])}</b><span>${lk(r[2])}</span></li>`).join('')}</ul><p class="note">${esc(P.cutnote)}</p>${chipsOf(['cutover', 'hyper'])}${srcDet(P.cutsrc)}`;
+  h += `<h3>プロジェクトでよく聞く言葉（${P.words.length}）</h3><p class="note">タップすると、関係するカードが開きます。</p><div class="wl">${P.words.map(w => `<button class="wr" data-card="${w[2]}"><span class="wt"><b>${esc(w[0])}</b>${kbadge(w[3], true)}</span><span>${esc(w[1])}</span></button>`).join('')}</div>${srcDet(P.wsrc)}`;
+  return h + `<div class="btns"><button class="btn" data-quiz="case:c_fts">ケースのクイズでためす</button></div><h3>この分野のカード</h3>${chipsOf(P.cards)}`;
+}
+const ckGo = g => g.startsWith('card:') ? `data-card="${g.slice(5)}"` : `data-go="${esc(g)}"`;
+function careerPage() {
+  const R = D.start.career, done = R.check.filter(c => ST.ck[c[0]]).length;
+  let h = `<p class="lead">${lk(R.intro)}</p><h3>1年目のチェックリスト（${done} / ${R.check.length}）</h3><div class="pb"><i style="width:${done / R.check.length * 100}%"></i></div>
+  <div class="ckl">${R.check.map(c => `<div><button class="ckb" data-ck="${c[0]}" aria-pressed="${!!ST.ck[c[0]]}" aria-label="できた">${ST.ck[c[0]] ? '✓' : ''}</button><span>${esc(c[1])}</span><button class="ckg" ${ckGo(c[2])}>見る ›</button></div>`).join('')}</div>
+  <p class="note">チェックは、この端末のブラウザの中だけに保存されます。</p>`;
+  h += `<h3>役割の種類 ${kbadge('k3', true)}</h3>` + R.roles.map(r => `<div class="rolec"><b>${esc(r[0])}</b><p>${lk(r[1])}</p><small>身につけたいこと：${esc(r[2])}</small></div>`).join('');
+  h += `<h3>成長の道すじ（例） ${kbadge('k3', true)}</h3>` + R.road.map(r => `<div class="road"><h4>${esc(r[0])}</h4><ul>${r[1].map(x => `<li>${lk(x)}</li>`).join('')}</ul></div>`).join('');
+  h += `<h3>身につけたい力 ${kbadge('k3', true)}</h3><div class="tb2">${R.skills.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${esc(r[1])}<br><small style="color:var(--mut)">練習：${esc(r[2])}</small></span></div>`).join('')}</div>`;
+  h += `<h3>SAP の認定資格</h3><div class="certl">${R.cert.map(c => `<div>${kbadge(c[0], true)} ${esc(c[1])}${c[2] && D.src[c[2]] ? ` <a class="gs" href="${esc(D.src[c[2]][2])}" target="_blank" rel="noopener">出典</a>` : ''}</div>`).join('')}</div>`;
+  h += `<h3>学びに使える公式のサイト</h3><div class="gl">${R.learn.map(l => `<div class="gr"><div class="gt"><b>${esc(l[0])}</b></div><p>${esc(l[1])}</p>${D.src[l[2]] ? `<a class="gs" href="${esc(D.src[l[2]][2])}" target="_blank" rel="noopener">${esc(new URL(D.src[l[2]][2]).hostname)} を開く ›</a>` : ''}</div>`).join('')}</div>
+  <p class="note">「おすすめ」は作成者の説明です。リンク先の内容と条件は、変わることがあります。</p>`;
+  return h;
+}
 // ---------- ホーム ----------
 const FIGN = {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
 const FVN = {forms:'帳票', terms:'用語', trouble:'お困りごと', erp:'ERPの効果', master:'マスタの項目', config:'設定'};
@@ -608,47 +882,57 @@ function stateName(s) {
   if (s.tab === 'quiz') return 'クイズ';
   if (s.tab === 'review') return s.day != null && D.course[s.day] ? '学習コース：' + (s.day + 1) + '日目' : '学習';
   if (s.tab === 'about') return '出典・このツールについて';
+  if (s.tab === 'start') return 'はじめの一歩：' + (SVN[s.sv] || '');
   return '';
 }
 const tiles = () => [
+  ['はじめの一歩', [['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
   ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
   ['現場', [['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', '原因と直し方'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
   ['調べる', [['用語カード', 'cards|cv=cards', D.cards.length + '語'], ['略語・コード', 'cards|cv=gloss', 'トランザクション・アプリ'], ['英語と日本語', 'field|fv=terms|tv=enjp', '対照表'], ['しおり', 'cards|cv=bm', ST.bm.length + '件']]],
-  ['学ぶ', [['学習コース', 'review', D.course.length + '日'], ['クイズ', 'quiz', '5種類'], ['出典', 'about', 'このツールについて']]],
+  ['学ぶ', [['学習コース', 'review', D.course.length + '日'], ['クイズ', 'quiz', 'ケースもある'], ['出典', 'about', 'このツールについて']]],
 ];
 const FZS = [['0.9', '小'], ['1', '中'], ['1.12', '大'], ['1.25', '特大']];
 function viewHome() {
   return `<div class="wrap home"><input class="search" id="hq" type="search" placeholder="ぜんぶからさがす（例：入庫、MIGO）" value="${esc(V.hq)}" aria-label="ぜんぶからさがす"><div id="hlist">${homeList()}</div></div>`;
 }
 function homeList() {
-  const q = V.hq.trim().toLowerCase();
+  const q = norm(V.hq);
   if (q) {
-    const list = D.cards.filter(c => [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' ')].join(' ').toLowerCase().includes(q));
+    const list = D.cards.filter(c => norm([c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' ')].join(' ')).includes(q));
     V.lastList = list.map(c => c.id);
     const more = searchMore(q);
     return (list.length ? `<div class="srh">用語カード（${list.length}）</div><div class="list">${list.map(cardItem).join('')}</div>` : '') + more || '<p class="empty">見つかりませんでした。</p>';
   }
   let h = '';
-  if (!ST.intro) h += `<div class="intro"><b>はじめに</b><p>1つの業務で、<span class="tx-d">データ（伝票）</span>・<span class="tx-m">モノ（在庫）</span>・<span class="tx-k">カネ（会計）</span>が同時に動きます。「流れ」では担当者の図で、だれが何をきっかけに動くかを見られます。「現場」では帳票・業務の用語・お困りごと・マスタの項目・設定を、「カード」では用語とコードを調べられます。「学習」のコースとクイズで定着させましょう。上の検索は、ぜんぶからさがします。</p><button class="sw2" data-intro>とじる</button></div>`;
+  if (!ST.gd) h += `<div class="guide"><b>はじめての人へ</b><p>この順に進むと、全体がつかみやすくなります。説明の中の点線の用語は、タップすると意味のカードが開きます。</p>
+    <button class="gstep" data-go="start|sv=ops"><i>1</i><span><b>SAP の画面と基本操作</b><small>見本の画面で、名前と使い方を知る</small></span></button>
+    <button class="gstep" data-go="start|sv=book"><i>2</i><span><b>簿記の超入門</b><small>仕訳を T 字の図で読む</small></span></button>
+    <button class="gstep" data-goday="0"><i>3</i><span><b>学習コースを1日目から</b><small>カード → 図解 → クイズ</small></span></button>
+    <button class="sw2" data-gd>とじる（下の「はじめの一歩」からいつでも開けます）</button></div>`;
+  const nL = D.cards.filter(c => learned(c.id)).length, nD = D.course.filter(d => { const [a, b] = dayProg(d); return a === b; }).length, nC = D.start.career.check.filter(c => ST.ck[c[0]]).length;
+  h += `<div class="prog"><div><b>${nL}</b><span>/ ${D.cards.length} 覚えたカード</span></div><div><b>${nD}</b><span>/ ${D.course.length} 日のコース</span></div><div><b>${nC}</b><span>/ ${D.start.career.check.length} チェックリスト</span></div></div><div class="pb" style="margin-bottom:6px"><i style="width:${nL / D.cards.length * 100}%"></i></div>`;
   if (ST.last && ST.last.tab && ST.last.tab !== 'home') h += `<button class="resume" data-resume><span>つづきから</span><b>${esc(stateName(ST.last))}</b><i>›</i></button>`;
   const rc = (ST.rc || []).filter(x => { const [t, id] = x.split(':'); return t === 'c' ? C[id] : t === 'f' ? FM[id] : t === 't' ? TR[id] : false; });
   if (rc.length) h += `<h3>最近見たもの</h3><div class="chips">${rc.map(x => { const [t, id] = x.split(':'); return t === 'c' ? cardChip(id) : t === 'f' ? `<button class="chip" data-fm="${id}">帳票：${esc(FM[id].name)}</button>` : `<button class="chip" data-tgo="${id}">${esc(TR[id].title.slice(0, 16))}…</button>`; }).join('')}</div>`;
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
-  h += tiles().map(([g, ts]) => `<h3>${esc(g)}</h3><div class="tiles">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div>`).join('');
+  h += tiles().map(([g, ts]) => `<h3>${esc(g)}</h3><div class="tiles${ts.length === 4 && g === 'はじめの一歩' ? ' t2' : ''}">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div>`).join('');
   h += `<h3>文字の大きさ</h3><div class="seg">${FZS.map(([v, n]) => `<button data-fz="${v}" aria-pressed="${String(ST.fz || 1) === v}">${n}</button>`).join('')}</div>`;
+  h += `<h3>説明の中の用語のリンク</h3><div class="seg"><button data-nl="0" aria-pressed="${!ST.nl}">表示する</button><button data-nl="1" aria-pressed="${!!ST.nl}">表示しない</button></div>`;
   return h;
 }
 function goTo(spec) {
   const [tab, ...kv] = spec.split('|');
   V.card = null; V.cardFrom = null; V.fm = null; V.fmFrom = null; V.day = null; V.fc = null;
-  V.gq = ''; V.q = ''; V.tab = tab; kv.forEach(p => { const [k, v] = p.split('='); V[k] = v; });
+  V.gq = ''; V.q = ''; V.tab = tab; kv.forEach(p => { const [k, v] = p.split('='); V[k] = k === 'day' ? +v : v; });
+  if (tab === 'quiz') V.quiz = null;
   render();
 }
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
-const applyFz = () => document.documentElement.style.setProperty('--z', ST.fz || 1);
+const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
 // ---------- 戻る（ブラウザの履歴） ----------
-const NAVK = ['tab', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg'];
+const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
 let navKey = '', restoring = false;
 function pushNav(prevY) {
@@ -715,7 +999,7 @@ function laneSvg(fk) {
     g += '</g>';
     if (s.inner) g += `<g class="dk" data-fm="${s.inner}"><path d="M${x + w - 12} ${y - 6}h8l3 3v10h-11z" class="doc"/></g>`;
   });
-  return `<svg class="lanesvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(F.name)}の担当者ごとの流れ図">${g}</svg>`;
+  return `<div class="svx"><svg class="lanesvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(F.name)}の担当者ごとの流れ図">${g}</svg></div>`;
 }
 const areaCls = a => a === '在庫' ? 'i-z' : a === '会計' || a === '原価' ? 'i-k' : a === 'MRP' || a === '購買' ? 'i-m' : '';
 const stepCodes = (fk, ck) => D.gloss.filter(g => g[7] && g[7].includes(fk + ':' + ck));
@@ -723,13 +1007,13 @@ function bizBlock(fk, s) {
   const L = D.lanes[fk], x = L && L.fx[s.card]; if (!x) return '';
   const lane = (L.lanes.find(l => l[0] === x.lane) || [])[1] || '';
   const codes = ST.easy ? [] : stepCodes(fk, s.card);
-  return `<div class="biz"><div class="bz1"><span class="lanen">${esc(lane)}</span><span class="who">${esc(x.who)}</span></div>
+  return `<div class="biz"><div class="bz1"><span class="lanen">${esc(lane)}</span><span class="who">${lk(x.who, s.card)}</span></div>
   ${!ST.easy && x.br.length ? `<div class="brl">${x.br.map(b => `<span class="brc">${esc(b[0])}<small>${esc(b[1])}</small></span>`).join('')}</div>` : ''}
-  <dl class="rows"><div><dt class="rt">きっかけ</dt><dd>${esc(x.trig)}</dd></div><div><dt class="rt">目的</dt><dd>${esc(x.aim)}</dd></div></dl>
-  <div class="imp">${x.imp.map(m => `<b class="${areaCls(m[0])}">${esc(m[0])}</b><span>${esc(m[1])}</span>`).join('')}</div>
+  <dl class="rows"><div><dt class="rt">きっかけ</dt><dd>${lk(x.trig, s.card)}</dd></div><div><dt class="rt">目的</dt><dd>${lk(x.aim, s.card)}</dd></div></dl>
+  <div class="imp">${x.imp.map(m => `<b class="${areaCls(m[0])}">${esc(m[0])}</b><span>${lk(m[1], s.card)}</span>`).join('')}</div>
   ${x.forms.length ? `<div class="chips">${x.forms.map(f => FM[f] ? `<button class="chip fmc" data-fm="${f}">帳票：${esc(FM[f].name)}</button>` : '').join('')}</div>` : ''}
-  <details class="sd"><summary>重視すること${codes.length ? '・使う画面' : ''}・出典</summary><ul class="fit" style="font-size:13.5px">${x.focus.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-  ${codes.length ? `<div class="cdl">${codes.map(c => `<button data-gcode="${esc(c[0])}"><code>${esc(c[0])}</code><span>${esc(c[2])}${c[6] ? '（' + esc(c[6]) + '）' : ''}</span></button>`).join('')}</div>` : ''}
+  <details class="sd"><summary>重視すること${codes.length ? '・使う画面' : ''}・出典</summary><ul class="fit" style="font-size:13.5px">${x.focus.map(f => `<li>${lk(f, s.card)}</li>`).join('')}</ul>
+  ${codes.length ? `<div class="cdl">${codes.map(c => `<button data-gcode="${esc(c[0])}"><code>${esc(c[0])}</code><span>${esc(c[2])}${c[6] ? '（' + esc(c[6]) + (c[8] ? '／日本語の画面：' + esc(c[8]) : '') + '）' : ''}</span></button>`).join('')}</div>` : ''}
   <div class="chips" style="margin-top:6px">${kbadge(x.k, true)}</div>${srcList(x.src)}</details></div>`;
 }
 // ---------- マスタの項目・設定 ----------
@@ -740,7 +1024,7 @@ function viewMaster() {
   <div class="dh"><h3 style="margin:6px 0">${esc(M.name)} ${kbadge(M.k, true)}</h3>${cardChip(M.card)}</div><p class="lead">${esc(M.intro)}</p>`;
   if (!ST.easy) h += `<div class="cdl" style="margin-bottom:8px">${M.codes.map(c => { const g = gl(c); return g ? `<button data-gcode="${esc(c)}"><code>${esc(c)}</code><span>${esc(g[2])}</span></button>` : ''; }).join('')}</div>`;
   h += M.segs.map(([n, lv, fs, src]) => `<div class="mseg"><h4>${esc(n)}</h4><div class="lv">組織のレベル：${esc(lv)}</div>
-    <dl class="mf">${fs.map(f => `<dt>${esc(f[0])}${f[2] !== 'k1' ? ' ' + kbadge(f[2], true) : ''}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>${srcDet(src)}</div>`).join('');
+    <dl class="mf">${fs.map(f => `<dt>${esc(f[0])}${f[2] !== 'k1' ? ' ' + kbadge(f[2], true) : ''}</dt><dd>${lk(f[1])}</dd>`).join('')}</dl>${srcDet(src)}</div>`).join('');
   return h + (M.note ? `<p class="note">${esc(M.note)}</p>` : '');
 }
 function viewConfig() {
@@ -748,7 +1032,7 @@ function viewConfig() {
   const l = D.config.filter(c => cg === 'all' || c[1] === cg);
   return `<p class="lead">新人が会議や資料でよく聞く設定の名前と、それで何が決まるかです。設定の画面の操作は、会社の手順にしたがってください。</p><div class="warn" style="margin-bottom:10px">${esc(D.configNote)}</div>
   ${fgChips(gs, cg, 'cg')}` + l.map(c => `<div class="cfg"><div class="th"><b>${esc(c[2])}</b>${kbadge(c[7], true)}</div>
-    <dl class="rows"><div><dt class="rt">決めること</dt><dd>${esc(c[3])}</dd></div><div><dt class="rt">効くところ</dt><dd>${esc(c[4])}</dd></div>${ST.easy ? '' : `<div><dt class="rt">場所</dt><dd>${esc(c[5])}</dd></div>`}</dl>
+    <dl class="rows"><div><dt class="rt">決めること</dt><dd>${lk(c[3])}</dd></div><div><dt class="rt">効くところ</dt><dd>${lk(c[4])}</dd></div>${ST.easy ? '' : `<div><dt class="rt">場所</dt><dd>${esc(c[5])}</dd></div>`}</dl>
     <div class="chips">${c[6].map(cardChip).join('')}</div>${srcDet(c[8])}</div>`).join('');
 }
 // ---------- 現場 ----------
@@ -776,10 +1060,10 @@ function viewForm(f) {
   const sec = (t, b) => `<div class="sec"><h4>${t}</h4>${b}</div>`;
   return `<div class="wrap dt"><button class="back" data-fmback>‹ もどる</button><div class="dh"><span class="qk">帳票・${esc(f.g)}</span>${bmBtn(f.id)}</div>
   <h2>${esc(f.name)}</h2><div class="en">${esc(f.en)}</div>
-  ${sec('どの伝票から作るか', `<p>${esc(f.frm)}</p><div class="chips">${cardChip(f.card)}</div>`)}
+  ${sec('どの伝票から作るか', `<p>${lk(f.frm)}</p><div class="chips">${cardChip(f.card)}</div>`)}
   ${sec('主な項目', `<ul class="fit">${f.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
-  ${sec('法令との関係 ' + kbadge(f.law[1], true), `<p>${esc(f.law[0])}</p>`)}
-  ${sec('SAP では ' + kbadge(f.sap[1], true), `<p>${esc(f.sap[0])}</p>${codeChips(f.codes)}`)}
+  ${sec('法令との関係 ' + kbadge(f.law[1], true), `<p>${lk(f.law[0])}</p>`)}
+  ${sec('SAP では ' + kbadge(f.sap[1], true), `<p>${lk(f.sap[0])}</p>${codeChips(f.codes)}`)}
   ${sec('見本（架空の会社）', paper(f.sample))}
   <p class="note" style="margin-top:8px">法令の説明は学習のための一般的なまとめです。帳票の様式と記載事項は、会社の決まりと専門家の確認にしたがってください。</p>
   <div class="sec"><h4>出典（確認日 ${esc(D.checked)}）</h4>${srcList(f.src)}</div></div>`;
@@ -787,19 +1071,19 @@ function viewForm(f) {
 function viewTerms() {
   const seg = `<div class="seg">${[['biz', '業務の用語'], ['jargon', '言い回し'], ['enjp', '英語と日本語']].map(([k, n]) => `<button data-tv="${k}" aria-pressed="${V.tv === k}">${n}</button>`).join('')}</div>`;
   if (V.tv === 'jargon') return seg + `<p class="lead">現場でよく聞く言い回しと、SAP でいうと何にあたるかです。${kbadge('k3', true)}</p>` +
-    FD.jargon.map(j => `<div class="jg"><b>${esc(j[0])}</b><p>${esc(j[1])}</p><dl class="rows"><div><dt class="rd">SAP では</dt><dd>${esc(j[2])}</dd></div></dl><div class="chips">${cardChip(j[3])}</div></div>`).join('');
+    FD.jargon.map(j => `<div class="jg"><b>${esc(j[0])}</b><p>${lk(j[1])}</p><dl class="rows"><div><dt class="rd">SAP では</dt><dd>${lk(j[2])}</dd></div></dl><div class="chips">${cardChip(j[3])}</div></div>`).join('');
   if (V.tv === 'enjp') return seg + `<p class="lead">SAP の資料や画面は英語のことが多いので、英語と日本語を並べました。日本語は、SAP Learning 日本語版の表記を優先し、ないものは作成者の訳です。画面の表記は版や言語の設定で変わることがあります。</p>
     <input class="search" id="eq" type="search" placeholder="英語・日本語でさがす（例：Goods Receipt）" value="${esc(V.eq)}" aria-label="英語・日本語でさがす"><div class="gl" id="elist">${ejList()}</div>`;
   const bl = D.cards.filter(c => c.cat === 'biz'); V.lastList = bl.map(c => c.id);
   return seg + `<p class="lead">締め日・掛け・検収・承認・督促など、現場でよく聞く業務の用語です（${bl.length}語）。タップするとカードが開きます。</p><div class="list">${bl.map(cardItem).join('')}</div>`;
 }
 function ejList() {
-  const q = V.eq.trim().toLowerCase();
-  const l = D.enjp.filter(r => !q || (r[0] + ' ' + r[1]).toLowerCase().includes(q));
+  const q = norm(V.eq);
+  const l = D.enjp.filter(r => !q || norm(r[0] + ' ' + r[1]).includes(q));
   return l.length ? l.map(ejItem).join('') : '<p class="empty">見つかりませんでした。</p>';
 }
 const ejItem = r => `<button class="ej" data-card="${r[3]}"><div class="e1">${esc(r[0])}</div><div class="e2"><span>${esc(r[1])}</span><span class="gk">${esc(JPN[r[2]] || '')}</span></div></button>`;
-const tList = (h, cls, n, a) => `<h5 class="${cls}"><i>${n}</i>${h}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const tList = (h, cls, n, a) => `<h5 class="${cls}"><i>${n}</i>${h}</h5><ul>${a.map(x => `<li>${lk(x)}</li>`).join('')}</ul>`;
 const troubleBox = t => `<div class="tb" id="t-${t.id}"><div class="th"><b>${esc(t.title)}</b>${bmBtn(t.id)}</div>
   <div class="chips">${t.msg ? `<span class="chip code">${esc(t.msg)}</span>` : ''}<span class="chip code" style="font-family:inherit">${esc(t.g)}</span></div>
   ${tList('原因', 'h-c', '1', t.cause)}${tList('確かめる場所', 'h-k', '2', t.check)}${tList('直し方', 'h-f', '3', t.fix)}
@@ -813,7 +1097,7 @@ function viewTrouble() {
 function viewErp() {
   return `<h3 style="margin-top:4px">ERP を入れる前と後（AS-IS／TO-BE）</h3><p class="lead">ERP は、会計・購買・販売・在庫・生産などのデータを1つのデータベースで管理し、全社で同じデータを使えるようにするしくみです（データのよりどころが1つになる）。${kbadge('k1', true)}</p>
   <p class="note">「入れる前」はよくある例です。会社によってちがいます。</p>` +
-  FD.asis.map(a => `<div class="ab"><b>${esc(a.t)}</b><div class="as"><h5>入れる前（AS-IS）</h5>${esc(a.asis)}</div><div class="tob"><h5>入れた後（TO-BE）</h5>${esc(a.tobe)}</div>
+  FD.asis.map(a => `<div class="ab"><b>${esc(a.t)}</b><div class="as"><h5>入れる前（AS-IS）</h5>${lk(a.asis)}</div><div class="tob"><h5>入れた後（TO-BE）</h5>${lk(a.tobe)}</div>
     <div class="mlabel">SAP では</div><ul class="fit" style="font-size:13.5px">${a.sap.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="chips">${kbadge(a.k, true)}${a.cards.map(cardChip).join('')}</div>${srcDet(a.src)}</div>`).join('') +
   `<h3>気をつけること</h3>` + FD.asisNote.map(n => `<div class="jg"><b>${esc(n[0])}</b> ${kbadge(n[2], true)}<p>${esc(n[1])}</p>${srcDet(n[3])}</div>`).join('');
@@ -823,7 +1107,7 @@ function viewBm() {
   const items = ST.bm.slice().reverse().map(id => C[id] ? cardItem(C[id]) : FM[id] ? formItem(FM[id]) : TR[id] ? `<button class="li" data-tgo="${id}"><div class="n"><b>${esc(TR[id].title)}</b></div><div class="meta"><span class="ct">お困りごと・${esc(TR[id].g)}</span><span class="star">★ しおり</span></div></button>` : '').join('');
   return `<div class="wrap">${cvSeg()}<p class="lead">カード・帳票・お困りごとの「☆ しおり」をタップすると、ここに入ります（新しい順）。</p><div class="list">${items || '<p class="empty">しおりはまだありません。</p>'}</div></div>`;
 }
-const has = (q, a) => a.join(' ').toLowerCase().includes(q);
+const has = (q, a) => norm(a.join(' ')).includes(q);
 function searchMore(q) {
   if (!q) return '';
   const fs = FD.forms.filter(f => has(q, [f.name, f.en, f.frm, f.items.join(' '), f.law[0], f.sap[0], f.codes.join(' ')]));
@@ -831,7 +1115,9 @@ function searchMore(q) {
   const js = FD.jargon.filter(j => has(q, j));
   const gs = D.gloss.filter(g => has(q, [g[0], g[2], g[6]])).slice(0, 8);
   const es = D.enjp.filter(r => has(q, [r[0], r[1]])).slice(0, 8);
+  const ws = D.start.proj.words.filter(w => has(q, [w[0], w[1]]));
   let h = '';
+  if (ws.length) h += `<div class="srh">プロジェクトの言葉（${ws.length}）</div><div class="gl">${ws.map(w => `<button class="gr" data-card="${w[2]}"><div class="gt"><b>${esc(w[0])}</b></div><p>${esc(w[1])}</p><small>カード：${esc(cname(w[2]))} ›</small></button>`).join('')}</div>`;
   if (fs.length) h += `<div class="srh">帳票（${fs.length}）</div><div class="list">${fs.map(formItem).join('')}</div>`;
   if (ts.length) h += `<div class="srh">お困りごと（${ts.length}）</div><div class="list">${ts.map(t => `<button class="li" data-tgo="${t.id}"><div class="n"><b>${esc(t.title)}</b>${t.msg ? `<span>${esc(t.msg)}</span>` : ''}</div><div class="meta"><span class="ct">${esc(t.g)}</span></div></button>`).join('')}</div>`;
   if (js.length) h += `<div class="srh">現場の言い回し（${js.length}）</div>` + js.map(j => `<button class="gr" data-card="${j[3]}"><div class="gt"><b>${esc(j[0])}</b></div><p>${esc(j[1])}</p><small>カード：${esc(cname(j[3]))} ›</small></button>`).join('');
@@ -850,12 +1136,20 @@ function allQ() {
   D.cards.forEach(c => out.push({id:'w:' + c.id, t:'word', c}));
   D.quiz.why.forEach(m => out.push({id:m.id, t:'why', m}));
   D.cards.forEach(c => out.push({id:'y:' + c.id, t:'why', c}));
+  D.cases.forEach(cs => cs.steps.forEach((st, i) => out.push({id:'c:' + cs.id + ':' + i, t:'case', cs, st, i})));
   return out;
 }
-const QKIND = {order:'ならべかえ', mcq:'伝票と取消', pair:'どっち？', word:'ことば', why:'なぜ？'};
-const qcard = x => x.t === 'why' ? (x.m ? x.m.card : x.c.id) : x.t === 'mcq' ? x.m.card : x.t === 'pair' ? (x.p.card || (x.s[1] === 'a' ? x.p.a : x.p.b)) : x.t === 'word' ? x.c.id : x.o.card;
+const QKIND = {order:'ならべかえ', mcq:'伝票と取消', pair:'どっち？', word:'ことば', why:'なぜ？', case:'ケース'};
+const qcard = x => x.t === 'case' ? x.st.card : x.t === 'why' ? (x.m ? x.m.card : x.c.id) : x.t === 'mcq' ? x.m.card : x.t === 'pair' ? (x.p.card || (x.s[1] === 'a' ? x.p.a : x.p.b)) : x.t === 'word' ? x.c.id : x.o.card;
 const qName = k => k.startsWith('cat:') ? CATN[k.slice(4)] : k.startsWith('day:') ? `${+k.slice(4) + 1}日目` : '';
+const csName = k => { const c = k.startsWith('case:') && D.cases.find(x => x.id === k.slice(5)); return c ? c.title : ''; };
+const caseDone = cs => cs.steps.every((st, i) => ST.q['c:' + cs.id + ':' + i]);
 function startQuiz(kind) {
+  if (kind === 'case' || kind.startsWith('case:')) {
+    const cs = kind.length > 5 ? D.cases.find(c => c.id === kind.slice(5)) : (D.cases.find(c => !caseDone(c)) || shuffle(D.cases)[0]);
+    V.quiz = {kind:'case:' + cs.id, list:cs.steps.map((st, i) => prep({id:'c:' + cs.id + ':' + i, t:'case', cs, st, i})), i:0, ok:0, ans:null, wrong:[]};
+    return;
+  }
   let pool = allQ().filter(x => kind === 'mix' || kind === 'due' || kind.includes(':') || x.t === kind);
   if (kind === 'due') pool = pool.filter(x => isDue(ST.q[x.id]));
   if (kind.startsWith('cat:')) pool = pool.filter(x => C[qcard(x)] && C[qcard(x)].cat === kind.slice(4));
@@ -867,6 +1161,7 @@ function startQuiz(kind) {
   V.quiz = {kind, list:pool.slice(0, n).map(prep), i:0, ok:0, ans:null, wrong:[]};
 }
 function prep(x) {
+  if (x.t === 'case') return Object.assign({}, x, {opts:shuffle(x.st.a), right:x.st.a[0]});
   if (x.t === 'mcq' || (x.t === 'why' && x.m)) return Object.assign({}, x, {opts:shuffle(x.m.a), right:x.m.a[0]});
   if (x.t === 'why') {
     const c = x.c, ng = d => d.id === c.id || d.pair === c.id || c.pair === d.id || d.why === c.why;
@@ -893,17 +1188,19 @@ function viewQuiz() {
     ${m('pair', '対', 'どっち？', `まちがえやすい組み合わせ（${cnt('pair')}問）`)}
     ${m('word', '語', 'ことば', `「ひとことで」から用語を当てる（${cnt('word')}問）`)}
     ${m('why', '何', 'なぜ？', `「なぜそうするか」を考える（${cnt('why')}問）`)}
+    ${m('case', '場', 'ケース', `現場の場面で、順に考える（${D.cases.length}件・${cnt('case')}問）`)}
     ${due ? m('due', '復', '復習の問題', `今日の復習 ${due}問`) : ''}</div>
+    <h3>ケースをえらぶ</h3><div class="qcases">${D.cases.map(c => `<button data-quiz="case:${c.id}">${caseDone(c) ? '✓ ' : ''}${esc(c.title)}</button>`).join('')}</div>
     <h3>分野をえらぶ</h3><div class="cats">${D.cats.map(([k, n]) => `<button data-quiz="cat:${k}">${esc(n)}</button>`).join('')}</div></div>`;
   }
   if (!Q.list.length) return `<div class="wrap"><h2>クイズ</h2><p class="empty">この範囲の問題はありません。</p><div class="btns"><button class="btn pri" data-qmenu>クイズのメニュー</button></div></div>`;
   if (Q.i >= Q.list.length) {
     return `<div class="wrap"><h2>おつかれさまでした</h2><div class="big"><b>${Q.ok} / ${Q.list.length}</b><span>正解</span></div>
     ${Q.wrong.length ? `<p class="lead">まちがえた問題は、今日の復習に入りました。カードで確かめましょう。</p><div class="chips">${[...new Set(Q.wrong)].map(cardChip).join('')}</div>` : '<p class="lead">全問正解です。正解した問題は、少しあとにまた出ます。</p>'}
-    <div class="btns"><button class="btn ghost" data-qmenu>クイズのメニュー</button><button class="btn pri" data-quiz="${Q.kind}">もう一度</button></div></div>`;
+    <div class="btns"><button class="btn ghost" data-qmenu>クイズのメニュー</button><button class="btn pri" data-quiz="${Q.kind}">もう一度</button></div>${Q.kind.startsWith('case:') ? '<div class="btns"><button class="btn" data-quiz="case">次のケースへ</button></div>' : ''}</div>`;
   }
   const x = Q.list[Q.i], card = qcard(x);
-  let h = `<div class="wrap"><div class="qhead"><span>${QKIND[x.t]}${qName(Q.kind) ? '・' + esc(qName(Q.kind)) : ''}</span><span>${Q.i + 1} / ${Q.list.length}</span></div><div class="qbar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>`;
+  let h = `<div class="wrap"><div class="qhead"><span>${QKIND[x.t]}${qName(Q.kind) ? '・' + esc(qName(Q.kind)) : ''}${csName(Q.kind) ? '・' + esc(csName(Q.kind)) : ''}</span><span>${Q.i + 1} / ${Q.list.length}</span></div><div class="qbar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>`;
   if (x.t === 'order') {
     h += `<div class="qq">${esc(x.o.title)}${x.o.k ? ' ' + kbadge(x.o.k, true) : ''}</div><p class="qk">はじめのものから順にタップ</p>
     <div class="picked">${x.picked.map((p, i) => `<div class="${Q.ans && Q.ans.bad.includes(i) ? 'ng' : ''}"><i>${i + 1}</i>${esc(p)}</div>`).join('')}</div>
@@ -911,13 +1208,15 @@ function viewQuiz() {
     ${!Q.ans && x.picked.length ? '<div class="btns"><button class="btn ghost" data-undo>やりなおす</button></div>' : ''}`;
     if (Q.ans) h += `<div class="res ${Q.ans.ok ? 'ok' : 'ng'}"><b>${Q.ans.ok ? '正解！' : 'おしい'}</b>${Q.ans.ok ? '' : '正しい順番：' + x.o.items.map((s, i) => `${i + 1}. ${esc(s)}`).join('　')}<div class="sl">${x.o.src.map(s => `<a href="${esc(D.src[s][2])}" target="_blank" rel="noopener">出典</a>`).slice(0, 1).join('')}<a href="#" data-card="${card}">カードを見る</a></div></div><div class="btns"><button class="btn pri" data-next>${Q.i + 1 < Q.list.length ? '次へ' : '結果を見る'}</button></div>`;
   } else {
-    const prompt = x.t === 'why' ? (x.m ? x.m.q : `「${x.c.name}」は、なぜそうする（何のためにある）？`) : x.t === 'mcq' ? x.m.q : x.t === 'pair' ? `「${x.s[0]}」はどっち？` : `「${x.c.one}」にあてはまる用語は？`;
-    h += `<div class="qq">${esc(prompt)}${x.t === 'why' ? ' ' + kbadge('k3', true) : ''}</div><div class="opts ${x.two ? 'two' : ''}">${x.opts.map((o, i) => {
+    const prompt = x.t === 'case' ? x.st.q : x.t === 'why' ? (x.m ? x.m.q : `「${x.c.name}」は、なぜそうする（何のためにある）？`) : x.t === 'mcq' ? x.m.q : x.t === 'pair' ? `「${x.s[0]}」はどっち？` : `「${x.c.one}」にあてはまる用語は？`;
+    if (x.t === 'case') h += `<div class="story"><b>${esc(x.cs.title)}</b><p>${lk(x.cs.story)}</p><small>このケースの ${x.i + 1} / ${x.cs.steps.length} 問目</small></div>`;
+    h += `<div class="qq">${esc(prompt)}${x.t === 'why' ? ' ' + kbadge('k3', true) : x.t === 'case' ? ' ' + kbadge(x.st.k, true) : ''}</div><div class="opts ${x.two ? 'two' : ''}">${x.opts.map((o, i) => {
       let cl = ''; if (Q.ans) { if (o === x.right) cl = 'ok'; else if (i === Q.ans.pick) cl = 'ng'; }
       return `<button class="opt ${cl}" data-opt="${i}" ${Q.ans ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`;
     if (Q.ans) {
       let exp = '', src = [];
-      if (x.t === 'mcq' || (x.t === 'why' && x.m)) { exp = x.m.exp; src = x.m.src; }
+      if (x.t === 'case') { exp = x.st.exp; src = x.st.src; }
+      else if (x.t === 'mcq' || (x.t === 'why' && x.m)) { exp = x.m.exp; src = x.m.src; }
       else if (x.t === 'why') { exp = x.c.name + '：' + x.c.why + '（「なぜそうするか」は作成者の説明）'; src = x.c.src.slice(0, 1); }
       else if (x.t === 'pair') { const rc = C[x.s[1] === 'a' ? x.p.a : x.p.b]; exp = `答え：${x.right}。` + (rc ? rc.one : (C[x.p.card].pn || '')); src = (rc || C[x.p.card]).src.slice(0, 1); }
       else { exp = x.c.name + '：' + x.c.one; src = x.c.src.slice(0, 1); }
@@ -946,11 +1245,11 @@ function viewCourse() {
 }
 function viewDay(i) {
   const d = D.course[i], [a, b] = dayProg(d);
-  const fn = d.fig[0] === 'field' ? '現場（用語・帳票・お困りごと）' : {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
+  const fn = d.fig[0] === 'start' ? 'はじめの一歩（' + SVN[d.fig[1]] + '）' : d.fig[0] === 'field' ? '現場（用語・帳票・お困りごと）' : {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
   return `<div class="wrap"><button class="back" data-dayback>‹ 学習にもどる</button><div class="qk">${i + 1}日目</div><h2>${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p>
   <div class="pb"><i style="width:${a / b * 100}%"></i></div><p class="note">覚えたカード ${a} / ${b}</p>
   <div class="btns"><button class="btn pri" data-fc="day:${i}">① カードを順に見る</button></div>
-  <div class="btns"><button class="btn" data-gofig="${d.fig[0]}" data-gofl="${d.fig[1] || ''}" data-gomd="${d.fig[2] || 'n'}">② ${d.fig[0] === 'field' ? '' : '図解を見る：'}${esc(fn)}</button></div>
+  <div class="btns"><button class="btn" data-gofig="${d.fig[0]}" data-gofl="${d.fig[1] || ''}" data-gomd="${d.fig[2] || 'n'}">② ${d.fig[0] === 'field' || d.fig[0] === 'start' ? '' : '図解を見る：'}${esc(fn)}</button></div>
   <div class="btns"><button class="btn" data-quiz="day:${i}">③ この日のクイズ</button></div>
   <h3>この日のカード</h3><div class="chips">${d.cards.map(id => `<button class="chip" data-card="${id}">${learned(id) ? '✓ ' : ''}${esc(cname(id))}</button>`).join('')}</div></div>`;
 }
@@ -997,8 +1296,8 @@ function viewFC() {
 function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
-  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応を学ぶための、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li></ul>
+  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP の基本操作・簿記の超入門・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
@@ -1022,7 +1321,7 @@ function render(keepScroll) {
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
   const rb = $('#nav [data-t="review"]'); let dt = rb.querySelector('.dot');
   if (due) { if (!dt) { dt = document.createElement('span'); dt.className = 'dot'; rb.appendChild(dt); } dt.textContent = due > 99 ? '99+' : due; } else if (dt) dt.remove();
-  app.innerHTML = V.tab === 'home' ? viewHome() : V.tab === 'flow' ? viewFig() : V.tab === 'cards' ? viewCards() : V.tab === 'field' ? viewField() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
+  app.innerHTML = V.tab === 'home' ? viewHome() : V.tab === 'start' ? viewStart() : V.tab === 'flow' ? viewFig() : V.tab === 'cards' ? viewCards() : V.tab === 'field' ? viewField() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
   app.scrollTop = keepScroll ? y : 0;
   if (!restoring) pushNav(y);
 }
@@ -1045,6 +1344,11 @@ document.addEventListener('click', e => {
   if (d.go) { goTo(d.go); return; }
   if ('resume' in d) { if (ST.last) { Object.assign(V, ST.last); V.cardFrom = null; V.fmFrom = null; render(); } return; }
   if (d.fz) { ST.fz = +d.fz; save(); applyFz(); render(true); return; }
+  if (d.sv) { V.sv = d.sv; render(); return; }
+  if (d.ck) { if (ST.ck[d.ck]) delete ST.ck[d.ck]; else ST.ck[d.ck] = 1; save(); render(true); return; }
+  if ('gd' in d) { ST.gd = 1; save(); render(true); return; }
+  if ('nl' in d) { ST.nl = d.nl === '1' ? 1 : 0; save(); render(true); return; }
+  if ('goday' in d) { V.card = null; V.cardFrom = null; V.fc = null; V.tab = 'review'; V.day = +d.goday; render(); return; }
   if (d.gost) { const el = document.getElementById('st-' + d.gost); if (el) { el.scrollIntoView({block:'start'}); const b = el.querySelector('.box'); if (b) b.classList.add('hl'); } return; }
   if (d.gcode) { V.tab = 'cards'; V.card = null; V.cardFrom = null; V.cv = 'gloss'; V.gk = 'all'; V.ga = 'all'; V.gq = d.gcode; render(); return; }
   if (d.mm) { V.mm = d.mm; render(true); return; }
@@ -1070,6 +1374,7 @@ document.addEventListener('click', e => {
   if (d.day) { V.day = +d.day; V.fc = null; render(); return; }
   if ('dayback' in d) { V.day = null; render(); return; }
   if (d.gofig === 'field') { V.tab = 'field'; V.fv = d.gofl || 'terms'; V.fm = null; render(); return; }
+  if (d.gofig === 'start') { V.tab = 'start'; V.sv = d.gofl || 'ops'; render(); return; }
   if (d.gofig) { V.tab = 'flow'; V.fig = d.gofig; if (d.gofl) { if (d.gofig === 'trace') V.tr = d.gofl; else { V.flow = d.gofl; V.mode = d.gomd; } } render(); return; }
   if (d.flow) { V.flow = d.flow; render(); return; }
   if (d.mode) { V.mode = d.mode; render(true); return; }
@@ -1090,7 +1395,7 @@ document.addEventListener('click', e => {
   if ('flip' in d) { V.fc.open = true; render(true); return; }
   if (d.fcm) { mark(ST.c, V.fc.list[V.fc.i].id, d.fcm === '1'); V.fc.i++; V.fc.open = false; render(); return; }
   if ('fcend' in d) { V.fc = null; render(); return; }
-  if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおりも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; save(); render(); } return; }
+  if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; $('#hlist').innerHTML = homeList(); } });
 (function init() { applyFz(); const m = location.hash.match(/^#c=(\w+)/); if (m && C[m[1]]) { V.tab = 'cards'; V.card = m[1]; } render(); })();

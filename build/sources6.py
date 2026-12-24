@@ -1,0 +1,65 @@
+# 出典の追加（はじめの一歩：SAP の操作・簿記・プロジェクト・キャリア）確認日 2026-12-25
+GROUPS6 = [('com', 'SAP のウェブサイト・SAP Community'), ('exam', '資格・検定の公式サイト')]
+LC = 'https://learning.sap.com/courses/'
+K6 = 'https://userapps.support.sap.com/sap/support/knowledge/en/'
+FD = 'https://www.sap.com/design-system/fiori-design-web/'
+S6 = {
+  # SAP の操作
+  'x6_gui': ('learn', 'Describing SAP GUI Functions, Help, and Personalization（F1・F4・コマンド欄・お気に入り・パラメータ）', LC + 'technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/describing-sap-gui-functions-help-and-personalization', ''),
+  'x6_gui2': ('learn', 'Introducing the SAP GUI（SAP メニュー・ユーザーメニュー・コマンド欄）', LC + 'introducing-sap-abap-platform-fundamentals/introducing-the-sap-gui-1', ''),
+  'x6_guiel': ('learn', 'Navigating SAP Menus Details（画面の各部：メニューバー・システムツールバー・ステータスバー）', LC + 'business-processes-in-sap-hcm-on-s-4hana/navigating-sap-menus-details', '人事（HCM）の講座'),
+  'x6_flp': ('learn', 'Navigating the SAP Fiori Launchpad（スペースとページが標準の配置）', LC + 'implementing-sap-s-4hana-cloud-private-edition/navigating-the-sap-fiori-launchpad_dfb26034-4672-4530-bfb1-e4cf9859c9e4', 'S/4HANA Cloud Private Edition の講座'),
+  'x6_flpd': ('com', 'SAP Fiori Design Guidelines「SAP Fiori Launchpad」（タイル・ロールにもとづく表示）', FD + 'v1-148/foundations/integration-and-services/sap-fiori-launchpad/launchpad', 'SAPUI5 1.148 の版'),
+  'x6_space': ('com', 'SAP Fiori Design Guidelines「SAP Fiori Launchpad Spaces」（スペースとページ）', FD + 'v1-139/foundations/integration-and-services/sap-fiori-launchpad/sap-fiori-launchpad-spaces', 'SAPUI5 1.139 の版'),
+  'x6_lr': ('com', 'SAP Fiori Design Guidelines「List Report Floorplan」（一覧の画面とバリアント）', FD + 'v1-154/page-types/floorplans/list-report-floorplan-sap-fiori-element/usage', 'SAPUI5 1.154 の版'),
+  'x6_lr84': ('com', 'SAP Fiori Design Guidelines「List Report Floorplan」（一覧から詳細のオブジェクトページへ）', 'https://experience.sap.com/fiori-design-web/v1-84/list-report-floorplan-sap-fiori-element', 'SAPUI5 1.84 の版'),
+  'x6_vm': ('com', 'SAP Fiori Design Guidelines「Variant Management」（標準のバリアント・＊の印）', 'https://experience.sap.com/fiori-design-web/v1-50/variant-management', 'SAPUI5 1.50 の古い版'),
+  'x6_var': ('help', 'Variants（選択の条件を保存したもの）', 'https://help.sap.com/saphelp_em900/helpdata/en/4e/47976ad4ea3c44e10000000a15822b/content.htm', '古い版のヘルプ（SAP EM 9.0）'),
+  'x6_appid': ('learn', 'Understanding SAP Fiori Application Types（App ID の見方：ユーザーのメニューの About）', LC + 'exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/understanding-sap-fiori-application-types', ''),
+  'x6_fal': ('learn', 'Discovering Business Role Content from SAP（SAP Fiori Apps Reference Library）', LC + 'configuring-roles-and-authorizations-in-sap-ehs-management-environment-management/discovering-business-role-content-from-sap', '環境管理（EHS）の講座'),
+  'x6_msg': ('help', 'ABAP Keyword Documentation「Messages」（メッセージの種類 I・S・W・E と X）', 'https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenmessages_guidl.htm', 'ABAP 7.52 の版'),
+  'x6_msg2': ('help', 'Messages（W は Enter で先へ進める・S はステータスバー）', 'https://help.sap.com/saphelp_nw73/helpdata/en/4a/43ba685a503f04e10000000a421937/content.htm', 'NetWeaver 7.3 の古い版'),
+  'x6_msgt': ('help', 'Message Processing（A：中止・X：ショートダンプ・I：小さな窓）', 'https://help.sap.com/saphelp_470/helpdata/en/9f/dbaae335c111d1829f0000e829fbfe/content.htm', 'SAP R/3 4.70 の古い版'),
+  'x6_jpp2p': ('learn', '購買発注管理の実行（日本語版：アプリの日本語の名前）', LC + 'executing-basic-erp-processes-with-sap-s-4hana-jp/%E8%B3%BC%E8%B2%B7%E7%99%BA%E6%B3%A8%E7%AE%A1%E7%90%86%E3%81%AE%E5%AE%9F%E8%A1%8C', '日本語版'),
+  'x6_jpso': ('learn', '受注管理の実行（日本語版：伝票ヘッダ・明細・納入日程行）', LC + 'executing-basic-erp-processes-with-sap-s-4hana-jp/%E5%8F%97%E6%B3%A8%E7%AE%A1%E7%90%86%E3%81%AE%E5%AE%9F%E8%A1%8C-1', '日本語版'),
+  # 簿記
+  'x6_b1fin': ('learn', 'Discovering Financial Basics（借方・貸方の決まり）', LC + 'handling-accounting-in-sap-business-one/discovering-financial-basics-1', 'SAP Business One の講座。会計の一般的な決まり'),
+  'x6_b1rep': ('learn', 'Running Financial Reports in SAP Business One（貸借対照表・試算表・損益計算書）', LC + 'handling-accounting-in-sap-business-one/running-financial-reports-in-sap-business-one-1', 'SAP Business One の講座'),
+  'x6_pkey': ('learn', 'Configuring the Header and Line Items of Financial Accounting (FI) Documents（ヘッダと明細・転記キーの初期値）', LC + 'customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents', ''),
+  'x6_pkey2': ('learn', 'Explaining Posting Keys in Financial Accounting（転記キーが決めること）', LC + 'customizing-financial-document-control/explaining-posting-keys-in-financial-accounting', ''),
+  'x6_shkz': ('kba', 'KBA 2939432「Selection of Debit/Credit Indicator in Enjoy transactions」（S＝借方・H＝貸方）', K6 + '2939432', ''),
+  'x6_shkz2': ('kba', 'KBA 2543121（ACDOCA と BSEG の借方・貸方の印：Soll/Haben-Kennzeichen）', K6 + '2543121', ''),
+  'x6_boki': ('exam', '日本商工会議所 検定試験（簿記検定）', 'https://www.kentei.ne.jp/', '日本商工会議所'),
+  # プロジェクト
+  'x6_act': ('com', 'SAP「SAP Activate」（6つのフェーズ）', 'https://www.sap.com/products/erp/activate-methodology.html', ''),
+  'x6_actstr': ('learn', 'Describing the Methodology Structure（フェーズとワークストリーム）', LC + 'discovering-sap-activate-implementation-tools-and-methodology/describing-the-methodology-structure', ''),
+  'x6_actqg': ('learn', 'Discovering SAP Activate（フェーズごとの品質ゲート）', LC + 'discovering-sap-activate-agile-project-delivery/discovering-sap-activate_b99eb8ed-8a51-4975-9a29-6d3596d33bd3', ''),
+  'x6_explore': ('learn', 'Explore Phase Overview（Fit-to-Standard・デルタ・バックログ）', LC + 'discovering-sap-activate-agile-project-delivery/explore-phase-overview_f9f503a3-54e9-4868-855c-5b88f879c6ad', ''),
+  'x6_phase': ('learn', 'Analyzing each phase of SAP Activate（Fit-to-Standard の目的・ストリングテスト・統合テスト）', LC + 'discovering-sap-activate-implementation-tools-and-methodology/analyzing-each-phase-of-sap-activate_df7b9eca-6091-4ba3-a86a-12b1ff3a592e', ''),
+  'x6_test': ('learn', 'Analyzing Testing and Deploy（テストのサイクル）', LC + 'discovering-sap-activate-agile-project-delivery/analyzing-testing-and-deploy_b30e7dd2-731f-4450-b5b9-65cf3e17aa2b', ''),
+  'x6_test2': ('learn', 'Explaining the Test Strategy（単体・ストリング・受入・回帰テスト）', LC + 'implementing-sap-s-4hana-cloud-private-edition/explaining-the-test-strategy_f9e28dee-5e09-49c3-b06c-4c40cfc1f49a', 'S/4HANA Cloud Private Edition の講座'),
+  'x6_ftsprep': ('learn', 'Gathering Data in Fit-to-Standard Workshops（前もってテストスクリプトを動かす）', LC + 'exploring-core-sap-cloud-implementation-tasks/providing-an-overview-of-the-fit-to-standard-analysis-process_c87983ca-450e-4fb3-b5aa-4f58405f811b', 'クラウドの導入の講座'),
+  'x6_bp': ('learn', 'Executing a Standard Sales from Stock Process（SAP Best Practices・BD9・SAP Signavio Process Navigator）', LC + 'functions-innovations-in-sap-s-4hana-sales/executing-a-standard-sales-from-stock-process_f4aacaf6-1a5c-4f30-8d32-fd3e8e691252', ''),
+  'x6_trans': ('learn', 'Describing the Customer Transition Paths（新規導入・システムコンバージョン）', LC + 'implementing-sap-s-4hana-cloud-private-edition/describing-the-customer-transition-paths-to-sap-s-4hana-cloud-private-edition_b8aa0951-21d6-44d0-b9f5-81cd24b2b8bb', 'S/4HANA Cloud Private Edition の講座'),
+  'x6_sdt': ('learn', 'Illustrating Selective Data Transition（選択的データ移行）', LC + 'discovering-sap-activate-implementation-tools-and-methodology/illustrating-selective-data-transition_dab03cad-3061-40ed-b690-a0d7a2dccc98', ''),
+  'x6_mig': ('learn', 'Migrating Data to SAP S/4HANA Cloud Private Edition（ステージングテーブルと直接の移行）', LC + 'implementing-sap-s-4hana-cloud-private-edition/migrating-data-to-sap-s-4hana-cloud-private-edition_a200507c-9d05-4e05-bc27-34b594a90acf', 'S/4HANA Cloud Private Edition の講座'),
+  'x6_mig2': ('learn', 'Introducing the SAP S/4HANA Migration Cockpit（Migrate Your Data アプリ・すべての導入形態）', LC + 'exploring-core-sap-cloud-implementation-tasks/introducing-the-sap-s-4hana-migration-cockpit_cf8a8d2a-9c1c-4053-9727-01159c09b702', ''),
+  'x6_tr2': ('learn', 'Transport Requests for Customizing（SE09・SE10、依頼の持ち主と解放）', LC + 'technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/transport-requests-for-customizing', ''),
+  'x6_tr3': ('learn', 'Creating and Exporting Transport Requests（SE09・SE10、くわしい機能は SE01）', LC + 'technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/transport-requests-for-development-1', ''),
+  'x6_cut': ('learn', 'Executing the Production Cutover（Deploy フェーズの目的・稼働の承認）', LC + 'managing-human-capital-management-implementations-with-sap-activate/executing-the-production-cutover_e41274f6-02a0-4e73-ac13-654f399ff241', 'SAP SuccessFactors（人事）の導入の講座'),
+  'x6_hyper': ('learn', 'Managing Hypercare and Transitioning to Support（ハイパーケアと運用への引き継ぎ）', LC + 'managing-human-capital-management-implementations-with-sap-activate/managing-hypercare-and-transitioning-to-support_f7d4240b-8ed5-41bf-aad3-24ab31f3d41b', 'SAP SuccessFactors（人事）の導入の講座'),
+  'x6_cutblog': ('com', "SAP Community「SAP Project Manager's Guide to SAP Project Cutover」（計画は Realize、リハーサルと本番は Deploy）", 'https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-project-manager-s-guide-to-sap-project-cutover/ba-p/13510809', 'SAP の社員の記事'),
+  'x6_dress': ('com', 'SAP Community「How to go live when the world becomes remote overnight」（リハーサルの目的）', 'https://blogs.sap.com/2020/05/15/how-to-go-live-when-the-world-becomes-remote-overnight/', 'SAP の社員の記事（2020年）'),
+  'x6_ext': ('learn', 'Exploring the SAP S/4HANA Cloud Extensibility Model（キーユーザー・クラシック・開発者・サイドバイサイド）', LC + 'security-administrator/exploring-the-sap-s-4hana-cloud-extensibility-model', ''),
+  'x6_ext2': ('learn', 'Describing Application Development（クリーンコア・すべての導入形態で使える拡張）', LC + 'security-administrator/describing-application-development', ''),
+  'x6_ext3': ('learn', 'Utilizing the Clean Core Strategy and Extensibility Tools（まずキーユーザーの拡張を考える）', LC + 'exploring-sap-cloud-erp/utilizing-the-clean-core-strategy-and-extensibility-tools_e566204e-1bd6-4fa2-9c54-ed61ceaf98ae', 'クラウド ERP の講座'),
+  # キャリア
+  'x6_cert': ('com', 'SAP「SAP Certification」（実践的な試験・受験のしかた・資格を保つ評価）', 'https://www.sap.com/training-certification/sap-certification.html', ''),
+  'x6_certfi': ('learn', 'SAP Certified - SAP S/4HANA Cloud Private Edition, Financial Accounting（C_TS4FI：試験の例）', 'https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting', ''),
+  'x6_learn': ('learn', 'SAP Learning（無料の講座）', 'https://learning.sap.com/', ''),
+  'x6_basic': ('learn', 'Executing Basic ERP Processes with SAP S/4HANA（日本語版・無料の入門の講座）', LC + 'executing-basic-erp-processes-with-sap-s-4hana-jp', '購買〜支払・計画〜生産・受注〜入金'),
+  'x6_comm': ('com', 'SAP Community（質問とブログ）', 'https://community.sap.com/', ''),
+  'x6_help': ('help', 'SAP Help Portal（製品のヘルプ）', 'https://help.sap.com/', ''),
+  # 法令（インボイスの経過措置の見直し）
+  'g_inv_rev': ('gov', '国税庁「インボイス経過措置の見直し等」（令和8年度税制改正特集：7・5・3割控除）', 'https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm', '国税庁'),
+}
