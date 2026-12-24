@@ -15,11 +15,16 @@ from quiz3 import ORDER3, MCQ3, PAIRS3
 from cards4 import NEW4
 from field import FG, FORMS, TG, TROUBLES, ASIS, ASIS_NOTE, JARGON, ENJP
 from quiz4 import WHY
+from cards5 import NEW5
+from flows4 import LANES, LANE_NOTE
+from codes import CODES, AREAS, CAT_AREA
+from masters import MASTERS, CONFIG, CONFIG_NOTE
 import re
 CATS = CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:]
-CARDS = CARDS + NEW + NEW3 + NEW4
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
-  cards=[c['id'] for c in NEW4])]
+  cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
+  cards=[c['id'] for c in NEW5])]
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -50,8 +55,8 @@ GMEAN = {'明細カテゴリ TAS': '第三者取引（直送）の受注の明�
   'MD03': 'MRP の実行（従来の画面）', 'MIGO': '在庫移動の転記（入庫・出庫など）', 'MIR7': '請求書の保留', 'ME01': '供給元一覧の更新（Manage Source Lists）', 'ME06': '供給元一覧の分析（Analyze Source List）'}
 MVTC = {'101': 'gr', '102': 'grcan', '122': 'retv', '124': 'retv', '201': 'mvt', '261': 'gi261', '262': 'gi261', '301': 'mvt', '311': 'mvt', '453': 'ret', '541': 'subcon',
   '543': 'subcon', '551': 'mvt', '561': 'mvt', '601': 'pgi', '602': 'pgican', '651': 'ret', '653': 'ret', '701': 'mvt'}
-def gadd(term, kind, mean, card):
-    if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card]
+def gadd(term, kind, mean, card, area=None, src=None, en='', steps=None):
+    if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card, area, src or [], en, steps or []]
 for a in ABBR: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
 KINDPRE = [('明細カテゴリ ', '区分・カテゴリ'), ('納入日程行カテゴリ ', '区分・カテゴリ'), ('特殊調達 ', '区分・カテゴリ'), ('特殊在庫 ', '区分・カテゴリ'), ('計画戦略 ', '区分・カテゴリ'), ('請求関連 ', '区分・カテゴリ'), ('伝票タイプ ', '伝票タイプ')]
 for c in CARDS:
@@ -98,9 +103,23 @@ for t, m, cd in [('F110', '自動支払', 'pay'), ('F.17', '得意先の残高�
 TCARD = {'EBAN': 'pr', 'EKKO': 'po', 'EKPO': 'po', 'EKBE': 'po', 'MATDOC': 'matdoc', 'ACDOCA': 'it_acdoca', 'BKPF': 'acdoc', 'BSEG': 'acdoc', 'RBKP': 'iv', 'RSEG': 'iv',
   'VBAK': 'so', 'VBAP': 'so', 'PRCD_ELEMENTS': 'cond', 'LIKP': 'dlv', 'LIPS': 'dlv', 'VBRK': 'bill', 'VBRP': 'bill', 'VBFA': 'docflow', 'AFKO': 'prodord', 'AFPO': 'prodord',
   'RESB': 'prodord', 'AFRU': 'confirm', 'CDHDR': 'law_itgc', 'CDPOS': 'law_itgc', 'BUT000': 'bp', 'KNA1': 'bp', 'LFA1': 'bp'}
+for t, m in [('103', '入庫保留在庫への入庫（購買発注）'), ('105', '入庫保留在庫からの引渡（101 と同じ効果）')]:
+    gadd(t, '移動タイプ', m, 'gr', '在庫', ['x_mvt46', 'x_mvtkba'])
+for t, m, src in [('SA', '総勘定元帳の伝票', ['x_docfi2']), ('AB', '一般の伝票', ['x_docfi']), ('KR', '仕入先の請求書', ['x_docfi2']), ('KZ', '仕入先への支払', ['x_docfi2']),
+  ('KG', '仕入先のクレジットメモ', ['x_docfi2']), ('DR', '得意先の請求書', ['x_docfi']), ('DZ', '得意先の入金', ['x_docfi']), ('DG', '得意先のクレジットメモ', ['x_docfi']),
+  ('RE', '請求書照合でできる伝票（総額）', ['x_docrv', 'x_ivnum']), ('RN', '請求書照合でできる伝票（純額）', ['x_ivnum']), ('RV', '請求伝票から会計への転送', ['x_docrv']),
+  ('WA', '出庫・振替・その他の入庫', ['x_docwawe']), ('WE', '購買発注・製造指図に対する入庫', ['x_docwawe'])]:
+    gadd(t + '（会計）', '伝票タイプ', '会計伝票の伝票タイプ：' + m, 'acdoc', '会計', src)
 for t, n in TABLE_NAMES.items(): gadd(t, 'テーブル', n, TCARD.get(t, 'it_tables'))
 for c in CARDS:
     for t in c.get('tables', []): gadd(t[0], 'テーブル', t[1], TCARD.get(t[0], c['id']))
+CC = {c['id']: c for c in CARDS}
+APPN = {r[2] for r in CODES if r[1] == 'アプリ' and r[2]}
+for t in [t for t, g in GL.items() if g[1] == 'アプリ' and t in APPN]: del GL[t]
+for r in CODES:
+    GL[r[0]] = [r[0], r[1], r[3], r[4], r[5], r[7], r[2], r[6]]
+for g in GL.values():
+    if not g[4]: g[4] = '在庫' if g[1] == '移動タイプ' else CAT_AREA.get(CC[g[3]]['cat'], 'その他') if g[3] in CC else 'その他'
 GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '出力タイプ', '区分・カテゴリ', '設定', 'ABAP の命令'].index(g[1]), g[0]))
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -192,6 +211,36 @@ err += [('enjp', e[0]) for e in ENJP if e[2] not in ids or e[3] not in S]
 for w in WHY:
     if w['card'] not in ids or len(set(w['a'])) != 4: err.append(('why', w['id']))
     err += [('wsrc', w['id'], x) for x in w['src'] if x not in S]
+KSET = {'k1', 'k2', 'k3', 'k4', 'k5'}
+for g in GLOSS:
+    if g[4] not in AREAS: err.append(('garea', g[0], g[4]))
+    err += [('gsrc', g[0], x) for x in g[5] if x not in S]
+    for st in g[7]:
+        f, c = st.split(':')
+        if f not in FLOWS or c not in [x['card'] for x in FLOWS[f]['steps']]: err.append(('gstep', g[0], st))
+if len({r[0] for r in CODES}) != len(CODES): err.append(('dup codes',))
+err += [('codek', r[0]) for r in CODES if r[8] not in KSET or r[1] not in ('トランザクション', 'アプリ')]
+FMI = {f['id'] for f in FORMS}
+for fk, L in LANES.items():
+    lk = [l[0] for l in L['lanes']]
+    steps = [x['card'] for x in FLOWS[fk]['steps']]
+    if set(steps) != set(L['fx']): err.append(('lane steps', fk))
+    for ck, x in L['fx'].items():
+        if x['lane'] not in lk or x['lane'] == 'x' or x['k'] not in KSET: err.append(('lane', fk, ck))
+        err += [('lform', ck, f) for f in x['forms'] + [e[2] for e in x['ext'] if e[2]] + ([x['inner']] if x['inner'] else []) if f not in FMI]
+        err += [('lsrc', ck, s_) for s_ in x['src'] if s_ not in S]
+        if not (x['trig'] and x['aim'] and x['focus'] and x['imp']): err.append(('lane empty', ck))
+GT = {g[0] for g in GLOSS}
+for m in MASTERS:
+    if m['card'] not in ids: err.append(('mcard', m['id']))
+    err += [('mcode', m['id'], c) for c in m['codes'] if c not in GT]
+    for sg in m['segs']:
+        err += [('msrc', m['id'], x) for x in sg[3] if x not in S]
+        err += [('mk', m['id'], f[0]) for f in sg[2] if f[2] not in KSET]
+for c in CONFIG:
+    err += [('ccard', c[0], x) for x in c[6] if x not in ids] + [('csrc', c[0], x) for x in c[8] if x not in S]
+    if c[7] not in KSET: err.append(('ck', c[0]))
+if len({c[0] for c in CONFIG}) != len(CONFIG): err.append(('dup config',))
 fids = [x['id'] for x in FORMS + TROUBLES] + [w['id'] for w in WHY]
 if len(fids) != len(set(fids)) or set(fids) & (ids | set(qids)): err.append(('field ids',))
 if err:
@@ -202,7 +251,8 @@ now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
             ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
-            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
+            lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
@@ -218,4 +268,4 @@ man = {"name": "ERPコンサルタント学習ツール", "short_name": "ERP学�
                  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                  {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 open(os.path.join(OUT, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1))
-print('built', ver, len(html), 'bytes;', len(CARDS), 'cards,', len(MCQ), 'mcq,', sum(len(p['s']) for p in PAIRS), 'pair items,', len(ORDER), 'order,', len(GLOSS), 'gloss,', len(FORMS), 'forms,', len(TROUBLES), 'troubles,', len(EJ), 'enjp')
+print('built', ver, len(html), 'bytes;', len(CARDS), 'cards,', len(MCQ), 'mcq,', sum(len(p['s']) for p in PAIRS), 'pair items,', len(ORDER), 'order,', len(GLOSS), 'gloss,', len(CODES), 'codes,', len(MASTERS), 'masters,', len(CONFIG), 'config,', len(FORMS), 'forms,', len(TROUBLES), 'troubles,', len(EJ), 'enjp')
