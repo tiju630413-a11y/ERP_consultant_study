@@ -43,6 +43,43 @@ p{margin:6px 0}
 .seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 4px;font-size:14px;cursor:pointer;color:var(--ink2);min-width:0}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .seg.rv button[aria-pressed="true"].r{color:var(--rev)}
+.seg.fig button{font-size:13.5px;padding:8px 2px}
+.orgsvg{width:100%;max-width:480px;display:block;margin:4px auto 6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.orgsvg .on rect{fill:#fff;stroke:#14263d;stroke-width:1.4}
+.orgsvg .on text{font-size:12px;fill:#14263d;font-weight:700}
+.orgsvg .on{cursor:pointer}
+.orgsvg .on.free rect{stroke-dasharray:4 3;fill:#f8f9fa}
+.orgsvg .oe{stroke:#8a97a6;stroke-width:1.3}
+.orgsvg .oe.ds{stroke-dasharray:4 3}
+.orgsvg .ol{font-size:9.5px;fill:#0f6e66;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.orgsvg .ol.k2{fill:var(--k2)}
+.orgsvg .ol.sm{font-size:8.5px;fill:#6b7a8c;font-weight:400}
+.spine{display:flex;flex-direction:column;gap:0;margin:4px 0}
+.sp{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:9px;padding:7px 10px;cursor:pointer;max-width:calc(100% - 36px)}
+.sp b{display:block;font-size:15px}.sp small{color:var(--mut);font-size:12px}
+.sp-ar{font-size:12px;color:var(--mut);padding:2px 0 2px 18px}
+.rels{display:flex;flex-direction:column;gap:8px}
+.rel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.rl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-n{font-size:12px;font-weight:700;color:var(--acc);background:var(--acc2);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rel p{font-size:13.5px;margin:6px 0 4px;color:var(--ink2)}
+.rs{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+details.sd{font-size:12.5px;margin-top:4px;flex:1;min-width:0}
+details.sd summary{color:var(--data);cursor:pointer}
+.mapc{background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:4px 12px 10px;margin:12px 0}
+.mapc h3{margin-top:10px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.inputs .cl{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;font-size:13.5px}
+.inputs .cl small{display:block;color:var(--mut);font-size:11.5px}
+.chain.res .cl{border:2px solid var(--kane)}
+.mrows{margin-top:10px;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:12.5px;background:#fff}
+.mrows>div{display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.mrows>div span{padding:5px 7px;border-top:1px solid #eef0f2;min-width:0}
+.mrows .mh span{background:var(--kaneb);color:var(--kane);font-weight:700;border-top:0}
+.mje{margin-top:10px}.mjt{font-weight:700;font-size:14px;cursor:pointer}
+.tbls{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px}
+.tbls div{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.tbls code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#eef1f4;border:1px solid #d8dde3;border-radius:6px;padding:0 6px;white-space:nowrap}
 .intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .intro p{font-size:14px;margin:3px 0 0}
 .tx-d{color:var(--data);font-weight:700}.tx-m{color:var(--mono);font-weight:700}.tx-k{color:var(--kane);font-weight:700}
@@ -189,7 +226,7 @@ p{margin:6px 0}
 </header>
 <main id="app"></main>
 <nav id="nav">
-  <button data-t="flow" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M8 6l8 5M8 18l8-5"/></svg>流れ</button>
+  <button data-t="flow" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M8 6l8 5M8 18l8-5"/></svg>図解</button>
   <button data-t="cards"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="13" height="17" rx="2"/><path d="M8 8h5M8 12h5M8 16h3M20 6.5v12a2 2 0 0 1-2 2"/></svg>カード</button>
   <button data-t="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.5M12 17h.01"/></svg>クイズ</button>
   <button data-t="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6"/><path d="M12 8v4l2.8 1.8"/></svg>復習</button>
@@ -219,7 +256,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'flow', flow:'p2p', mode:'n', cat:'all', q:'', card:null, quiz:null, fc:null};
+const V = {tab:'flow', fig:'flow', tr:'p2p', flow:'p2p', mode:'n', cat:'all', q:'', card:null, quiz:null, fc:null};
 // ---------- 共通の部品 ----------
 const kbadge = (k, short) => `<span class="k ${k}">${short ? {k1:'明確',k2:'標準の場合',k3:'作成者の説明',k4:'要専門家確認'}[k] : KN[k]}</span>`;
 const cardChip = id => C[id] ? `<button class="chip" data-card="${id}">${esc(C[id].name)}</button>` : '';
@@ -235,9 +272,79 @@ function srcList(ids) {
   return `<ul class="src">${ids.map(i => { const s = D.src[i]; if (!s) return ''; return `<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a>${s[3] ? `<small>${esc(s[3])}</small>` : ''}</li>`; }).join('')}</ul>`;
 }
 // ---------- 流れ ----------
+const FIGS = [['flow', '流れ'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う']];
+function viewFig() {
+  let h = `<div class="wrap">${ST.intro ? '' : `<div class="intro"><b>はじめに</b><p>1つの業務で、<span class="tx-d">データ（伝票）</span>・<span class="tx-m">モノ（在庫）</span>・<span class="tx-k">カネ（会計）</span>が同時に動きます。「流れ」で業務のつながりを、「組織」で組織の割当を、「つながり」でマスタと仕訳の関係を、「1件を追う」で伝票番号とテーブルを見られます。カードで用語を、クイズと復習で定着させましょう。</p><button class="sw2" data-intro>とじる</button></div>`}
+  <div class="seg fig">${FIGS.map(([k, n]) => `<button data-fig="${k}" aria-pressed="${V.fig === k}">${n}</button>`).join('')}</div>`;
+  h += V.fig === 'org' ? viewOrg() : V.fig === 'map' ? viewMap() : V.fig === 'trace' ? viewTrace() : viewFlow();
+  return h + '</div>';
+}
+const srcDet = ids => ids && ids.length ? `<details class="sd"><summary>出典（${ids.length}）</summary>${srcList(ids)}</details>` : '';
+const cname = id => C[id] ? C[id].name : id;
+// 組織の全体図（SVG）。座標は viewBox 340×392 の中
+const ON = {client:[125,8,'クライアント'], ccode:[125,70,'会社コード'], coa:[2,70,'勘定コード表'], coarea:[248,70,'管理領域'],
+  sorg:[2,140,'販売組織'], plant:[125,140,'プラント'], porg:[248,140,'購買組織'],
+  sarea:[2,210,'販売エリア'], sloc:[125,210,'保管場所'], pgrp:[248,210,'購買グループ'],
+  soff:[2,298,'営業所'], shpt:[248,280,'出荷ポイント'], sgrp:[2,368,'営業グループ']};
+const OW = 90, OH = 30;
+const OE = [['client','ccode','1:多','v'],['coa','ccode','1:多','h'],['ccode','coarea','多:1','h'],['ccode','plant','1:多','v'],
+  ['sorg','ccode','多:1','d'],['porg','ccode','多:1 任意','d',1],['sorg','plant','多:多','h'],['plant','porg','多:多','h'],
+  ['plant','sloc','1:多','v'],['sorg','sarea','組合せ','v'],['sarea','soff','割当','v',0,1],['soff','sgrp','割当','v',0,1],['plant','shpt','多:多','s']];
+function orgSvg() {
+  const cx = k => ON[k][0] + OW / 2, cy = k => ON[k][1] + OH / 2;
+  let g = '';
+  OE.forEach(([a, b, lab, t, dash, k2]) => {
+    let x1, y1, x2, y2, lx, ly, path = '';
+    if (t === 'v') { x1 = cx(a); y1 = ON[a][1] + OH + (a === 'sarea' ? 19 : 0); x2 = cx(b); y2 = ON[b][1]; lx = x1 + 4; ly = (y1 + y2) / 2 + 6; }
+    else if (t === 'h') { const l = ON[a][0] < ON[b][0]; x1 = l ? ON[a][0] + OW : ON[a][0]; y1 = cy(a); x2 = l ? ON[b][0] : ON[b][0] + OW; y2 = cy(b); lx = (x1 + x2) / 2; ly = y1 - 4; }
+    else if (t === 'd') { x1 = cx(a); y1 = ON[a][1]; x2 = ON[a][0] < ON[b][0] ? ON[b][0] + 8 : ON[b][0] + OW - 8; y2 = ON[b][1] + OH; lx = (x1 + x2) / 2 + (x1 < x2 ? -10 : 10); ly = (y1 + y2) / 2 + 2; }
+    else { x1 = ON[a][0] + OW; y1 = cy(a) + 6; const xm = x1 + 17; x2 = ON[b][0]; y2 = cy(b); path = `M${x1} ${y1} H${xm} V${y2} H${x2}`; lx = xm + 3; ly = ON[b][1] - 8; }
+    g += path ? `<path d="${path}" fill="none" class="oe${dash ? ' ds' : ''}"/>` : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="oe${dash ? ' ds' : ''}"/>`;
+    const anchor = t === 'h' || t === 'd' ? 'middle' : 'start';
+    g += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" class="ol${k2 ? ' k2' : ''}">${esc(lab)}</text>`;
+  });
+  Object.entries(ON).forEach(([k, [x, y, n]]) => {
+    g += `<g data-card="${k}" class="on${k === 'pgrp' ? ' free' : ''}"><rect x="${x}" y="${y}" width="${OW}" height="${OH}" rx="7"/><text x="${x + OW / 2}" y="${y + 19.5}" text-anchor="middle">${esc(n)}</text></g>`;
+  });
+  g += `<text x="${ON.pgrp[0] + OW / 2}" y="${ON.pgrp[1] + OH + 13}" text-anchor="middle" class="ol">割当なし</text>`;
+  g += `<text x="${ON.sarea[0] + 2}" y="${ON.sarea[1] + OH + 12}" class="ol sm">＝販売組織＋流通チャネル＋製品部門</text>`;
+  return `<svg class="orgsvg" viewBox="0 0 340 406" role="img" aria-label="組織の全体図">${g}</svg>`;
+}
+function viewOrg() {
+  const O = D.org;
+  let h = `<p class="note">線のラベルは、左（上）の組織から見た数です。例：会社コード「1:多」プラント＝1つの会社コードに複数のプラント。点線は割当が任意、青い字は古い版の資料で確かめた割当。名前をタップするとカードが開きます。</p>
+  ${orgSvg()}<h3>割当のくわしい説明</h3>`;
+  O.groups.forEach(g => {
+    h += `<h3>${esc(g.title)}</h3><div class="rels">` + g.rels.map(r => `<div class="rel"><div class="rl"><button class="chip" data-card="${r[0]}">${esc(cname(r[0]))}</button><span class="card-n">${esc(r[2])}</span>${r[1] ? `<button class="chip" data-card="${r[1]}">${esc(cname(r[1]))}</button>` : ''}</div><p>${esc(r[3])}</p><div class="rs">${kbadge(r[4], true)}${srcDet(r[5])}</div></div>`).join('') + '</div>';
+  });
+  return h;
+}
+function mapNode(n) { return `<div class="cl" data-card="${n[1]}">${esc(n[0])}${n[2] ? `<small>${esc(n[2])}</small>` : ''}</div>`; }
+function viewMap() {
+  return `<p class="note">マスタや設定が、伝票の値や仕訳の勘定をどう決めるかの図です。</p>` + D.maps.map(m => {
+    let h = `<div class="mapc"><h3>${esc(m.title)} ${kbadge(m.k, true)}</h3>${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}${m.intro ? `<p class="lead">${esc(m.intro)}</p>` : ''}`;
+    if (m.nodes) h += '<div class="chain">' + m.nodes.map((n, i) => `${i ? '<div class="ar">↓</div>' : ''}${mapNode(n)}`).join('') + '</div>';
+    if (m.inputs) h += '<div class="inputs">' + m.inputs.map(mapNode).join('') + '</div><div class="ar">↓</div><div class="chain res">' + mapNode(m.result) + '</div>';
+    if (m.rows) h += `<div class="mrows"><div class="mh"><span>取引</span><span>借方</span><span>貸方</span></div>` + m.rows.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('') + '</div>';
+    if (m.jes) h += m.jes.map(j => `<div class="mje"><div class="mjt" data-card="${j[2]}">${esc(j[0])}</div>${je(j[1])}</div>`).join('');
+    return h + srcDet(m.src) + '</div>';
+  }).join('');
+}
+function viewTrace() {
+  const T = D.trace[V.tr];
+  let h = `<div class="seg">${Object.entries(D.trace).map(([k]) => `<button data-tr="${k}" aria-pressed="${V.tr === k}">${esc(D.flows[k].name)}</button>`).join('')}</div>
+  <h3 style="margin-top:4px">${esc(T.title)} ${kbadge('k3', true)}</h3><p class="note">${esc(T.intro)}</p><ol class="steps">`;
+  T.steps.forEach((s, i) => {
+    h += `<li class="step"><div class="num">${i + 1}</div><div class="box"><div class="sh" data-card="${s.card}"><span class="sl1"><b>${esc(s.label)}</b></span><span class="go">カード ›</span></div>
+    <dl class="rows"><div><dt class="rd">操作</dt><dd>${esc(s.op)}</dd></div><div><dt class="rd">伝票</dt><dd>${esc(s.doc)}</dd></div></dl>
+    <div class="tbls">${s.tables.map(t => `<div><code>${esc(t)}</code><span>${esc(D.tnames[t] || '')}</span></div>`).join('')}</div>
+    ${s.link ? `<p class="kn">${esc(s.link)}</p>` : ''}${je(s.je, s.jek)}</div></li>`;
+  });
+  return h + `</ol><div class="callout"><b>1件に決めるキー</b><p>${esc(T.keys)}</p></div>${srcDet(T.src)}`;
+}
 function viewFlow() {
   const F = D.flows[V.flow], rv = V.mode === 'r';
-  let h = `<div class="wrap">${ST.intro ? '' : `<div class="intro"><b>はじめに</b><p>1つの業務で、<span class="tx-d">データ（伝票）</span>・<span class="tx-m">モノ（在庫）</span>・<span class="tx-k">カネ（会計）</span>が同時に動きます。流れの図でつながりを見て、カードで用語を、クイズと復習で定着させましょう。「取消・返品」に切りかえると、反対の動きが見られます。</p><button class="sw2" data-intro>とじる</button></div>`}<div class="seg">${Object.entries(D.flows).map(([k, f]) => `<button data-flow="${k}" aria-pressed="${V.flow === k}">${esc(f.name)}</button>`).join('')}</div>
+  let h = `<div class="seg">${Object.entries(D.flows).map(([k, f]) => `<button data-flow="${k}" aria-pressed="${V.flow === k}">${esc(f.name)}</button>`).join('')}</div>
   <div class="seg rv"><button data-mode="n" aria-pressed="${!rv}">通常の流れ</button><button class="r" data-mode="r" aria-pressed="${rv}">取消・返品</button></div>
   <div class="legend"><span class="lg-d">データ（伝票）</span><span class="lg-m">モノ（在庫）</span><span class="lg-k">カネ（会計）</span></div>
   <p class="note">${esc(F.note)} ステップをタップするとカードが開きます。</p><ol class="steps">`;
@@ -255,11 +362,11 @@ function viewFlow() {
   h += '</ol>';
   if (rv) {
     const R = D.returns[V.flow];
-    h += `<div class="callout"><b>取消の順番</b><p>${esc(D.orderNote[V.flow].text)}</p>${srcList(D.orderNote[V.flow].src)}</div>
-    <h3>${esc(R.title)} ${kbadge(R.k, true)}</h3><p class="note">${esc(R.note)}</p><div class="chain">` +
+    h += `<div class="callout"><b>取消の順番</b><p>${esc(D.orderNote[V.flow].text)}</p>${srcList(D.orderNote[V.flow].src)}</div>`;
+    if (R) h += `<h3>${esc(R.title)} ${kbadge(R.k, true)}</h3><p class="note">${esc(R.note)}</p><div class="chain">` +
     R.steps.map((s, i) => `${i ? '<div class="ar">↓</div>' : ''}<div class="cl" data-card="${s.card}">${esc(s.label)}${s.text ? `<small>${esc(s.text)}</small>` : ''}</div>`).join('') + '</div>';
   }
-  return h + '</div>';
+  return h;
 }
 // ---------- カード ----------
 const doneMark = id => { const r = ST.c[id]; return r && r.b >= 3 ? '<span class="done">✓ 覚えた</span>' : ''; };
@@ -272,7 +379,7 @@ function viewCards() {
 function cardList() {
   const q = V.q.trim().toLowerCase();
   const co = D.cats.map(x => x[0]);
-  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' ')].join(' ').toLowerCase().includes(q))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
+  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')].join(' ').toLowerCase().includes(q))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
   return list.length ? list.map(c => `<button class="li" data-card="${c.id}"><div class="n"><b>${esc(c.name)}</b><span>${esc(c.en)}</span></div><p>${esc(c.one)}</p><div class="meta"><span class="ct">${esc(CATN[c.cat])}</span>${kbadge(c.ks[0][0], true)}${doneMark(c.id)}</div></button>`).join('') : '<p class="empty">見つかりませんでした。</p>';
 }
 function inFlow(id) {
@@ -294,6 +401,8 @@ function viewCard(c) {
   if (c.pair && C[c.pair]) h += `<div class="sec"><h4>まちがえやすい相手</h4><div class="chips">${cardChip(c.pair)}</div><p class="kn">${esc(c.pn || '')}</p></div>`;
   else if (c.pn) h += sec('まちがえやすいところ', c.pn);
   if (c.codes && c.codes.length) h += ST.easy ? `<div class="sec"><h4>コード</h4><button class="sw2" data-codes>コード（トランザクション・移動タイプ）を見る</button><div id="cdx" hidden><div class="chips">${c.codes.map(x => `<span class="chip code">${esc(x)}</span>`).join('')}</div></div></div>` : `<div class="sec"><h4>コード（トランザクション・アプリ・移動タイプ）</h4><div class="chips">${c.codes.map(x => `<span class="chip code">${esc(x)}</span>`).join('')}</div></div>`;
+  if (c.tables && c.tables.length) { const tb = `<div class="tbls">${c.tables.map(t => `<div><code>${esc(t[0])}</code><span>${esc(t[1])}</span></div>`).join('')}</div>`;
+    h += ST.easy ? `<div class="sec"><h4>テーブル</h4><button class="sw2" data-tbx>データが入るテーブルを見る</button><div id="tbx" hidden>${tb}</div></div>` : `<div class="sec"><h4>データが入るテーブル</h4>${tb}</div>`; }
   if (fl) h += `<div class="btns"><button class="btn ghost" data-goflow="${fl[0]}" data-gomode="${fl[1]}" data-gocard="${c.id}">流れの図で見る（${esc(D.flows[fl[0]].name)}）</button></div>`;
   h += `<div class="sec"><h4>確度</h4>${c.ks.map(k => `<p class="kn">${kbadge(k[0])} ${esc(k[1] || {k1:'公式の資料に書かれていることを、作成者が要約しました。',k2:'',k3:'',k4:''}[k[0]])}</p>`).join('')}<p class="kn">「日常のたとえ」「現場では」「なぜそうするか」は作成者の説明です。</p></div>`;
   h += `<div class="sec"><h4>出典（確認日 ${esc(D.checked)}）</h4>${srcList(c.src)}</div>`;
@@ -413,7 +522,7 @@ function viewFC() {
 function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
-  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、伝票と会計のつながり、IT の基礎と SAP の対応を学ぶための、個人が作った非公式のツールです。</p>
+  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、IT の基礎と SAP の対応を学ぶための、個人が作った非公式のツールです。</p>
   <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
@@ -437,7 +546,7 @@ function render(keepScroll) {
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
   const rb = $('#nav [data-t="review"]'); let dt = rb.querySelector('.dot');
   if (due) { if (!dt) { dt = document.createElement('span'); dt.className = 'dot'; rb.appendChild(dt); } dt.textContent = due > 99 ? '99+' : due; } else if (dt) dt.remove();
-  app.innerHTML = V.tab === 'flow' ? viewFlow() : V.tab === 'cards' ? viewCards() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
+  app.innerHTML = V.tab === 'flow' ? viewFig() : V.tab === 'cards' ? viewCards() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
   app.scrollTop = keepScroll ? y : 0;
 }
 function openCard(id) {
@@ -461,13 +570,16 @@ document.addEventListener('click', e => {
   if (d.t) { if (V.card) { history.replaceState(null, '', location.pathname + location.search); V.card = null; V.cardFrom = null; } V.tab = d.t; if (d.t !== 'review') V.fc = null; render(); return; }
   if (d.card) { openCard(d.card); return; }
   if ('back' in d) { if (location.hash.startsWith('#c=')) history.back(); else closeCard(); return; }
+  if (d.fig) { V.fig = d.fig; render(); return; }
+  if (d.tr) { V.tr = d.tr; render(); return; }
   if (d.flow) { V.flow = d.flow; render(); return; }
   if (d.mode) { V.mode = d.mode; render(true); return; }
   if (d.cat) { V.cat = d.cat; render(); return; }
   if ('intro' in d) { ST.intro = 1; save(); render(true); return; }
   if ('alt' in d) { V.alt = !V.alt; render(true); return; }
   if ('codes' in d) { $('#cdx').hidden = false; t.remove(); return; }
-  if (d.goflow) { history.replaceState(null, '', location.pathname + location.search); V.card = null; V.cardFrom = null; V.tab = 'flow'; V.flow = d.goflow; V.mode = d.gomode; render(); const el = document.getElementById('st-' + d.gocard) || document.querySelector(`.rv1[data-card="${d.gocard}"]`); if (el) { el.scrollIntoView({block:'center'}); const b = el.querySelector('.box') || el; b.classList.add('hl'); } return; }
+  if ('tbx' in d) { $('#tbx').hidden = false; t.remove(); return; }
+  if (d.goflow) { history.replaceState(null, '', location.pathname + location.search); V.card = null; V.cardFrom = null; V.tab = 'flow'; V.fig = 'flow'; V.flow = d.goflow; V.mode = d.gomode; render(); const el = document.getElementById('st-' + d.gocard) || document.querySelector(`.rv1[data-card="${d.gocard}"]`); if (el) { el.scrollIntoView({block:'center'}); const b = el.querySelector('.box') || el; b.classList.add('hl'); } return; }
   if (d.cmark) { mark(ST.c, V.card, d.cmark === '1'); render(true); return; }
   if (d.quiz) { startQuiz(d.quiz); V.tab = 'quiz'; render(); return; }
   if ('qmenu' in d) { V.quiz = null; render(); return; }

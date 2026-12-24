@@ -6,6 +6,19 @@ from sources import S, GROUPS
 from cards import CARDS, CATS
 from flows import FLOWS, RETURNS, ORDER_NOTE
 from quiz import ORDER, MCQ, PAIRS
+from cards2 import CATS2, MOVE, TABLES, TABLE_SRC, NEW
+from flows2 import P2M, P2M_ORDER, ORG, MAPS, TRACE, TABLE_NAMES
+from quiz2 import ORDER2, MCQ2, PAIRS2
+CATS = CATS2
+CARDS = CARDS + NEW
+for c in CARDS:
+    if c['id'] in MOVE: c['cat'] = MOVE[c['id']]
+    if c['id'] in TABLES:
+        c['tables'] = TABLES[c['id']]
+        c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
+FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
+ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
+ORDER = ORDER + ORDER2; MCQ = MCQ + MCQ2; PAIRS = PAIRS + PAIRS2
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = '2026-12-24'
@@ -36,6 +49,23 @@ for p in PAIRS:
     for k in ('a', 'b'):
         if ('l' + k) not in p and p[k] not in ids: err.append(('pair', p['id'], k))
     if 'la' in p and p.get('card') not in ids: err.append(('pcard', p['id']))
+catids = {k for k, _ in CATS}
+err += [('cat', c['id']) for c in CARDS if c['cat'] not in catids]
+cids = [c['id'] for c in CARDS]
+if len(cids) != len(set(cids)): err.append(('dup card', [x for x in cids if cids.count(x) > 1]))
+for g in ORG['groups']:
+    for r in g['rels']:
+        if r[0] not in ids or (r[1] and r[1] not in ids): err.append(('org', r[:2]))
+        err += [('orgsrc', x) for x in r[5] if x not in S]
+for m in MAPS:
+    for nd in m.get('nodes', []) + m.get('inputs', []) + ([m['result']] if 'result' in m else []):
+        if nd[1] not in ids: err.append(('map', m['id'], nd[1]))
+    err += [('mapsrc', x) for x in m['src'] if x not in S]
+for t in TRACE.values():
+    for st in t['steps']:
+        if st['card'] not in ids: err.append(('trace', st['card']))
+        err += [('tname', x) for x in st['tables'] if x not in TABLE_NAMES]
+    err += [('trsrc', x) for x in t['src'] if x not in S]
 qids = [q['id'] for q in ORDER + MCQ] + [p['id'] for p in PAIRS]
 if len(qids) != len(set(qids)): err.append(('dup qid',))
 for on in ORDER_NOTE.values():
@@ -45,7 +75,7 @@ if err:
 
 now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
-data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE,
+data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
             quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
