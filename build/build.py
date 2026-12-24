@@ -24,11 +24,16 @@ from sources6 import S6, GROUPS6
 from cards6 import CATS6, NEW6
 from start import OPS, BOOK, PROJ, CAREER
 from quiz5 import CASES, ORDER5, MCQ5, PAIRS5, WHY5
-S.update(S6)
+from sources7 import S7
+from cards7 import CATS7, NEW7, ABBR7
+from start7 import TECH, AREA
+from quiz7 import ORDER7, MCQ7, PAIRS7, WHY7, CASES7
+S.update(S6); S.update(S7)
 GROUPS = GROUPS + GROUPS6
 import re
-CATS = [CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]]
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6
+CATS = [CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]] + CATS7
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7
+CASES = CASES + CASES7
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -42,8 +47,14 @@ COURSE = [C0[0],
     cards=['bk5', 'dc', 'it_fs', 'tb', 'pkey'])] + C0[1:] + [
   dict(t='プロジェクトの進め方', goal='SAP Activate の6つのフェーズと、Fit-to-Standard・SAP Best Practices・拡張の考え方を知る。「はじめの一歩」のプロジェクトのページで、フェーズの図を見る。', fig=['start', 'prj'],
     cards=['activate', 'bestp', 'fts', 'yoken', 'ext', 'trans3']),
-  dict(t='テスト・移行・本番稼働', goal='テストの種類・移送・データ移行・カットオーバーとハイパーケアを知る。最後に「キャリア」のページで、1年目のチェックリストを見る。', fig=['start', 'prj'],
-    cards=['testtype', 'trreq', 'mig', 'cutover', 'hyper'])]
+  dict(t='テスト・移行・本番稼働', goal='テストの種類・移送・データ移行・カットオーバーとハイパーケアを知る。', fig=['start', 'prj'],
+    cards=['testtype', 'trreq', 'mig', 'cutover', 'hyper']),
+  dict(t='技術のしくみ（1）：層とデータベース', goal='3層構造・ABAP Platform・SAP HANA・ワークプロセス・ABAP Dictionary・透過テーブルを知る。「はじめの一歩」の技術のしくみのページで、4つの段の図と、SAP GUI の画面が動くまでを見る。', fig=['start', 'tech'],
+    cards=['arch3', 'abapp', 'hana', 'colstore', 'wp', 'ddic', 'transp', 'dtel', 'dump']),
+  dict(t='技術のしくみ（2）：CDS・OData・つなぐ技術', goal='CDS ビュー・VDM・互換性ビュー・OData と SAP Gateway・RAP・RFC と IDoc を知る。技術のしくみのページで、Fiori のアプリが数字を出すまでの通り道を見る。', fig=['start', 'tech'],
+    cards=['cds', 'vdm', 'compat', 'odata', 'fes', 'rap', 'rfc', 'idoc']),
+  dict(t='4つの領域と、これからのキャリア', goal='アプリ・開発・ベイシス・インフラの4つの領域のちがいと、いっしょに働く場面を知る。最後に「キャリア」のページで、1年目のチェックリストを見る。', fig=['start', 'area'],
+    cards=['ar_app', 'ar_dev', 'ar_basis', 'ar_infra'])]
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -57,8 +68,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5
-WHY = WHY + WHY5
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7
+WHY = WHY + WHY5 + WHY7
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -77,7 +88,7 @@ MVTC = {'101': 'gr', '102': 'grcan', '122': 'retv', '124': 'retv', '201': 'mvt',
   '543': 'subcon', '551': 'mvt', '561': 'mvt', '601': 'pgi', '602': 'pgican', '651': 'ret', '653': 'ret', '701': 'mvt'}
 def gadd(term, kind, mean, card, area=None, src=None, en='', steps=None):
     if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card, area, src or [], en, steps or []]
-for a in ABBR: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
+for a in ABBR + ABBR7: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
 KINDPRE = [('明細カテゴリ ', '区分・カテゴリ'), ('納入日程行カテゴリ ', '区分・カテゴリ'), ('特殊調達 ', '区分・カテゴリ'), ('特殊在庫 ', '区分・カテゴリ'), ('計画戦略 ', '区分・カテゴリ'), ('請求関連 ', '区分・カテゴリ'), ('伝票タイプ ', '伝票タイプ')]
 for c in CARDS:
     for s in c.get('codes', []):
@@ -151,7 +162,7 @@ for g in GL.values():
 GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '出力タイプ', '区分・カテゴリ', '設定', 'ABAP の命令', 'コマンド', '転記キー', 'メッセージの種類'].index(g[1]), g[0]))
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKED = '2026-12-24'
+CHECKED = '2026-12-25'
 ids = {c['id'] for c in CARDS}
 err = []
 for c in CARDS:
@@ -302,11 +313,29 @@ for cs in CASES:
     for st in cs['steps']:
         if len(set(st['a'])) != 4 or st['card'] not in ids or st['k'] not in KSET: err.append(('casestep', cs['id'], st['q']))
         err += sid('casesrc', st['src'])
+for k in ('stack',):
+    for row in TECH[k]:
+        err += [('techcard', x[1]) for x in row[3] if x[1] not in ids] + [('techarea', x[0]) for x in row[4] if x[0] not in AREA['names']]
+for k in ('fiori', 'gui', 'link'):
+    err += [('techcard', k, r[-1]) for r in TECH[k] if r[-1] not in ids]
+err += [('techcard', r[4]) for r in TECH['words'] if r[4] not in ids] + [('techcard', x) for x in TECH['cards'] if x not in ids]
+err += sid('techsrc', TECH['stacksrc'] + TECH['fiorisrc'] + TECH['guisrc'] + TECH['vdmsrc'] + TECH['compatsrc'] + TECH['linksrc'])
+GT0 = {r[0] for r in CODES}
+err += [('techcode', c) for g in TECH['codes'] for c in g[1] if c not in GT0]
+for a in AREA['areas']:
+    if a['id'] not in AREA['names'] or a['card'] not in ids: err.append(('area', a['id']))
+    err += [('areacode', c) for c in a['tools'] if c not in GT0] + sid('areasrc', [a['role'][2]] + [l[1] for l in a['learn']])
+err += sid('areasrc', AREA['areasrc'])
+for b in AREA['bound']:
+    if b[1] not in AREA['names'] or any(x not in AREA['names'] for x in b[2]): err.append(('bound', b[0]))
+for cp in AREA['coop']:
+    err += [('coop', r[2]) for r in cp[1] if r[0] not in AREA['names'] or r[2] not in ids] + sid('coopsrc', cp[2])
+err += [('areacard', x) for x in AREA['cards'] if x not in ids]
 cid = [c['id'] for c in CASES]
 if len(cid) != len(set(cid)) or set(cid) & (ids | set(qids) | set(fids)): err.append(('case ids',))
-used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV], ensure_ascii=False)
-unused = [k for k in S6 if "'" + k + "'" not in used and '"' + k + '"' not in used]
-if unused: print('UNUSED S6', unused)
+used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES], ensure_ascii=False)
+unused = [k for k in list(S6) + list(S7) if '"' + k + '"' not in used]
+if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
 # ---- 説明の中の用語のリンク ----
@@ -319,10 +348,14 @@ LALIAS = {'伝票': 'doc', '明細': 'doc', 'ヘッダ': 'doc', '転記': 'post'
   'バックログ': 'activate', 'スプリント': 'activate', 'Fit-to-Standard': 'fts', 'デルタ要件': 'fts', 'SAP Best Practices': 'bestp', '要件定義': 'yoken', '単体テスト': 'testtype', 'ストリングテスト': 'testtype',
   '統合テスト': 'testtype', 'ユーザー受入テスト': 'testtype', '回帰テスト': 'testtype', '新規導入': 'trans3', 'システムコンバージョン': 'trans3', '選択的データ移行': 'trans3', 'データ移行': 'mig',
   'マイグレーションコックピット': 'mig', '移送依頼': 'trreq', 'カスタマイジング依頼': 'trreq', 'ワークベンチ依頼': 'trreq', 'カットオーバー': 'cutover', 'リハーサル': 'cutover', 'ハイパーケア': 'hyper',
-  'クリーンコア': 'ext', 'キーユーザーの拡張': 'ext', 'ステータスバー': 'msg', 'コマンド欄': 'cmd', 'SAP Easy Access': 'gui', 'SAP GUI': 'gui', 'ランチパッド': 'flp', 'SAP Fiori ランチパッド': 'flp', 'タイル': 'flp',
+  'クリーンコア': 'ext', 'キーユーザーの拡張': 'ext', 'ステータスバー': 'msg', 'コマンド欄': 'cmd', 'SAP Easy Access': 'gui', 'SAP GUI': 'gui', 'ラウンチパッド': 'flp', 'SAP Fiori ラウンチパッド': 'flp', 'タイル': 'flp',
   'パラメータ ID': 'upar', 'リストレポート': 'lr', 'オブジェクトページ': 'lr', '入力ヘルプ': 'f4', 'バリアント': 'variant', '仮払消費税': 'kariharai', '仮受消費税': 'kariharai', '前受金': 'maeuke', '前払金': 'maeuke',
   '収益認識': 'law_rev', '出荷基準': 'law_ship', '検収基準': 'law_ship', 'インボイス': 'law_inv', '適格請求書': 'law_inv', '下請法': 'law_tori', 'J-SOX': 'law_jsox', 'IT 全般統制': 'law_itgc',
-  '支払ブロック': 'block', '許容範囲': 'block', '自動支払': 'pay', 'GR/IR 勘定': 'grir', '部品表': 'bom', 'BOM': 'bom', 'MRP': 'mrp', '与信': 'credit', '移動タイプ': 'mvt', 'BP': 'bp', '棚卸資産': 'hyoka', '固定資産': 'genka', '販売伝票': 'so', '購買伝票': 'po'}
+  '支払ブロック': 'block', '許容範囲': 'block', '自動支払': 'pay', 'GR/IR 勘定': 'grir', '部品表': 'bom', 'BOM': 'bom', 'MRP': 'mrp', '与信': 'credit', '移動タイプ': 'mvt', 'BP': 'bp', '棚卸資産': 'hyoka', '固定資産': 'genka', '販売伝票': 'so', '購買伝票': 'po',
+  '列ストア': 'colstore', '行ストア': 'colstore', 'デルタストア': 'colstore', 'ディスパッチャ': 'wp', 'ワークプロセス': 'wp', 'データ要素': 'dtel', 'ABAP SQL': 'ddic',
+  'CDS ビューエンティティ': 'cds', 'ABAP CDS': 'cds', 'VDM': 'vdm', '消費ビュー': 'vdm', '基本ビュー': 'vdm', '複合ビュー': 'vdm', 'インターフェースビュー': 'vdm',
+  'SAP Gateway': 'odata', 'OData サービス': 'odata', 'SAP Web Dispatcher': 'fes', 'RFC 接続先': 'rfc', 'RFC': 'rfc', 'BAPI': 'rfc', 'IDoc': 'idoc', 'ALE': 'idoc',
+  'ダンプ': 'dump', 'ベイシス': 'ar_basis', 'Basis': 'ar_basis', 'インフラ': 'ar_infra', 'サイジング': 'ar_infra', 'Quick Sizer': 'ar_infra', 'IMG': 'ar_app', 'ADT': 'rap'}
 LK = {}
 for c in CARDS:
     if c['id'] in LNOAUTO: continue
@@ -342,7 +375,7 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
             ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()

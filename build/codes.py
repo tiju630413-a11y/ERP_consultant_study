@@ -108,16 +108,33 @@ CODES = [
  ['CA03', T, '', '作業手順の照会', 'routing', 'マスタ', [], ['x_ca01'], 'k1'],
  ['C223', T, '', '製造バージョンの保守', 'prodver', 'マスタ', [], ['x_c223'], 'k1'],
  # 基本操作・移送
- ['SE09', T, 'Transport Organizer', '移送依頼の管理（移送管理）', 'trreq', 'その他', [], ['x6_tr2', 'x6_tr3'], 'k1'],
- ['SE10', T, 'Transport Organizer', '移送依頼の管理（SE09 と同じ画面）', 'trreq', 'その他', [], ['x6_tr2', 'x6_tr3'], 'k1'],
- ['SE01', T, '', '移送依頼の管理（くわしい機能）', 'trreq', 'その他', [], ['x6_tr3'], 'k1'],
+ ['SE09', T, 'Transport Organizer', '移送依頼の管理（移送管理）', 'trreq', '技術', [], ['x6_tr2', 'x6_tr3'], 'k1'],
+ ['SE10', T, 'Transport Organizer', '移送依頼の管理（SE09 と同じ画面）', 'trreq', '技術', [], ['x6_tr2', 'x6_tr3'], 'k1'],
+ ['SE01', T, '', '移送依頼の管理（くわしい機能）', 'trreq', '技術', [], ['x6_tr3'], 'k1'],
  ['SEARCH_SAP_MENU', T, '', 'SAP メニューを文字でさがす', 'gui', 'その他', [], ['x6_gui'], 'k1'],
  ['SEARCH_USER_MENU', T, '', 'ユーザーメニューを文字でさがす', 'gui', 'その他', [], ['x6_gui'], 'k1'],
+ # 技術（定義・Fiori・監視・つなぐ・移送・ユーザー・設定）
+ ['SE11', T, 'ABAP Dictionary', 'ABAP Dictionary（テーブルなどの定義を見る・作る）', 'ddic', '技術', [], ['x7_se11'], 'k1'],
+ ['SE80', T, 'ABAP Workbench', 'ABAP の開発の画面（ABAP Workbench）', 'ar_dev', '技術', [], ['x7_gw', 'x7_se80'], 'k1'],
+ ['SEGW', T, 'SAP Gateway Service Builder', 'OData サービスを作る（従来の作り方）', 'odata', '技術', [], ['x7_gw', 'x7_odatacds'], 'k1'],
+ ['/IWFND/MAINT_SERVICE', T, '', 'SAP Gateway のサービスの管理（有効化など）', 'odata', '技術', [], ['x7_gw'], 'k1'],
+ ['/IWFND/GW_CLIENT', T, '', 'SAP Gateway のサービスのテスト', 'odata', '技術', [], ['x7_gw'], 'k1'],
+ ['SM50', T, 'Process Overview', 'ワークプロセスの今の状態を見る（プロセスの概要）', 'wp', '技術', [], ['x7_sm50'], 'k1'],
+ ['ST22', T, 'ABAP Runtime Error', 'ショートダンプ（実行時エラー）の分析', 'dump', '技術', [], ['x7_trace'], 'k1'],
+ ['SM21', T, 'System Log', 'システムログ', 'dump', '技術', [], ['x7_trace'], 'k1'],
+ ['ST01', T, 'System Trace', 'システムトレース', 'dump', '技術', [], ['x7_trace'], 'k1'],
+ ['ST05', T, 'Performance Analysis', '性能の分析（SQL のトレースなど）', 'dump', '技術', [], ['x7_trace'], 'k1'],
+ ['SM59', T, 'RFC Destinations', 'RFC 接続先の作成・変更・テスト', 'rfc', '技術', [], ['x7_sm59', 'x7_rfc'], 'k1'],
+ ['STMS', T, 'Transport Management System', '移送の管理（取込の一覧・取込）', 'trreq', '技術', [], ['x7_stms'], 'k1'],
+ ['SU01', T, 'User Maintenance', 'ユーザーの保守', 'it_acl', '技術', [], ['x7_su01', 'x7_pfcg'], 'k1'],
+ ['PFCG', T, 'Role Maintenance', 'ロールの保守（権限を入れて、ユーザーに割り当てる）', 'it_acl', '技術', [], ['x7_pfcg'], 'k1'],
+ ['SPRO', T, '', 'IMG（導入ガイド）を開いて設定する', 'ar_app', '技術', [], ['x7_spro'], 'k1'],
+ ['SM30', T, '', 'テーブルの保守（設定のテーブルを保守する）', 'ar_app', '技術', [], ['x7_spro'], 'k1'],
 ]
 # 業務の名前の順
-AREAS = ['購買', '在庫', '販売', '出荷', '会計', '生産', 'マスタ', 'その他']
+AREAS = ['購買', '在庫', '販売', '出荷', '会計', '生産', 'マスタ', '技術', 'その他']
 CAT_AREA = {'p2p': '購買', 'o2c': '販売', 'p2m': '生産', 'fi': '会計', 'co': '会計', 'org': 'マスタ', 'mst': 'マスタ',
-            'biz': 'その他', 'ind': 'その他', 'law': 'その他', 'it': 'その他', 'ops': 'その他', 'prj': 'その他'}
+            'biz': 'その他', 'ind': 'その他', 'law': 'その他', 'it': 'その他', 'ops': 'その他', 'prj': 'その他', 'tec': '技術', 'role': '技術'}
 
 # アプリの日本語の名前（SAP Learning 日本語版で確かめたものだけ）
 JANAME = {'F0842A': '購買発注管理', 'F0843': '購買伝票の入庫転記', 'F0859': 'サプライヤ請求書登録'}

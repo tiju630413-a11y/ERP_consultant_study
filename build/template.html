@@ -483,6 +483,63 @@ details.sd summary{color:var(--data);cursor:pointer}
 .wr .wt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wr b{font-size:calc(14px*var(--z));overflow-wrap:anywhere}.wr>span:last-child{display:block;color:var(--ink2)}
 html[data-fz="1.12"] .seg.f4,html[data-fz="1.25"] .seg.f4{grid-template-columns:1fr 1fr}
 .qcases{display:grid;gap:5px}.qcases button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;font-size:calc(13.5px*var(--z))}
+.seg.sv6 button{line-height:1.3}
+html[data-fz="1.12"] .seg.sv6,html[data-fz="1.25"] .seg.sv6{grid-template-columns:1fr 1fr}
+.stk{margin:8px 0}
+.stl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:7px 10px}
+.stl0{border-left-color:#3d7fd1}.stl1{border-left-color:var(--acc)}.stl2{border-left-color:#c07a1c}.stl3{border-left-color:#7a3fa0}
+.stl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.stl-h b{font-size:calc(15px*var(--z))}.stl-h small{color:var(--mut);font-size:calc(12px*var(--z))}
+.stl p{margin:2px 0 0;font-size:calc(13px*var(--z));color:var(--ink2)}
+.stl-w{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.stk-a{text-align:center;color:var(--mut);font-size:calc(15px*var(--z));line-height:1.2;padding:1px 0}
+.arb{display:inline-block;border-radius:6px;padding:1px 7px;font-size:calc(11.5px*var(--z));font-weight:700;line-height:1.6;color:#fff;max-width:100%}
+.arb-app{background:var(--acc)}.arb-dev{background:var(--data)}.arb-basis{background:#a1520b}.arb-infra{background:#7a3fa0}
+.arb.o{background:#fff;border:1px solid currentColor}.arb-app.o{color:var(--acc)}.arb-dev.o{color:var(--data)}.arb-basis.o{color:#a1520b}.arb-infra.o{color:#7a3fa0}
+.stl-w .arb{font-weight:400}
+.pth{list-style:none;margin:6px 0;padding:0 0 0 16px;border-left:3px solid #b7cde8;counter-reset:pt}
+.pth li{position:relative;padding:4px 0 7px 10px;counter-increment:pt;font-size:calc(13.5px*var(--z))}
+.pth li:before{content:counter(pt);position:absolute;left:-28px;top:4px;width:21px;height:21px;border-radius:50%;background:var(--data);color:#fff;font-size:calc(11.5px*var(--z));font-weight:700;display:flex;align-items:center;justify-content:center}
+.pth b{display:block;font-size:calc(14px*var(--z))}.pth li>span{display:block;color:var(--ink2)}.pth .chip{margin-top:3px}
+.vdmx{margin:8px 0}
+.vd{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:calc(13px*var(--z))}
+.vd b{display:block;font-size:calc(14px*var(--z))}.vd code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--data);overflow-wrap:anywhere;font-size:calc(12.5px*var(--z))}.vd span{color:var(--ink2)}
+.vd.vdt{background:#fbf0e3;border-color:#ecd2b0}
+.vd-a{text-align:center;color:var(--mut);font-size:calc(12px*var(--z));padding:1px 0}
+.cpx{display:grid;grid-template-columns:1fr;gap:2px;margin:8px 0}
+.cp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:calc(13px*var(--z));line-height:1.5;min-width:0}
+.cp b{display:block;font-size:calc(14px*var(--z));overflow-wrap:anywhere}.cp span{color:var(--ink2)}.cp.cpn{border:2px solid var(--acc)}
+.cp-a{text-align:center;color:var(--mut);font-size:calc(12px*var(--z))}
+.cmw{display:grid;gap:5px}
+.cmr{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;width:100%;font-size:calc(13px*var(--z))}
+.cmr b{display:block;font-size:calc(14px*var(--z))}.cmr>span{display:block;color:var(--ink2)}
+.cmr dl{margin:3px 0 0}.cmr dl div{display:grid;grid-template-columns:auto 1fr;gap:6px;padding:1px 0}
+.cmr dt{font-size:calc(11px*var(--z));font-weight:700;background:#eef1f4;border-radius:5px;padding:0 6px;color:var(--ink2);align-self:start;margin-top:2px}.cmr dd{margin:0;color:var(--ink2);overflow-wrap:anywhere}
+.tcg{margin:8px 0}.tcg>b{font-size:calc(13px*var(--z));color:var(--ink2)}
+.tcl{display:grid;gap:3px;margin-top:3px}.tcl>div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:calc(13px*var(--z))}
+.tcl .chip{margin:0;white-space:nowrap}.tcl span{color:var(--ink2);min-width:0}
+html[data-fz="1.12"] .tcl>div,html[data-fz="1.25"] .tcl>div{grid-template-columns:1fr}
+.a4{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:stretch;margin:8px 0}
+.a4b{border:0;border-radius:12px;padding:9px 8px;text-align:center;cursor:pointer;color:#fff;line-height:1.35;min-width:0}
+.a4b b{display:block;font-size:calc(15px*var(--z))}.a4b small{display:block;font-size:calc(12px*var(--z));opacity:.92}.a4b em{display:block;font-style:normal;font-size:calc(11px*var(--z));opacity:.85;margin-top:2px}
+.a4b.w{grid-column:1 / -1}
+.a4-app{background:var(--acc)}.a4-dev{background:var(--data)}.a4-basis{background:#a1520b}.a4-infra{background:#7a3fa0}
+.a4x{align-self:center;text-align:center;color:var(--ink2);font-size:calc(18px*var(--z));line-height:1.1}.a4x small{display:block;font-size:calc(10px*var(--z));color:var(--mut)}
+.a4v{grid-column:1 / -1;text-align:center;font-size:calc(12px*var(--z));color:var(--ink2);padding:1px 0}
+.arc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:calc(13.5px*var(--z))}
+.arc-app{border-top-color:var(--acc)}.arc-dev{border-top-color:var(--data)}.arc-basis{border-top-color:#a1520b}.arc-infra{border-top-color:#7a3fa0}
+.arh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.arh b{font-size:calc(16px*var(--z))}.arh small{color:var(--mut);font-size:calc(12px*var(--z))}
+.arc>p{margin:3px 0;color:var(--ink2)}
+.arc dl{margin:4px 0}.arc dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:6px;padding:3px 0;border-top:1px solid #f0f2f4}
+.arc dt{font-size:calc(11.5px*var(--z));font-weight:700;color:var(--ink2);padding-top:2px}.arc dd{margin:0;color:var(--ink2);min-width:0;overflow-wrap:anywhere}
+.arc dd ul{margin:0;padding-left:16px}.arc dd.chips{margin:0}
+.bnd{display:grid;gap:4px}
+.bnd>div{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:calc(13px*var(--z))}
+.bnd .bw{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;align-items:center;max-width:12em}.bnd .bw small{color:var(--mut)}
+html[data-fz="1.12"] .bnd>div,html[data-fz="1.25"] .bnd>div{grid-template-columns:1fr}html[data-fz="1.12"] .bnd .bw,html[data-fz="1.25"] .bnd .bw{justify-content:flex-start;max-width:none}
+.coop{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.pth .chip,.coop .chip,.tb2 .chip,.arc .chip,.tcg .chip{white-space:normal;max-width:100%;text-align:left}
+.coop li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:calc(13.5px*var(--z))}
+.coop li>p{margin:3px 0 0;color:var(--ink2)}.coop .chip{margin-top:4px}
 .hl{animation:hl 1.6s ease-out}
 @keyframes hl{0%{box-shadow:0 0 0 3px #3fb6a8}100%{box-shadow:0 0 0 0 transparent}}
 </style>
@@ -576,6 +633,7 @@ function viewFig() {
 const srcDet = ids => ids && ids.length ? `<details class="sd"><summary>出典（${ids.length}）</summary>${srcList(ids)}</details>` : '';
 const cname = id => C[id] ? C[id].name : id;
 const GT = new Set(D.gloss.map(g => g[0]));
+const GLM = {}; D.gloss.forEach(g => GLM[g[0]] = g);
 const codeBtn = x => { const t = x.replace(/（.*$/, '').replace(/^(移動タイプ|取消) /, '').split('・')[0].trim(); return GT.has(t) ? `<button class="chip code" data-gcode="${esc(t)}">${esc(x)}</button>` : `<span class="chip code">${esc(x)}</span>`; };
 // 組織の全体図（SVG）。座標は viewBox 340×392 の中
 const ON = {client:[125,8,'クライアント'], ccode:[125,70,'会社コード'], coa:[2,70,'勘定コード表'], coarea:[248,70,'管理領域'],
@@ -697,7 +755,7 @@ function viewGloss() {
   return `<div class="wrap">${cvSeg()}
   <input class="search" id="gq" type="search" placeholder="略語・コードでさがす（例：MIGO）" value="${esc(V.gq)}" aria-label="略語・コードをさがす">
   <div class="cats">${GKINDS.map(k => `<button data-gk="${esc(k)}" aria-pressed="${V.gk === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
-  <div class="cats"><span class="cl0">業務：</span>${['all'].concat(D.areas).map(k => `<button data-ga="${esc(k)}" aria-pressed="${V.ga === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
+  <div class="cats"><span class="cl0">分野：</span>${['all'].concat(D.areas).map(k => `<button data-ga="${esc(k)}" aria-pressed="${V.ga === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
   ${ST.easy ? '<p class="note">やさしい版でも、この一覧ではコードを表示します。</p>' : ''}<div class="gl" id="glist">${glossList()}</div></div>`;
 }
 function glossList() {
@@ -754,14 +812,14 @@ function viewCard(c) {
   return h;
 }
 // ---------- はじめの一歩 ----------
-const SV = [['ops', 'SAPの操作'], ['book', '簿記'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
-const SVN = {ops:'SAP の操作', book:'簿記の超入門', prj:'プロジェクトの仕事', career:'キャリア'};
+const SV = [['ops', 'SAPの操作'], ['book', '簿記'], ['tech', '技術のしくみ'], ['area', '4つの領域'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
+const SVN = {ops:'SAP の操作', book:'簿記の超入門', tech:'技術のしくみ', area:'4つの領域', prj:'プロジェクトの仕事', career:'キャリア'};
 const yen = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP');
 const mn = n => `<i class="mn">${n}</i>`;
 const icSearch = '<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
 const icVh = '<svg viewBox="0 0 16 16"><rect x="2" y="4.5" width="8" height="9" rx="1"/><path d="M6 4.5V2.5h8v9h-4"/></svg>';
 const MOCK = {
-  s_flp: () => `<div class="mock" role="img" aria-label="SAP Fiori ランチパッドの見本の画面">
+  s_flp: () => `<div class="mock" role="img" aria-label="SAP Fiori ラウンチパッドの見本の画面">
     <div class="m-shell"><span class="m-logo">会社のロゴ</span><span class="m-t">ホーム</span><span class="m-ic">${icSearch}${mn(3)}</span><span class="m-av"><span>AB</span>${mn(4)}</span></div>
     <div class="m-tabs"><span class="on">購買</span><span>在庫</span><span>会計</span>${mn(1)}</div>
     <div class="m-sec">発注と入庫</div>
@@ -781,8 +839,8 @@ const MOCK = {
     <div class="g-status"><span class="g-s">✓</span><span>購買発注 4500000101 を保存しました</span>${mn(3)}</div></div>`,
 };
 function viewStart() {
-  const body = V.sv === 'book' ? bookPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
-  return `<div class="wrap"><h2>はじめの一歩</h2><div class="seg f4">${SV.map(([k, n]) => `<button data-sv="${k}" aria-pressed="${V.sv === k}">${n}</button>`).join('')}</div>${body}</div>`;
+  const body = V.sv === 'book' ? bookPage() : V.sv === 'tech' ? techPage() : V.sv === 'area' ? areaPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
+  return `<div class="wrap"><h2>はじめの一歩</h2><div class="seg f6 sv6">${SV.map(([k, n]) => `<button data-sv="${k}" aria-pressed="${V.sv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
 const chipsOf = a => `<div class="chips">${a.map(cardChip).join('')}</div>`;
 function opsPage() {
@@ -864,12 +922,59 @@ function careerPage() {
   <div class="ckl">${R.check.map(c => `<div><button class="ckb" data-ck="${c[0]}" aria-pressed="${!!ST.ck[c[0]]}" aria-label="できた">${ST.ck[c[0]] ? '✓' : ''}</button><span>${esc(c[1])}</span><button class="ckg" ${ckGo(c[2])}>見る ›</button></div>`).join('')}</div>
   <p class="note">チェックは、この端末のブラウザの中だけに保存されます。</p>`;
   h += `<h3>役割の種類 ${kbadge('k3', true)}</h3>` + R.roles.map(r => `<div class="rolec"><b>${esc(r[0])}</b><p>${lk(r[1])}</p><small>身につけたいこと：${esc(r[2])}</small></div>`).join('');
+  h += `<div class="btns"><button class="btn ghost" data-sv="area">アプリ・開発・ベイシス・インフラの4つの領域を見る</button></div>`;
   h += `<h3>成長の道すじ（例） ${kbadge('k3', true)}</h3>` + R.road.map(r => `<div class="road"><h4>${esc(r[0])}</h4><ul>${r[1].map(x => `<li>${lk(x)}</li>`).join('')}</ul></div>`).join('');
   h += `<h3>身につけたい力 ${kbadge('k3', true)}</h3><div class="tb2">${R.skills.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${esc(r[1])}<br><small style="color:var(--mut)">練習：${esc(r[2])}</small></span></div>`).join('')}</div>`;
   h += `<h3>SAP の認定資格</h3><div class="certl">${R.cert.map(c => `<div>${kbadge(c[0], true)} ${esc(c[1])}${c[2] && D.src[c[2]] ? ` <a class="gs" href="${esc(D.src[c[2]][2])}" target="_blank" rel="noopener">出典</a>` : ''}</div>`).join('')}</div>`;
   h += `<h3>学びに使える公式のサイト</h3><div class="gl">${R.learn.map(l => `<div class="gr"><div class="gt"><b>${esc(l[0])}</b></div><p>${esc(l[1])}</p>${D.src[l[2]] ? `<a class="gs" href="${esc(D.src[l[2]][2])}" target="_blank" rel="noopener">${esc(new URL(D.src[l[2]][2]).hostname)} を開く ›</a>` : ''}</div>`).join('')}</div>
   <p class="note">「おすすめ」は作成者の説明です。リンク先の内容と条件は、変わることがあります。</p>`;
   return h;
+}
+// ---------- 技術のしくみ・4つの領域 ----------
+const ARN = () => D.start.area.names;
+const abadge = (a, t) => `<span class="arb arb-${a}">${esc(ARN()[a])}${t ? '：' + esc(t) : ''}</span>`;
+const pathList = rows => `<ol class="pth">${rows.map(r => `<li><b>${esc(r[0])}</b><span>${lk(r[1])}</span>${cardChip(r[2])}</li>`).join('')}</ol>`;
+function techPage() {
+  const T = D.start.tech;
+  let h = `<p class="lead">${lk(T.intro)}</p><h3>4つの段で見る SAP のしくみ</h3><div class="stk">`;
+  T.stack.forEach((r, i) => {
+    h += `${i ? '<div class="stk-a" aria-hidden="true">↕</div>' : ''}<div class="stl stl${i}"><div class="stl-h"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div><p>${esc(r[2])}</p>
+    <div class="chips">${r[3].map(x => `<button class="chip" data-card="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div class="stl-w">${r[4].map(x => abadge(x[0], x[1])).join('')}</div></div>`;
+  });
+  h += `</div><p class="note">${esc(T.stacknote)}</p>${srcDet(T.stacksrc)}`;
+  h += `<h3>SAP Fiori のアプリが数字を出すまで ${kbadge('k1', true)}</h3>${pathList(T.fiori)}${srcDet(T.fiorisrc)}`;
+  h += `<h3>SAP GUI の画面が動くまで ${kbadge('k1', true)}</h3>${pathList(T.gui)}${srcDet(T.guisrc)}`;
+  h += `<h3>CDS ビューの重なり（VDM）の例 ${kbadge('k1', true)}</h3><div class="vdmx">${T.vdm.map((r, i) => `${i ? '<div class="vd-a" aria-hidden="true">↑ 読む</div>' : ''}<div class="vd${i === T.vdm.length - 1 ? ' vdt' : ''}"><b>${esc(r[0])}</b>${r[1] ? `<code>${esc(r[1])}</code>` : ''}<span>${esc(r[2])}</span></div>`).join('')}</div>
+  <p class="note">上の段は、下の段を読んで組み立てます。データそのものは、いちばん下のテーブルにあります。</p>${chipsOf(['vdm', 'cds'])}${srcDet(T.vdmsrc)}`;
+  h += `<h3>互換性ビュー：古い名前で、新しいテーブルを読む ${kbadge('k1', true)}</h3><div class="cpx">${T.compat.map((r, i) => `${i ? '<div class="cp-a" aria-hidden="true">↓</div>' : ''}<div class="cp${i === 2 ? ' cpn' : ''}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>${chipsOf(['compat', 'it_tables'])}${srcDet(T.compatsrc)}`;
+  h += `<h3>まちがえやすい言葉 ${kbadge('k3', true)}</h3><div class="cmw">${T.words.map(r => `<button class="cmr" data-card="${r[4]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><dl><div><dt>データ</dt><dd>${esc(r[2])}</dd></div><div><dt>道具</dt><dd>${esc(r[3])}</dd></div></dl></button>`).join('')}</div><p class="note">作成者のまとめです。それぞれのくわしい説明と出典は、タップして開くカードにあります。</p>`;
+  h += `<h3>システムをつなぐ技術 ${kbadge('k1', true)}</h3><div class="tb2">${T.link.map(r => `<div><code>${esc(r[0])}</code><span>${lk(r[1])}<br>${cardChip(r[2])}</span></div>`).join('')}</div><p class="note">${esc(T.linknote)}</p>${srcDet(T.linksrc)}`;
+  h += `<h3>技術のトランザクション ${kbadge('k1', true)}</h3>${T.codes.map(g => `<div class="tcg"><b>${esc(g[0])}</b><div class="tcl">${g[1].map(c => `<div>${codeBtn(c)}<span>${esc(GLM[c] ? GLM[c][2] : '')}</span></div>`).join('')}</div></div>`).join('')}
+  <p class="note">タップすると、略語・コードの一覧で出典を見られます。新しい開発では、ADT（Eclipse の ABAP Development Tools）も使います。</p>`;
+  h += `<div class="btns"><button class="btn" data-sv="area">4つの領域を見る</button><button class="btn ghost" data-quiz="case:c_tile">ケースでためす</button></div>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(T.cards)}`;
+}
+function areaPage() {
+  const A = D.start.area, ab = id => A.areas.find(a => a.id === id);
+  const box = (id, cls) => { const a = ab(id); return `<button class="a4b a4-${id}${cls || ''}" data-card="${a.card}"><b>${esc(a.name)}</b><small>${esc(a.short)}</small><em>${esc(a.who)}</em></button>`; };
+  let h = `<p class="lead">${lk(A.intro)}</p><h3>4つの領域の関係 ${kbadge('k3', true)}</h3>
+  <div class="a4">${box('app')}<div class="a4x" aria-hidden="true">⇄<small>要件と<br>設計書</small></div>${box('dev')}
+  <div class="a4v">↓ 設定とプログラムは、移送で本番へ ／ ユーザー・ロール・サービスの有効化</div>${box('basis', ' w')}
+  <div class="a4v">↓ SAP は、サーバ・OS・ネットワークの上で動く</div>${box('infra', ' w')}</div>
+  <p class="note">上の2つが「SAP で何をするか」、下の2つが「SAP をどう動かすか」をうけもちます。技術のしくみの4つの段とくらべると分かりやすくなります。</p><div class="btns"><button class="btn ghost" data-sv="tech">技術のしくみの4つの段を見る</button></div>`;
+  h += `<h3>領域ごとのちがい</h3>` + A.areas.map(a => `<div class="arc arc-${a.id}"><div class="arh">${abadge(a.id)}<b>${esc(a.name)}</b><small>${esc(a.who)}</small></div><p>${lk(a.aim)}</p>
+    <dl><div><dt>主な仕事</dt><dd><ul>${a.tasks.map(t => `<li>${lk(t)}</li>`).join('')}</ul></dd></div>
+    ${a.tools.length ? `<div><dt>よく使う</dt><dd class="chips">${a.tools.map(c => codeBtn(c)).join('')}</dd></div>` : ''}
+    <div><dt>主な成果物</dt><dd>${esc(a.out)}</dd></div><div><dt>よく話す相手</dt><dd>${esc(a.mate)}</dd></div>
+    <div><dt>SAP Learning</dt><dd>${kbadge('k1', true)} <b>${esc(a.role[0])}</b>：${esc(a.role[1])} ${srcA(a.role[2]) ? `<a class="gs" href="${esc(D.src[a.role[2]][2])}" target="_blank" rel="noopener">出典</a>` : ''}</dd></div>
+    <div><dt>学びはじめ</dt><dd>${a.learn.map(l => D.src[l[1]] ? `<a href="${esc(D.src[l[1]][2])}" target="_blank" rel="noopener">${esc(l[0])}</a>` : esc(l[0])).join('<br>')}</dd></div></dl>${cardChip(a.card)}</div>`).join('') + `<p class="note">「主な仕事」「よく使う」「成果物」「相手」は、よくある例です（作成者の説明）。</p>${srcDet(A.areasrc)}`;
+  h += `<h3>コンサルタント・エンジニア・プログラマ ${kbadge('k3', true)}</h3><div class="tb2">${A.people.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${lk(r[1])}</span></div>`).join('')}</div><p class="note">呼び方は会社によってちがいます（作成者の説明）。</p>`;
+  h += `<h3>この作業は、どの領域？ ${kbadge('k3', true)}</h3><div class="bnd">${A.bound.map(b => `<div><span>${esc(b[0])}</span><span class="bw">${abadge(b[1])}${b[2].length ? `<small>＋</small>${b[2].map(x => `<span class="arb arb-${x} o">${esc(ARN()[x])}</span>`).join('')}` : ''}</span></div>`).join('')}</div><p class="note">濃い色が中心、うすい色がいっしょに動く領域。${esc(A.boundnote)}</p>`;
+  A.coop.forEach((cp, i) => {
+    h += `<h3>いっしょに働く例${i + 1}：${esc(cp[0])} ${kbadge('k3', true)}</h3><ol class="coop">${cp[1].map(r => `<li>${abadge(r[0])}<p>${lk(r[1])}</p>${cardChip(r[2])}</li>`).join('')}</ol>${srcDet(cp[2])}`;
+  });
+  h += `<p class="note">${esc(A.coopnote)}</p><div class="btns"><button class="btn" data-sv="career">キャリアを見る</button><button class="btn ghost" data-quiz="case:c_dump">ケースでためす</button></div>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(A.cards)}`;
 }
 // ---------- ホーム ----------
 const FIGN = {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
@@ -886,7 +991,7 @@ function stateName(s) {
   return '';
 }
 const tiles = () => [
-  ['はじめの一歩', [['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
+  ['はじめの一歩', [['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
   ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
   ['現場', [['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', '原因と直し方'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
@@ -1297,7 +1402,7 @@ function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
   <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP の基本操作・簿記の超入門・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li></ul>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
