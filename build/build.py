@@ -28,12 +28,16 @@ from sources7 import S7
 from cards7 import CATS7, NEW7, ABBR7
 from start7 import TECH, AREA
 from quiz7 import ORDER7, MCQ7, PAIRS7, WHY7, CASES7
-S.update(S6); S.update(S7)
+from sources8 import S8
+from cards8 import CATS8, NEW8, ABBR8
+from start8 import SAPB, ECC, ITB, COVER, COOPS
+from quiz8 import ORDER8, MCQ8, PAIRS8, WHY8, CASES8
+S.update(S6); S.update(S7); S.update(S8)
 GROUPS = GROUPS + GROUPS6
 import re
-CATS = [CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]] + CATS7
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7
-CASES = CASES + CASES7
+CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]] + CATS7
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8
+CASES = CASES + CASES7 + CASES8
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -41,6 +45,8 @@ C0 = COURSE
 C0[4]['cards'] = [x for x in C0[4]['cards'] if x not in ('dc', 'it_fs')]
 C0[9]['cards'] = [x for x in C0[9]['cards'] if x != 'it_tcode']
 COURSE = [C0[0],
+  dict(t='SAP とは：会社・ERP・S/4HANA', goal='SAP（会社）・ERP（製品の種類）・SAP S/4HANA と SAP ECC（製品の名前）を分けて知る。「はじめの一歩」の SAP とはのページで、ERP の図と年表を見る。', fig=['start', 'sap'],
+    cards=['sapco', 's4', 'ecc', 'edition', 'release', 'btp']),
   dict(t='SAP の画面と基本操作', goal='SAP Fiori と SAP GUI の画面の見方と、F1・F4・コマンド欄・メッセージ・バリアントなど、毎日使う操作を知る。「はじめの一歩」の SAP の操作のページで、画面の見本を見る。', fig=['start', 'ops'],
     cards=['doc', 'post', 'flp', 'gui', 'cmd', 'it_tcode', 'f1', 'f4', 'variant', 'msg', 'lr', 'upar']),
   dict(t='簿記の超入門', goal='資産・負債・純資産・収益・費用の5つのグループと、借方・貸方の決まりを知る。「はじめの一歩」の簿記のページで、架空のお店の仕訳を T 字の図で追う。', fig=['start', 'book'],
@@ -49,10 +55,16 @@ COURSE = [C0[0],
     cards=['activate', 'bestp', 'fts', 'yoken', 'ext', 'trans3']),
   dict(t='テスト・移行・本番稼働', goal='テストの種類・移送・データ移行・カットオーバーとハイパーケアを知る。', fig=['start', 'prj'],
     cards=['testtype', 'trreq', 'mig', 'cutover', 'hyper']),
+  dict(t='IT の基礎（1）：OS・構成・通信・セキュリティ', goal='基本情報技術者試験の範囲の OS・3層・稼働率・クラウド・TCP/IP・暗号・認証・文字コードを、SAP の言葉と結びつける。「はじめの一歩」の IT の基礎のページで、通信の段と稼働率の図を見る。', fig=['start', 'it'],
+    cards=['fe_os', 'fe_cs', 'fe_avail', 'fe_cloud', 'fe_net', 'fe_tls', 'fe_auth', 'fe_char']),
+  dict(t='IT の基礎（2）：データベース・連携・開発・運用', goal='SQL・ロック・バックアップ・システム間連携・開発の進め方・テスト・サービスマネジメントを、SAP の言葉と結びつける。IT の基礎のページで、ロックとバックアップの図を見る。', fig=['start', 'it'],
+    cards=['fe_sql', 'fe_lock', 'fe_backup', 'fe_if', 'fe_dev', 'fe_test', 'fe_itsm']),
   dict(t='技術のしくみ（1）：層とデータベース', goal='3層構造・ABAP Platform・SAP HANA・ワークプロセス・ABAP Dictionary・透過テーブルを知る。「はじめの一歩」の技術のしくみのページで、4つの段の図と、SAP GUI の画面が動くまでを見る。', fig=['start', 'tech'],
     cards=['arch3', 'abapp', 'hana', 'colstore', 'wp', 'ddic', 'transp', 'dtel', 'dump']),
   dict(t='技術のしくみ（2）：CDS・OData・つなぐ技術', goal='CDS ビュー・VDM・互換性ビュー・OData と SAP Gateway・RAP・RFC と IDoc を知る。技術のしくみのページで、Fiori のアプリが数字を出すまでの通り道を見る。', fig=['start', 'tech'],
     cards=['cds', 'vdm', 'compat', 'odata', 'fes', 'rap', 'rfc', 'idoc']),
+  dict(t='ECC と S/4HANA のちがい', goal='保守の期限・データの持ち方の変化・できるようになったこと・なくなったこと・システムコンバージョンの道具と留意点を知る。「はじめの一歩」の ECC と S/4 のページで、タイムラインとくらべの表を見る。', fig=['start', 'ecc'],
+    cards=['maint', 'simpl', 'dmodel', 'conv', 'cvi', 'mledger', 'mrplive']),
   dict(t='4つの領域と、これからのキャリア', goal='アプリ・開発・ベイシス・インフラの4つの領域のちがいと、いっしょに働く場面を知る。最後に「キャリア」のページで、1年目のチェックリストを見る。', fig=['start', 'area'],
     cards=['ar_app', 'ar_dev', 'ar_basis', 'ar_infra'])]
 for c in CARDS:
@@ -68,8 +80,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7
-WHY = WHY + WHY5 + WHY7
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8
+WHY = WHY + WHY5 + WHY7 + WHY8
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -88,7 +100,7 @@ MVTC = {'101': 'gr', '102': 'grcan', '122': 'retv', '124': 'retv', '201': 'mvt',
   '543': 'subcon', '551': 'mvt', '561': 'mvt', '601': 'pgi', '602': 'pgican', '651': 'ret', '653': 'ret', '701': 'mvt'}
 def gadd(term, kind, mean, card, area=None, src=None, en='', steps=None):
     if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card, area, src or [], en, steps or []]
-for a in ABBR + ABBR7: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
+for a in ABBR + ABBR7 + ABBR8: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
 KINDPRE = [('明細カテゴリ ', '区分・カテゴリ'), ('納入日程行カテゴリ ', '区分・カテゴリ'), ('特殊調達 ', '区分・カテゴリ'), ('特殊在庫 ', '区分・カテゴリ'), ('計画戦略 ', '区分・カテゴリ'), ('請求関連 ', '区分・カテゴリ'), ('伝票タイプ ', '伝票タイプ')]
 for c in CARDS:
     for s in c.get('codes', []):
@@ -331,15 +343,31 @@ for b in AREA['bound']:
 for cp in AREA['coop']:
     err += [('coop', r[2]) for r in cp[1] if r[0] not in AREA['names'] or r[2] not in ids] + sid('coopsrc', cp[2])
 err += [('areacard', x) for x in AREA['cards'] if x not in ids]
+for k, sub in (('nest', 2), ('hist', 2), ('layers', 2)):
+    err += [('sapbcard', k, r[sub]) for r in SAPB[k] if r[sub] not in ids]
+err += [('sapbcard', x) for x in SAPB['edcards'] + SAPB['cards'] if x not in ids] + [('histk', r[0]) for r in SAPB['hist'] if r[3] not in KSET]
+err += sid('sapbsrc', SAPB['nestsrc'] + SAPB['erpsrc'] + SAPB['histsrc'] + SAPB['layersrc'] + SAPB['edsrc'] + SAPB['aroundsrc'])
+if any(len(r) != 4 for r in SAPB['ed']): err.append(('ed',))
+for r in ECC['cmp']: err += ([('ecccard', r[3])] if r[3] not in ids else []) + sid('eccsrc', r[4])
+for r in ECC['dm']: err += ([('ecccard', r[3])] if r[3] not in ids else []) + sid('eccsrc', r[4])
+for r in ECC['gain']: err += ([('ecccard', r[1])] if r[1] not in ids else []) + sid('eccsrc', r[2]) + ([('gaink',)] if r[3] not in KSET else [])
+for r in ECC['lost']: err += ([('ecccard', r[2])] if r[2] not in ids else []) + sid('eccsrc', r[3])
+err += [('ecccard', r[3]) for r in ECC['flow'] if r[3] not in ids] + [('ecccard', r[2]) for r in ECC['care'] if r[2] not in ids] + [('carek', r[0]) for r in ECC['care'] if r[1] not in KSET]
+err += [('ecccard', x) for x in ECC['cards'] if x not in ids] + sid('eccsrc', ECC['tlsrc'] + ECC['wayssrc'] + ECC['flowsrc'] + ECC['caresrc'])
+for r in ITB['map']: err += [('itbcard', x) for x in r[3] if x not in ids]
+err += [('itbcard', r[2]) for r in ITB['auth'] + ITB['dev'] if r[2] not in ids] + [('itbcard', x) for x in ITB['cards'] if x not in ids]
+err += sid('itbsrc', ITB['freshsrc'] + ITB['mapsrc'] + ITB['netsrc'] + ITB['authsrc'])
+if [r[0] for r in COVER] != [r[0] for r in TECH['stack']] or any(set(r[1]) != set(AREA['names']) for r in COVER): err.append(('cover',))
+if len(COOPS) != len(AREA['coop']) or any(len(COOPS[i]) != len(AREA['coop'][i][1]) for i in range(len(COOPS))): err.append(('coops',))
 cid = [c['id'] for c in CASES]
 if len(cid) != len(set(cid)) or set(cid) & (ids | set(qids) | set(fids)): err.append(('case ids',))
-used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES], ensure_ascii=False)
-unused = [k for k in list(S6) + list(S7) if '"' + k + '"' not in used]
+used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2"'
+unused = [k for k in list(S6) + list(S7) + list(S8) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
 # ---- 説明の中の用語のリンク ----
-LNOAUTO = {'confirm', 'settle', 'site', 'law_point', 'it_tables', 'it_erp', 'it_master', 'it_tx', 'it_key', 'it_acl', 'it_sod', 'it_batch', 'it_onprem', 'it_env', 'it_api', 'it_fs', 'it_inv', 'it_acdoca', 'it_tcode', 'dc', 'openitem', 'shime', 'kake', 'bk5', 'pkey', 'testtype', 'trans3', 'ext', 'cutover', 'hyper', 'mig', 'trreq', 'fts', 'bestp', 'activate', 'yoken', 'msg', 'f1', 'f4', 'lr', 'upar', 'cmd', 'gui', 'flp', 'kariharai', 'maeuke', 'law_rev', 'law_ship', 'law_inv', 'law_jsox', 'law_itgc', 'block', 'pay', 'grir', 'bom', 'mrp', 'variant'}
+LNOAUTO = {'sapco', 's4', 'confirm', 'settle', 'site', 'law_point', 'it_tables', 'it_erp', 'it_master', 'it_tx', 'it_key', 'it_acl', 'it_sod', 'it_batch', 'it_onprem', 'it_env', 'it_api', 'it_fs', 'it_inv', 'it_acdoca', 'it_tcode', 'dc', 'openitem', 'shime', 'kake', 'bk5', 'pkey', 'testtype', 'trans3', 'ext', 'cutover', 'hyper', 'mig', 'trreq', 'fts', 'bestp', 'activate', 'yoken', 'msg', 'f1', 'f4', 'lr', 'upar', 'cmd', 'gui', 'flp', 'kariharai', 'maeuke', 'law_rev', 'law_ship', 'law_inv', 'law_jsox', 'law_itgc', 'block', 'pay', 'grir', 'bom', 'mrp', 'variant'}
 LALIAS = {'伝票': 'doc', '明細': 'doc', 'ヘッダ': 'doc', '転記': 'post', '仕訳': 'dc', '借方': 'dc', '貸方': 'dc', '勘定': 'gl', '資産': 'bk5', '負債': 'bk5', '純資産': 'bk5',
   '試算表': 'tb', '転記キー': 'pkey', '財務諸表': 'it_fs', '貸借対照表': 'it_fs', '損益計算書': 'it_fs', 'ERP': 'it_erp', 'マスタデータ': 'it_master', 'トランザクションデータ': 'it_master',
   'SAP LUW': 'it_tx', '主キー': 'it_key', '伝票番号': 'it_key', '権限': 'it_acl', 'ロール': 'it_acl', '職務分掌': 'it_sod', 'バッチ処理': 'it_batch', 'オンプレミス': 'it_onprem', 'SaaS': 'it_onprem',
@@ -355,7 +383,13 @@ LALIAS = {'伝票': 'doc', '明細': 'doc', 'ヘッダ': 'doc', '転記': 'post'
   '列ストア': 'colstore', '行ストア': 'colstore', 'デルタストア': 'colstore', 'ディスパッチャ': 'wp', 'ワークプロセス': 'wp', 'データ要素': 'dtel', 'ABAP SQL': 'ddic',
   'CDS ビューエンティティ': 'cds', 'ABAP CDS': 'cds', 'VDM': 'vdm', '消費ビュー': 'vdm', '基本ビュー': 'vdm', '複合ビュー': 'vdm', 'インターフェースビュー': 'vdm',
   'SAP Gateway': 'odata', 'OData サービス': 'odata', 'SAP Web Dispatcher': 'fes', 'RFC 接続先': 'rfc', 'RFC': 'rfc', 'BAPI': 'rfc', 'IDoc': 'idoc', 'ALE': 'idoc',
-  'ダンプ': 'dump', 'ベイシス': 'ar_basis', 'Basis': 'ar_basis', 'インフラ': 'ar_infra', 'サイジング': 'ar_infra', 'Quick Sizer': 'ar_infra', 'IMG': 'ar_app', 'ADT': 'rap'}
+  'ダンプ': 'dump', 'ベイシス': 'ar_basis', 'Basis': 'ar_basis', 'インフラ': 'ar_infra', 'サイジング': 'ar_infra', 'Quick Sizer': 'ar_infra', 'IMG': 'ar_app', 'ADT': 'rap',
+  'Software Update Manager': 'conv', 'Maintenance Planner': 'conv', 'SAP Readiness Check': 'conv', 'SI チェック': 'conv', 'CVI': 'cvi', '延長保守': 'maint', 'メインストリーム保守': 'maint',
+  '合計テーブル': 'dmodel', 'インデックステーブル': 'dmodel', 'ジョブ管理': 'fe_os', 'OS': 'fe_os', 'クライアントサーバ': 'fe_cs', '稼働率': 'fe_avail', '冗長化': 'fe_avail', 'MTBF': 'fe_avail', 'MTTR': 'fe_avail',
+  'RPO': 'fe_avail', 'RTO': 'fe_avail', 'IaaS': 'fe_cloud', 'PaaS': 'fe_cloud', 'SQL': 'fe_sql', '排他制御': 'fe_lock', 'ロックテーブル': 'fe_lock', 'エンキューサーバ': 'fe_lock', 'SAP のロック': 'fe_lock',
+  'バックアップ': 'fe_backup', 'TCP/IP': 'fe_net', 'DNS': 'fe_net', 'HTTP': 'fe_net', 'HTTPS': 'fe_tls', 'TLS': 'fe_tls', 'SNC': 'fe_tls', 'デジタル証明書': 'fe_tls', '証明書': 'fe_tls', '認証': 'fe_auth',
+  'シングルサインオン': 'fe_auth', 'Unicode': 'fe_char', '文字コード': 'fe_char', 'EDI': 'fe_if', 'JSON': 'fe_if', 'XML': 'fe_if', 'ウォーターフォール': 'fe_dev', 'アジャイル': 'fe_dev', 'ITIL': 'fe_itsm', 'SLA': 'fe_itsm',
+  'インシデント': 'fe_itsm', '変更管理': 'fe_itsm', 'ブラックボックステスト': 'fe_test', 'SAP ECC': 'ecc', 'ECC': 'ecc', 'SAP Cloud ERP': 'edition', 'ビジネスパートナ（BP）': 'cvi'}
 LK = {}
 for c in CARDS:
     if c['id'] in LNOAUTO: continue
@@ -375,7 +409,7 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
             ind=IND, lawv=LAWV, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()

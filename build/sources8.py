@@ -1,0 +1,52 @@
+# 出典の追加（SAP の基礎・ECC と S/4HANA・IT の基礎）確認日 2026-12-25
+LC = 'https://learning.sap.com/courses/'
+LJ = 'https://learning.sap.com/learning-journeys/'
+K8 = 'https://userapps.support.sap.com/sap/support/knowledge/en/'
+S8 = {
+  # SAP の基礎
+  'x8_hist': ('com', 'SAP「The History of SAP」（創業・R/2・R/3・SAP HANA・SAP S/4HANA）', 'https://www.sap.com/about/company/history.html', 'SAP のウェブサイト'),
+  'x8_hist72': ('com', 'SAP「The early years: 1972–1980」（創業者・社名・RF と RM・データの統合）', 'https://www.sap.com/about/company/history/1972-1980.html', 'SAP のウェブサイト'),
+  'x8_erp': ('com', 'SAP「What is ERP?」（ERP とは）', 'https://www.sap.com/resources/what-is-erp', 'SAP のウェブサイト'),
+  'x8_s4ov': ('learn', 'Providing an Overview of SAP S/4HANA（SAP Business Suite 4 SAP HANA・ECC を置きかえる・デジタルコア）', LJ + 'explore-sap-cloud-erp/providing-an-overview-of-sap-s-4hana', ''),
+  'x8_s4dep': ('learn', 'Describing the Technical Layers and Deployment Variants of SAP S/4HANA（層・提供形態・名前の使い分け）', LC + 'exploring-sap-cloud-erp/describing-the-technical-layers-and-deployment-variants-of-sap-s-4hana', ''),
+  'x8_cep': ('learn', 'Explaining the Role of SAP Cloud ERP Private in the Context of SAP Business Suite（SAP Cloud ERP Private の名前）', LC + 'introducing-the-rise-with-sap-methodology-for-sap-partners-and-customers/explaining-the-role-of-sap-cloud-erp-private-in-the-context-of-sap-business-suite', ''),
+  'x8_rel': ('learn', 'Navigating Release Upgrades（2年ごとのリリース・7年の保守・6か月ごとの更新）', LC + 'implementing-sap-s-4hana-cloud-private-edition/navigating-release-upgrades_ae2d796c-bafd-4e04-8b41-562ebda9eb49', 'Cloud Private Edition の講座'),
+  'x8_rel2': ('com', 'SAP News「New SAP S/4HANA Release and Maintenance Strategy」（2023 から2年ごと・7年の保守）', 'https://news.sap.com/2022/09/new-sap-s4hana-release-maintenance-strategy/', '2022年9月'),
+  'x8_btp': ('learn', 'Describing SAP Business Technology Platform（オープンな PaaS）', LC + 'technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/describing-sap-business-technology-platform', ''),
+  'x8_btp2': ('learn', 'SAP Learning「SAP Business Technology Platform」（データ・分析・AI・開発・自動化・統合）', 'https://learning.sap.com/products/business-technology-platform', ''),
+  # ECC と S/4HANA
+  'x8_bs7': ('com', 'SAP Support「Clarity and Choice on SAP Business Suite 7」（2027年末まで・延長は2030年末まで・2040年まで）', 'https://support.sap.com/en/release-upgrade-maintenance/maintenance-information/maintenance-strategy/s4hana-business-suite7.html', 'SAP Support Portal'),
+  'x8_2030': ('com', 'SAP News「Beyond 2030」（2030年のあと・Transition Option・他社のデータベース）', 'https://news.sap.com/2026/10/beyond-2030-sap-business-suite-7-sap-netweaver-customers-third-party-databases-java/', '2026年10月7日（11月16日更新）'),
+  'x8_trop': ('com', 'SAP News「SAP ERP, private edition, transition option」の発表', 'https://news.sap.com/2025/02/sap-erp-private-edition-transition-option-navigate-complex-rise-with-sap-transformations/', '2025年2月'),
+  'x8_simpl': ('help', 'Simplification List for SAP S/4HANA 2025（PDF）', 'https://help.sap.com/doc/0df2ffddebab40cf9338488b2f18dc41/2025.latest/en-US/SIMPL_OP2025.pdf', ''),
+  'x8_conv': ('help', 'Conversion Guide for SAP S/4HANA 2025（PDF）', 'https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf', ''),
+  'x8_start': ('help', 'Getting Started With SAP S/4HANA 2025（PDF）', 'https://help.sap.com/doc/819cdef021e44d7aad27b31c8bb1ebfc/2025/en-US/START_OP2025.pdf', ''),
+  'x8_sum': ('help', 'Conversion to SAP S/4HANA with SUM（SAP HANA だけ・Unicode だけ・DMO）', 'https://help.sap.com/docs/SLTOOLSET/e239e55723bc4d8ca923bba137df205b/7ef3c766f02f45c7b218fed5b2b38157.html', ''),
+  'x8_convl': ('learn', 'Introducing an Overview of an SAP S/4HANA Conversion（道具と順番）', LC + 'sap-s-4hana-conversion-and-sap-system-upgrade/introducing-an-overview-of-an-sap-s-4hana-conversion_af68bb97-472f-4b8d-aea6-26e8e3c9bd5b', ''),
+  'x8_rc': ('learn', 'Analyzing System Conversion（SAP Readiness Check・SI チェック・DMO）', LC + 'discovering-sap-activate-implementation-tools-and-methodology/analyzing-system-conversion_e1dd4c82-3bcf-4cd0-a4f8-6a2ce6ce8a64', ''),
+  'x8_sic': ('learn', 'Using the Simplification Item Catalog（販売の変更：与信・収益認識・割戻・LIS など）', LJ + 'exploring-functions-and-innovations-in-sap-s-4hana-sales/using-the-simplification-item-catalog_a0206f27-5847-4602-a7a6-8f6c82d747ae', ''),
+  'x8_mm': ('learn', 'Listing Simplifications for the Material Master in SAP S/4HANA（40けた・品目元帳・MRP エリア）', LJ + 'exploring-functions-and-innovation-in-sap-s-4hana-sourcing-and-procurement/listing-simplifications-for-the-material-master-in-sap-s-4hana_acda4aa1-4ce7-4bb4-a41b-745dd33621f9', ''),
+  'x8_ml': ('help', 'Material valuation in S/4HANA（品目元帳が必要）', 'https://help.sap.com/docs/SUPPORT_CONTENT/ficontrolling/3361878146.html', 'SAP のサポートの資料'),
+  'x8_nsdm': ('help', 'New Simplified Data Model (NSDM) for Inventory Management Tables（MATDOC・在庫はその場で計算）', 'https://help.sap.com/docs/SUPPORT_CONTENT/erpscm/3362167285.html', 'SAP のサポートの資料'),
+  'x8_uj': ('help', 'SAP Simple Finance：Universal Journal Entry（FI と CO の伝票を1つに・互換性ビュー）', 'https://help.sap.com/saphelp_sfin200/helpdata/en/1f/cd9254f55aa327e10000000a441470/content.htm', 'SAP Simple Finance 2.0 の古い版'),
+  'x8_fsd': ('help', 'Feature Scope Description for SAP S/4HANA 2025（PDF：ユニバーサルジャーナル）', 'https://help.sap.com/doc/e2048712f0ab45e791e6d15ba5e20c68/2025/en-US/FSD_OP2025_latest.pdf', ''),
+  'x8_cv1511': ('help', 'Conversion Guide for SAP S/4HANA 1511 FPS02（PDF：合計テーブルとインデックステーブルは互換性ビューに）', 'https://help.sap.com/doc/pdfe68bfa55e988410ee10000000a441470/1511%20002/en-US/CONV_OP1511_FPS02.pdf', '1511 の古い版'),
+  'x8_bpconv': ('help', 'Business Partner Conversion Activities（すべての得意先・仕入先を BP に）', 'https://help.sap.com/doc/f2ca09fbcb444d0c906dedacc1775288/1610/en-US/loiocef3a8570239a30be10000000a44147b.pdf', '1610 の古い版'),
+  'x8_bpl': ('learn', 'Working with Business Partners in SAP S/4HANA（1つの BP が複数のロール・CVI・古い画面は自動で切りかえ）', LC + 'sap-s-4hana-sourcing-procurement-innovations/working-with-business-partners-in-sap-s-4hana_fbf39423-74f9-4851-bf8b-6a79ebd8cb73', ''),
+  'x8_mrpl': ('learn', 'Planning Using MRP Live（SAP HANA に合わせた MRP）', LC + 'consumption-based-planning-and-forecasting-in-sap-cloud-erp/planning-selected-materials-interactively', ''),
+  'x8_mrpk': ('kba', 'KBA 2640393（MD01N と従来の MD01・MD02・MD03 のちがい）', K8 + '2640393', ''),
+  # IT の基礎
+  'x8_fe': ('ipa', '基本情報技術者試験 シラバス Ver.9.1', 'https://www.ipa.go.jp/shiken/syllabus/nl10bi0000007tf7-att/syllabus_fe_ver9_1.pdf', 'IPA（2025年）'),
+  'x8_fe27': ('ipa', 'IPA「2027年度以降の試験制度について」（基本情報技術者試験は 2027年4月から新しい制度）', 'https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html', '2026年12月22日'),
+  'x8_lock': ('help', 'Questions and Answers Regarding Locks（ロックはエンキューサーバのメモリのロックテーブルに）', 'https://help.sap.com/saphelp_em92/helpdata/en/47/db6c1ae4282972e10000000a42189b/content.htm', '古い版のヘルプ'),
+  'x8_lock2': ('help', 'SAP Lock Concept（SAP のロックは、いくつかのデータベース LUW にまたがる）', 'https://help.sap.com/saphelp_em92/helpdata/en/47/daeac909dd3020e10000000a42189d/content.htm', '古い版のヘルプ'),
+  'x8_sm12': ('help', 'The SAP Lock Concept（SM12 でロックを見る・確かめる・消す）', 'https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/47/df116e6abf296fe10000000a42189b/content.htm', '古い版のヘルプ'),
+  'x8_snc': ('learn', 'Introducing Secure Access and Authentication（SNC と SAP Cryptographic Library）', LC + 'exploring-the-fundamentals-of-sap-system-security/introducing-secure-access-and-authentication', ''),
+  'x8_sso': ('learn', 'Describing Landscape Security with SAP SSO（SAP GUI は DIAG/RFC（SNC）、Web は HTTPS）', LC + 'exploring-the-fundamentals-of-sap-system-security/describing-landscape-security-with-sap-sso', ''),
+  'x8_bkp': ('learn', 'Performing Database Recovery（データのバックアップとログのバックアップ・ある時点への回復）', LC + 'installing-and-administering-sap-hana/performing-database-recovery_ffd2b2a4-99f4-4631-9793-8ce64ad1802c', ''),
+  'x8_bkp2': ('learn', 'Configuring Log Backups（log_mode と RPO）', LC + 'sap-hana-installation-and-administration/configuring-log-backups', ''),
+  'x8_ha': ('learn', 'Describing the SAP HANA High Availability Features（RPO・RTO・単一障害点・RAID）', LC + 'sap-hana-advanced-administration/describing-the-sap-hana-high-availability-features_faeaf565-c312-486f-bebb-68a4b59878b2', ''),
+  'x8_sr': ('learn', 'Discovering Disaster Recovery in SAP HANA（システムレプリケーション）', LC + 'sap-hana-advanced-administration/discovering-disaster-recovery-in-sap-hana_a9741f3d-8dd4-40f5-8bf1-c396585e7f88', ''),
+  'x8_haf': ('learn', 'Discovering Fault Recovery in SAP HANA（ホストの自動フェイルオーバー）', LC + 'sap-hana-advanced-administration/discovering-fault-recovery-in-sap-hana_e4b8144b-c55d-4091-bf70-0a1549999b2c', ''),
+  'x8_tls': ('help', 'Transport Layer Security（HTTP は SSL/TLS、RFC やダイアログは SNC）', 'https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/77/6fb4308dbe40d6b6ac5903e95c2521/content.htm', 'NetWeaver 7.5 の版'),
+}

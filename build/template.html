@@ -537,9 +537,84 @@ html[data-fz="1.12"] .tcl>div,html[data-fz="1.25"] .tcl>div{grid-template-column
 .bnd .bw{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;align-items:center;max-width:12em}.bnd .bw small{color:var(--mut)}
 html[data-fz="1.12"] .bnd>div,html[data-fz="1.25"] .bnd>div{grid-template-columns:1fr}html[data-fz="1.12"] .bnd .bw,html[data-fz="1.25"] .bnd .bw{justify-content:flex-start;max-width:none}
 .coop{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
-.pth .chip,.coop .chip,.tb2 .chip,.arc .chip,.tcg .chip{white-space:normal;max-width:100%;text-align:left}
+.pth .chip,.coop .chip,.tb2 .chip,.arc .chip,.tcg .chip,.gl2 .chip,.lst .chip,.dmr .chip,.itc .chip,.vs .chip{white-space:normal;max-width:100%;text-align:left}
 .coop li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:calc(13.5px*var(--z))}
 .coop li>p{margin:3px 0 0;color:var(--ink2)}.coop .chip{margin-top:4px}
+.dgw{margin:8px 0 6px}.dgw>svg.dg{display:block;max-width:calc(var(--dgw) * 1.7px * var(--z));margin:0 auto;font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:10px}
+.nest{display:grid;gap:6px;margin:8px 0}
+.nst{display:block;text-align:left;border-radius:12px;padding:8px 10px;cursor:pointer;font-size:calc(13px*var(--z));color:var(--ink)}
+.nst b,.nsh b,.nsi b{display:block;font-size:calc(15px*var(--z))}.nst small,.nsh small,.nsi small{color:var(--ink2);font-size:calc(12px*var(--z))}
+.n0{background:#eef1f4;border:1px solid #c9d0d8}
+.n1{background:var(--acc2);border:1.5px solid var(--acc);padding:8px}
+.nsh{display:block;width:100%;text-align:left;background:none;border:0;padding:0 2px 6px;cursor:pointer;color:var(--ink)}
+.nsr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.nsi{display:block;text-align:left;background:#fff;border:1.5px solid var(--acc);border-radius:10px;padding:7px 8px;cursor:pointer;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.nsi.old{border-style:dashed;border-color:#8b97a5}.nsa{font-size:calc(11px*var(--z));color:var(--acc);font-weight:700;writing-mode:horizontal-tb}
+html[data-fz="1.12"] .nsr,html[data-fz="1.25"] .nsr{grid-template-columns:1fr}html[data-fz="1.12"] .nsa,html[data-fz="1.25"] .nsa{text-align:center}
+.tline{list-style:none;margin:8px 0;padding:0 0 0 4px}
+.tline li{position:relative;display:grid;grid-template-columns:calc(46px*var(--z)) minmax(0,1fr);gap:2px 8px;padding:0 0 10px;font-size:calc(13.5px*var(--z))}
+.tline li::before{content:"";position:absolute;left:calc(22px*var(--z));top:22px;bottom:0;border-left:2px solid #b7cde8}.tline li:last-child::before{display:none}
+.tline i{font-style:normal;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;text-align:center;font-size:calc(12px*var(--z));padding:2px 0;height:max-content;position:relative}
+.tline li>span{padding-top:1px}.tline li>.chip{grid-column:2;justify-self:start;white-space:normal;text-align:left;max-width:100%}
+.tline li.fut i{background:#fff;color:var(--acc);border:1.5px dashed var(--acc)}.tline li.fut>span{color:var(--ink2)}
+.s4l{display:grid;gap:4px;margin:8px 0}
+.s4i{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px;align-items:center;text-align:left;border:0;border-radius:9px;padding:8px 10px;cursor:pointer;font-size:calc(13px*var(--z));color:var(--ink)}
+.s4i b{font-size:calc(13.5px*var(--z));overflow-wrap:anywhere}.s4i0{background:#eaf1fb}.s4i1{background:var(--acc2)}.s4i2{background:#f1eaf6}.s4i3{background:#fbf0e3}
+html[data-fz="1.25"] .s4i{grid-template-columns:1fr;gap:2px}
+.edc{display:grid;gap:8px;margin:8px 0}
+.edi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,#8b97a5);border-radius:10px;padding:7px 10px}
+.edi>b{font-size:calc(15px*var(--z));color:var(--c)}.ed0{--c:#5e6b7a}.ed1{--c:#1f4fb8}.ed2{--c:#0f6e66}
+.edi dl{margin:4px 0 0;display:grid;gap:3px}.edi dl>div{display:grid;grid-template-columns:calc(6.5em*var(--z)) minmax(0,1fr);gap:6px;font-size:calc(13px*var(--z))}
+.edi dt{color:var(--mut);font-size:calc(12px*var(--z))}.edi dd{margin:0}
+html[data-fz="1.25"] .edi dl>div{grid-template-columns:1fr;gap:0}
+.vs{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0;font-size:calc(13px*var(--z))}
+.vsh,.vsr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;padding:6px 8px;border-bottom:1px solid #eef0f2}.vsr>b{grid-column:1/-1}.vsh>span:first-child{display:none}.vo{border-right:1px dashed #dfe3e8;padding-right:8px}
+.vsh{background:#f3f5f7;font-weight:700;font-size:calc(12.5px*var(--z))}.vsh span:nth-child(2){color:#5e6b7a}.vsh span:nth-child(3){color:var(--acc)}
+.vsr:last-child{border-bottom:0}.vsr b{font-size:calc(12.5px*var(--z));color:var(--ink2)}.vo{color:var(--ink2)}.vn{position:relative;padding-right:22px}
+.vsc{position:absolute;right:0;top:-2px;width:22px;height:24px;border:0;background:var(--acc2);color:var(--acc);border-radius:6px;font-weight:700;cursor:pointer}
+html[data-fz="1.25"] .vsh{display:none}
+html[data-fz="1.25"] .vsr{grid-template-columns:1fr;gap:2px}html[data-fz="1.25"] .vo{border-right:0}
+html[data-fz="1.25"] .vo::before{content:"ECC：";font-weight:700;color:#5e6b7a}
+html[data-fz="1.25"] .vn::before{content:"S/4：";font-weight:700;color:var(--acc)}
+.dmv{display:grid;gap:6px;margin:8px 0}
+.dmr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.dmr code{display:block;font-size:calc(12px*var(--z));overflow-wrap:anywhere;padding:4px 6px;border-radius:6px}
+.dmo code{background:#eef1f4;color:var(--ink2)}.dmn code{background:var(--acc2);color:var(--acc);font-weight:700}.dma{color:var(--acc);font-weight:700}
+.dmr p{grid-column:1/-1;margin:0;font-size:calc(13px*var(--z))}
+.gl2{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+.gl2 li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:6px 9px;font-size:calc(13.5px*var(--z))}
+.gl2.care li{border-left-color:#c98a1c}
+.lst{display:grid;gap:5px;margin:8px 0}
+.lst>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:calc(13px*var(--z))}
+.lo{color:var(--mut);text-decoration:line-through;text-decoration-color:#b3361f80}.la{color:var(--acc);font-weight:700}.ln{font-weight:700;color:var(--acc)}
+.lst>div>.chip{grid-column:1/-1;justify-self:start}
+.frn{background:#fff7e6;border:1px solid #e5c37a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:calc(13px*var(--z))}.frn b{color:#8a5a00}.frn p{margin:3px 0}
+.itm{display:grid;gap:6px;margin:8px 0}
+.itc{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:6px 10px}
+.itc small{color:var(--c);font-weight:700;font-size:calc(11.5px*var(--z))}.itc b{display:block;font-size:calc(14.5px*var(--z))}.itc p{margin:2px 0 4px;font-size:calc(13px*var(--z))}
+.it-t{--c:#1f4fb8}.it-m{--c:#0f6e66}.it-s{--c:#a1520b}
+.netl{display:grid;gap:3px;margin:8px 0}
+.nb{display:grid;grid-template-columns:calc(7.5em*var(--z)) minmax(0,1fr);gap:2px 8px;border-radius:9px;padding:7px 10px;font-size:calc(13px*var(--z))}
+.nb b{grid-row:span 2;align-self:center;font-size:calc(13px*var(--z))}.nb small{display:inline-block;min-width:4.6em;color:var(--mut);font-size:calc(11px*var(--z))}
+.nb0{background:#eaf1fb}.nb1{background:var(--acc2)}.nb2{background:#fbf0e3}.nb3{background:#f1eaf6}
+html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{grid-row:auto}
+.tbt.chr td,.tbt.chr th{text-align:center}.tbt.chr td{font-family:ui-monospace,Menlo,monospace}.tbt.chr td:first-child{font-family:inherit;font-size:calc(16px*var(--z));font-weight:700}
+.cvt,.bmx{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.cvr,.bmr{display:grid;grid-template-columns:calc(3.4em*var(--z)) repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-bottom:1px solid #eef0f2;align-items:start}
+.cvr:last-child,.bmr:last-child{border-bottom:0}
+.cvh,.bmh{background:#f3f5f7;font-weight:700;font-size:calc(12px*var(--z));text-align:center;align-items:center}
+.cvr>b{font-size:calc(12.5px*var(--z));align-self:center}
+.cvr>span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.cvr small{font-size:calc(10.5px*var(--z));line-height:1.3;color:var(--ink2);overflow-wrap:anywhere}
+.cvr i{display:block;width:14px;height:14px;border-radius:50%}
+.cv2 i{background:var(--c)}.cv1 i{border:2px solid var(--c);background:#fff}.cv0 i.cv-n{width:12px;height:2px;border-radius:1px;background:#c9d0d8;margin:6px 0}
+.cv0 small{color:var(--mut)}
+.bmr{grid-template-columns:minmax(0,1fr) repeat(4,calc(3.1em*var(--z)));align-items:center}
+.bmr>span:first-child{font-size:calc(13px*var(--z));text-align:left}.bmr>span{display:flex;justify-content:center}
+.bmh>span:first-child{text-align:left}
+.bm2,.bm1{display:block;width:14px;height:14px;border-radius:50%}.bm2{background:var(--c)}.bm1{border:2px solid var(--c);background:#fff}
+.dglg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:calc(12px*var(--z));color:var(--ink2);margin:2px 0 4px}.dglg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.dglg .l2{background:var(--ink2)}.dglg .l1{border:2px solid var(--ink2)}
 .hl{animation:hl 1.6s ease-out}
 @keyframes hl{0%{box-shadow:0 0 0 3px #3fb6a8}100%{box-shadow:0 0 0 0 transparent}}
 </style>
@@ -585,7 +660,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'home', sv:'ops', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:''};
+const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:''};
 const FD = D.field, FM = {}, TR = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -812,8 +887,8 @@ function viewCard(c) {
   return h;
 }
 // ---------- はじめの一歩 ----------
-const SV = [['ops', 'SAPの操作'], ['book', '簿記'], ['tech', '技術のしくみ'], ['area', '4つの領域'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
-const SVN = {ops:'SAP の操作', book:'簿記の超入門', tech:'技術のしくみ', area:'4つの領域', prj:'プロジェクトの仕事', career:'キャリア'};
+const SV = [['sap', 'SAPとは'], ['ops', 'SAPの操作'], ['book', '簿記'], ['it', 'ITの基礎'], ['tech', '技術のしくみ'], ['ecc', 'ECCとS/4'], ['area', '4つの領域'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
+const SVN = {sap:'SAP とは', ops:'SAP の操作', book:'簿記の超入門', it:'IT の基礎', tech:'技術のしくみ', ecc:'ECC と S/4HANA', area:'4つの領域', prj:'プロジェクトの仕事', career:'キャリア'};
 const yen = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP');
 const mn = n => `<i class="mn">${n}</i>`;
 const icSearch = '<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
@@ -839,7 +914,7 @@ const MOCK = {
     <div class="g-status"><span class="g-s">✓</span><span>購買発注 4500000101 を保存しました</span>${mn(3)}</div></div>`,
 };
 function viewStart() {
-  const body = V.sv === 'book' ? bookPage() : V.sv === 'tech' ? techPage() : V.sv === 'area' ? areaPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
+  const body = V.sv === 'sap' ? sapPage() : V.sv === 'it' ? itPage() : V.sv === 'ecc' ? eccPage() : V.sv === 'book' ? bookPage() : V.sv === 'tech' ? techPage() : V.sv === 'area' ? areaPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
   return `<div class="wrap"><h2>はじめの一歩</h2><div class="seg f6 sv6">${SV.map(([k, n]) => `<button data-sv="${k}" aria-pressed="${V.sv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
 const chipsOf = a => `<div class="chips">${a.map(cardChip).join('')}</div>`;
@@ -898,7 +973,7 @@ function bookPage() {
 const srcA = id => D.src[id] ? `<a href="${esc(D.src[id][2])}" target="_blank" rel="noopener">${esc(D.src[id][1])}</a>` : '';
 function prjPage() {
   const P = D.start.proj;
-  let h = `<p class="lead">${lk(P.intro)}</p><h3>SAP Activate の6つのフェーズ</h3><p class="note">「目的」は SAP の資料 ${kbadge('k1', true)}、「新人がすること」は作成者の説明 ${kbadge('k3', true)} です。</p><ol class="ph">`;
+  let h = `<p class="lead">${lk(P.intro)}</p><h3>SAP Activate の6つのフェーズ</h3>${dgPhases()}<p class="note">「目的」は SAP の資料 ${kbadge('k1', true)}、「新人がすること」は作成者の説明 ${kbadge('k3', true)} です。</p><ol class="ph">`;
   P.phases.forEach((ph, i) => {
     if (i) h += `<div class="qg">Q ゲート（品質ゲート）</div>`;
     h += `<li><div class="phn"><i>${i + 1}</i><b>${esc(ph.k)}</b><span>${esc(ph.ja)}</span>${i >= 1 && i <= 4 ? '<span class="core">中心の4つ</span>' : ''}</div>
@@ -942,6 +1017,7 @@ function techPage() {
     <div class="chips">${r[3].map(x => `<button class="chip" data-card="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div class="stl-w">${r[4].map(x => abadge(x[0], x[1])).join('')}</div></div>`;
   });
   h += `</div><p class="note">${esc(T.stacknote)}</p>${srcDet(T.stacksrc)}`;
+  h += `<h3>画面からテーブルまでの2つの通り道 ${kbadge('k1', true)}</h3>${dgArch()}<p class="note">青が SAP Fiori、オレンジが SAP GUI の通り道です。番号は、下のくわしい説明の順番と同じです。どちらも、最後は同じテーブルを読み書きします。</p>`;
   h += `<h3>SAP Fiori のアプリが数字を出すまで ${kbadge('k1', true)}</h3>${pathList(T.fiori)}${srcDet(T.fiorisrc)}`;
   h += `<h3>SAP GUI の画面が動くまで ${kbadge('k1', true)}</h3>${pathList(T.gui)}${srcDet(T.guisrc)}`;
   h += `<h3>CDS ビューの重なり（VDM）の例 ${kbadge('k1', true)}</h3><div class="vdmx">${T.vdm.map((r, i) => `${i ? '<div class="vd-a" aria-hidden="true">↑ 読む</div>' : ''}<div class="vd${i === T.vdm.length - 1 ? ' vdt' : ''}"><b>${esc(r[0])}</b>${r[1] ? `<code>${esc(r[1])}</code>` : ''}<span>${esc(r[2])}</span></div>`).join('')}</div>
@@ -961,7 +1037,8 @@ function areaPage() {
   <div class="a4">${box('app')}<div class="a4x" aria-hidden="true">⇄<small>要件と<br>設計書</small></div>${box('dev')}
   <div class="a4v">↓ 設定とプログラムは、移送で本番へ ／ ユーザー・ロール・サービスの有効化</div>${box('basis', ' w')}
   <div class="a4v">↓ SAP は、サーバ・OS・ネットワークの上で動く</div>${box('infra', ' w')}</div>
-  <p class="note">上の2つが「SAP で何をするか」、下の2つが「SAP をどう動かすか」をうけもちます。技術のしくみの4つの段とくらべると分かりやすくなります。</p><div class="btns"><button class="btn ghost" data-sv="tech">技術のしくみの4つの段を見る</button></div>`;
+  <p class="note">上の2つが「SAP で何をするか」、下の2つが「SAP をどう動かすか」をうけもちます。技術のしくみの4つの段とくらべると分かりやすくなります。</p>`;
+  h += `<h3>どの段に、どれだけ関わる？ ${kbadge('k3', true)}</h3><div class="dglg"><span><i class="l2"></i>中心</span><span><i class="l1"></i>一部</span><span>― 関わりは少ない</span></div>${coverTable()}<p class="note">段は、技術のしくみの4つの段と同じです。関わり方はよくある例です（作成者の説明）。</p><div class="btns"><button class="btn ghost" data-sv="tech">技術のしくみの4つの段を見る</button></div>`;
   h += `<h3>領域ごとのちがい</h3>` + A.areas.map(a => `<div class="arc arc-${a.id}"><div class="arh">${abadge(a.id)}<b>${esc(a.name)}</b><small>${esc(a.who)}</small></div><p>${lk(a.aim)}</p>
     <dl><div><dt>主な仕事</dt><dd><ul>${a.tasks.map(t => `<li>${lk(t)}</li>`).join('')}</ul></dd></div>
     ${a.tools.length ? `<div><dt>よく使う</dt><dd class="chips">${a.tools.map(c => codeBtn(c)).join('')}</dd></div>` : ''}
@@ -969,12 +1046,231 @@ function areaPage() {
     <div><dt>SAP Learning</dt><dd>${kbadge('k1', true)} <b>${esc(a.role[0])}</b>：${esc(a.role[1])} ${srcA(a.role[2]) ? `<a class="gs" href="${esc(D.src[a.role[2]][2])}" target="_blank" rel="noopener">出典</a>` : ''}</dd></div>
     <div><dt>学びはじめ</dt><dd>${a.learn.map(l => D.src[l[1]] ? `<a href="${esc(D.src[l[1]][2])}" target="_blank" rel="noopener">${esc(l[0])}</a>` : esc(l[0])).join('<br>')}</dd></div></dl>${cardChip(a.card)}</div>`).join('') + `<p class="note">「主な仕事」「よく使う」「成果物」「相手」は、よくある例です（作成者の説明）。</p>${srcDet(A.areasrc)}`;
   h += `<h3>コンサルタント・エンジニア・プログラマ ${kbadge('k3', true)}</h3><div class="tb2">${A.people.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${lk(r[1])}</span></div>`).join('')}</div><p class="note">呼び方は会社によってちがいます（作成者の説明）。</p>`;
-  h += `<h3>この作業は、どの領域？ ${kbadge('k3', true)}</h3><div class="bnd">${A.bound.map(b => `<div><span>${esc(b[0])}</span><span class="bw">${abadge(b[1])}${b[2].length ? `<small>＋</small>${b[2].map(x => `<span class="arb arb-${x} o">${esc(ARN()[x])}</span>`).join('')}` : ''}</span></div>`).join('')}</div><p class="note">濃い色が中心、うすい色がいっしょに動く領域。${esc(A.boundnote)}</p>`;
+  h += `<h3>この作業は、どの領域？ ${kbadge('k3', true)}</h3><div class="dglg"><span><i class="l2"></i>中心</span><span><i class="l1"></i>いっしょに動く</span></div>${boundTable()}<p class="note">${esc(A.boundnote)}</p>`;
   A.coop.forEach((cp, i) => {
-    h += `<h3>いっしょに働く例${i + 1}：${esc(cp[0])} ${kbadge('k3', true)}</h3><ol class="coop">${cp[1].map(r => `<li>${abadge(r[0])}<p>${lk(r[1])}</p>${cardChip(r[2])}</li>`).join('')}</ol>${srcDet(cp[2])}`;
+    h += `<h3>いっしょに働く例${i + 1}：${esc(cp[0])} ${kbadge('k3', true)}</h3>${dgLane(cp[1], D.start.coops[i], cp[0])}<p class="note">図の番号は、下の説明の番号と同じです。</p><ol class="coop">${cp[1].map(r => `<li>${abadge(r[0])}<p>${lk(r[1])}</p>${cardChip(r[2])}</li>`).join('')}</ol>${srcDet(cp[2])}`;
   });
   h += `<p class="note">${esc(A.coopnote)}</p><div class="btns"><button class="btn" data-sv="career">キャリアを見る</button><button class="btn ghost" data-quiz="case:c_dump">ケースでためす</button></div>`;
   return h + `<h3>この分野のカード</h3>${chipsOf(A.cards)}`;
+}
+// ---------- 図の部品 ----------
+let DGN = 0;
+const TKR = /[A-Za-z0-9_./+\-:%]+|\s+|[^\sA-Za-z0-9_./+\-:%]/g;
+const tokW = t => { let w = 0; for (const ch of t) w += ch.charCodeAt(0) < 0x2000 ? 0.58 : 1; return w; };
+const KINS = /^[、。，．）」』】・ー〜！？%）]/;
+function wrapT(s, maxEm) {
+  const out = []; let cur = [], w = 0;
+  const flush = () => { const t = cur.join('').trim(); if (t) out.push(t); cur = []; w = 0; };
+  for (const t of String(s).match(TKR) || []) {
+    const tw = tokW(t);
+    if (/^\s+$/.test(t)) { if (cur.length) { cur.push(' '); w += 0.3; } continue; }
+    if (w + tw > maxEm && cur.length) {
+      if (KINS.test(t)) { const last = cur.pop(); if (cur.length) { flush(); cur = [last]; w = tokW(last); } else cur = [last]; }
+      else flush();
+    }
+    if (tw > maxEm) { for (const ch of t) { const cw = tokW(ch); if (w + cw > maxEm && cur.length) flush(); cur.push(ch); w += cw; } continue; }
+    cur.push(t); w += tw;
+  }
+  flush();
+  return out;
+}
+function txt(x, y, w, s, o = {}) {
+  const fs = o.fs || 11, lh = o.lh || fs * 1.28, lines = o.lines || wrapT(s, w / fs), a = o.a || 'middle';
+  const tx = a === 'middle' ? x + w / 2 : a === 'end' ? x + w : x, y0 = o.vc ? y - (lines.length - 1) * lh / 2 + fs * 0.36 : y;
+  return `<text x="${tx}" y="${y0}" font-size="${fs}" text-anchor="${a}"${o.b ? ' font-weight="700"' : ''} fill="${o.c || 'var(--ink)'}"${o.mono ? ' font-family="ui-monospace,Menlo,monospace"' : ''}>${lines.map((l, i) => `<tspan x="${tx}"${i ? ` dy="${lh}"` : ''}>${esc(l)}</tspan>`).join('')}</text>`;
+}
+const nl = (s, w, fs) => wrapT(s, w / fs).length;
+const rct = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 7}" fill="${o.f || '#fff'}" stroke="${o.s || 'var(--line)'}" stroke-width="${o.sw || 1}"${o.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+const arw = (x1, y1, x2, y2, o = {}) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c || '#7d8a99'}" stroke-width="${o.w || 1.5}"${o.dash ? ' stroke-dasharray="4 3"' : ''} marker-end="url(#MK${o.m || 'g'})"/>`;
+const num = (x, y, n, c) => `<circle cx="${x}" cy="${y}" r="8" fill="${c}"/><text x="${x}" y="${y + 3.6}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>`;
+const cyl = (x, y, w, h, f, s) => `<path d="M${x} ${y + 5}a${w / 2} 5 0 0 1 ${w} 0v${h - 10}a${w / 2} 5 0 0 1 -${w} 0z" fill="${f}" stroke="${s}"/><path d="M${x} ${y + 5}a${w / 2} 5 0 0 0 ${w} 0" fill="none" stroke="${s}"/>`;
+function svgBox(w, h, body, label, cls) {
+  const id = 'd' + (++DGN), mk = (k, c) => `<marker id="${id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  return `<div class="svx dgw${cls ? ' ' + cls : ''}"><svg class="dg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" style="--dgw:${w}"><defs>${mk('g', '#7d8a99')}${mk('b', '#1f4fb8')}${mk('o', '#c0641c')}${mk('t', '#0f6e66')}${mk('r', '#b3361f')}</defs>${body.replace(/url\(#MK(\w)\)/g, (m, k) => `url(#${id}${k})`)}</svg></div>`;
+}
+const AC = {app: '#0f6e66', dev: '#1f4fb8', basis: '#a1520b', infra: '#7a3fa0'};
+// ---- 技術のしくみ：2つの通り道 ----
+function dgArch() {
+  const B = '#1f4fb8', O = '#c0641c';
+  let s = '';
+  const band = (y, h, t, f) => `<rect x="2" y="${y}" width="336" height="${h}" rx="8" fill="${f}"/><text x="10" y="${y + 13}" font-size="10" font-weight="700" fill="var(--ink2)">${t}</text>`;
+  s += band(2, 56, '画面', '#eaf1fb') + band(62, 154, '処理（ABAP Platform）', '#e6f3f1') + band(220, 54, 'データ（SAP HANA）', '#fbf0e3') + band(278, 22, '土台：サーバ・OS・ネットワーク', '#f1eaf6');
+  const bx = (x, y, w, h, t, c, n, fs, ln) => rct(x, y, w, h, {s: c, sw: 1.4}) + txt(x + 19, y + h / 2, w - 21, t, {fs: fs || 10.5, vc: true, lines: ln}) + num(x + 10, y + h / 2, n, c);
+  s += bx(24, 20, 128, 30, 'ブラウザ（Fiori）', B, 1) + bx(188, 20, 128, 30, 'SAP GUI', O, 1);
+  s += bx(24, 82, 128, 26, 'SAP Web Dispatcher', B, 2, 9.5) + bx(24, 112, 128, 26, 'SAP Gateway', B, 3) + bx(24, 142, 128, 26, 'OData サービス', B, 4) + bx(24, 172, 128, 36, '', B, 5, 10, ['CDS ビュー', '（消費→複合→基本）']);
+  s += bx(188, 82, 128, 26, 'ディスパッチャ', O, 2) + bx(188, 120, 128, 36, '', O, 3, 10, ['ワークプロセス', '（ABAP のプログラム）']) + bx(188, 168, 128, 36, '', O, 4, 10, ['ABAP SQL →', 'DB インターフェース']);
+  s += rct(24, 240, 292, 28, {s: '#9aa6b2'}) + txt(46, 254, 248, '透過テーブル（例：ACDOCA・MATDOC）', {fs: 10.5, vc: true}) + num(36, 254, 6, B) + num(304, 254, 5, O);
+  s += arw(88, 50, 88, 81, {c: B, m: 'b'}) + arw(88, 108, 88, 111, {c: B, m: 'b'}) + arw(88, 138, 88, 141, {c: B, m: 'b'}) + arw(88, 168, 88, 171, {c: B, m: 'b'}) + arw(88, 208, 88, 239, {c: B, m: 'b'});
+  s += arw(252, 50, 252, 81, {c: O, m: 'o'}) + arw(252, 108, 252, 119, {c: O, m: 'o'}) + arw(252, 156, 252, 167, {c: O, m: 'o'}) + arw(252, 204, 252, 239, {c: O, m: 'o'});
+  return svgBox(340, 302, s, '技術のしくみの図：SAP Fiori と SAP GUI の2つの通り道が、画面・処理・データの段を通ってテーブルに届く');
+}
+// ---- 4つの領域：層ごとの関わり ----
+function coverTable() {
+  const A = D.start.area, ids = ['app', 'dev', 'basis', 'infra'];
+  return `<div class="cvt" role="table" aria-label="4つの領域が、どの段にどれだけ関わるか"><div class="cvr cvh" role="row"><span role="columnheader"></span>${ids.map(a => `<span role="columnheader" style="color:${AC[a]}">${esc(A.names[a])}</span>`).join('')}</div>
+  ${D.start.cover.map(r => `<div class="cvr" role="row"><b role="rowheader">${esc(r[0])}</b>${ids.map(a => { const [lv, t] = r[1][a]; return `<span role="cell" class="cv${lv}" style="--c:${AC[a]}">${lv ? `<i aria-label="${lv === 2 ? '中心' : '一部'}"></i>` : '<i class="cv-n" aria-label="なし"></i>'}<small>${esc(t)}</small></span>`; }).join('')}</div>`).join('')}</div>`;
+}
+// ---- 4つの領域：いっしょに働く流れ（列＝領域） ----
+function dgLane(steps, shorts, title) {
+  const ids = ['app', 'dev', 'basis', 'infra'], N = D.start.area.names, lw = 80, x0 = 10, rh = 50, top = 30;
+  let s = ids.map((a, i) => `<rect x="${x0 + i * lw + 1}" y="2" width="${lw - 2}" height="${top + steps.length * rh}" rx="8" fill="${AC[a]}" opacity=".07"/><rect x="${x0 + i * lw + 1}" y="2" width="${lw - 2}" height="22" rx="7" fill="${AC[a]}"/><text x="${x0 + i * lw + lw / 2}" y="17" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">${esc(N[a])}</text>`).join('');
+  const pos = steps.map((r, i) => ({x: x0 + ids.indexOf(r[0]) * lw + 5, y: top + i * rh + 4, a: r[0]}));
+  pos.forEach((p, i) => { if (i) { const q = pos[i - 1], cq = q.x + 36, cp = p.x + 36, my = q.y + 43; s += cq === cp ? arw(cq, q.y + 36, cp, p.y - 1) : `<path d="M${cq} ${q.y + 36}V${my}H${cp}V${p.y - 1}" fill="none" stroke="#7d8a99" stroke-width="1.5" marker-end="url(#MKg)"/>`; } });
+  pos.forEach((p, i) => { s += rct(p.x, p.y, 72, 36, {s: AC[p.a], sw: 1.4}) + txt(p.x + 9, p.y + 18, 61, shorts[i], {fs: 10, vc: true}) + num(p.x, p.y + 18, i + 1, AC[p.a]); });
+  return svgBox(340, top + steps.length * rh + 6, s, title + 'の流れの図');
+}
+// ---- SAP とは：ERP がないとき・あるとき ----
+function dgErp() {
+  const R = '#b3361f', T = '#0f6e66'; let s = '';
+  s += `<text x="4" y="14" font-size="11.5" font-weight="700" fill="var(--ink2)">ERP がないとき：部門ごとのシステム</text>`;
+  const sil = D.start.sapb.silo;
+  sil.forEach((n, i) => { const x = 8 + i * 83; s += rct(x, 26, 72, 30, {s: '#9aa6b2'}) + txt(x, 41, 72, n, {fs: 11, vc: true}) + `<line x1="${x + 36}" y1="56" x2="${x + 36}" y2="64" stroke="#9aa6b2"/>` + cyl(x + 22, 64, 28, 22, '#eef1f4', '#9aa6b2'); if (i) s += arw(x - 11, 41, x - 1, 41, {c: R, m: 'r', dash: 1}); });
+  s += txt(4, 104, 332, '同じ取引を部門ごとに入れなおす。データがばらばらで、数字が合わないことがある', {fs: 10.5, c: R});
+  s += `<text x="4" y="146" font-size="11.5" font-weight="700" fill="var(--ink2)">ERP があるとき：1つのシステムとデータ</text>`;
+  const cx = 170, cy = 212;
+  [[14, 160], [256, 160], [14, 238], [256, 238]].forEach(([x, y], i) => { s += `<line x1="${x + 35}" y1="${y + 15}" x2="${cx}" y2="${cy}" stroke="${T}" stroke-width="1.5"/>`; });
+  [[14, 160], [256, 160], [14, 238], [256, 238]].forEach(([x, y], i) => { s += rct(x, y, 70, 30, {s: T, sw: 1.4}) + txt(x, y + 15, 70, sil[i], {fs: 11, vc: true}); });
+  s += cyl(cx - 40, cy - 26, 80, 50, '#e3f1ef', T) + txt(cx - 40, cy + 2, 80, '1つのデータ', {fs: 11, b: 1, vc: true, c: T});
+  s += txt(4, 292, 332, '入力はいちど。在庫が動くと、会計の数字もすぐに変わる。みんなが同じ数字を見る', {fs: 10.5, c: T});
+  return svgBox(340, 310, s, 'ERP がないときとあるときの図');
+}
+// ---- ECC：保守のタイムライン ----
+function dgTimeline() {
+  const T = D.start.ecc.tl, y0 = 2020, y1 = 2041, X0 = 92, X1 = 334, sx = y => X0 + (Math.min(Math.max(y, y0), y1) - y0) / (y1 - y0) * (X1 - X0);
+  const COL = {main: ['#0f6e66', '#0f6e66'], ext: ['#c98a1c', '#c98a1c'], opt: ['#efe6f6', '#7a3fa0'], calc: ['#d8ece9', '#0f6e66']};
+  let s = '';
+  [2027.99, 2030.99, 2033.99, 2040.99].forEach((y, i) => { const x = sx(y); s += `<line x1="${x}" y1="18" x2="${x}" y2="${36 + T.length * 34}" stroke="#b9c2cc" stroke-dasharray="3 3"/><text x="${i === 3 ? x + 2 : x}" y="13" font-size="9.5" text-anchor="${i === 3 ? 'end' : 'middle'}" fill="var(--ink2)">${['2027末', '2030末', '2033末', '2040'][i]}</text>`; });
+  T.forEach((r, i) => { const y = 26 + i * 34; s += txt(2, y + 8, 88, r[0], {fs: 10, a: 'start', vc: true});
+    r[1].forEach(b => { const [f, st] = COL[b[2]], x = sx(b[0]), w = sx(b[1]) - x; s += `<rect x="${x}" y="${y}" width="${w}" height="18" rx="4" fill="${f}" stroke="${st}"${b[2] === 'opt' || b[2] === 'calc' ? ' stroke-dasharray="4 2"' : ''}/>`; }); });
+  const ya = 36 + T.length * 34;
+  s += `<line x1="${X0}" y1="${ya}" x2="${X1}" y2="${ya}" stroke="#7d8a99"/>` + [2020, 2025, 2030, 2035, 2040].map(y => `<line x1="${sx(y)}" y1="${ya}" x2="${sx(y)}" y2="${ya + 4}" stroke="#7d8a99"/><text x="${sx(y)}" y="${ya + 15}" font-size="9.5" text-anchor="${y === 2040 ? 'end' : 'middle'}" fill="var(--ink2)">${y}</text>`).join('');
+  const lg = [['main', 'メインストリーム保守'], ['ext', '延長保守'], ['opt', 'Transition Option（条件つき）'], ['calc', '7年（作成者の計算）']];
+  lg.forEach((l, i) => { const x = 4, y = ya + 30 + i * 16, [f, st] = COL[l[0]]; s += `<rect x="${x}" y="${y - 9}" width="14" height="10" rx="2" fill="${f}" stroke="${st}"/><text x="${x + 19}" y="${y}" font-size="10" fill="var(--ink2)">${esc(l[1])}</text>`; });
+  return svgBox(340, ya + 96, s, 'SAP ECC と SAP S/4HANA の保守のタイムライン');
+}
+// ---- ECC：移行の3つの道 ----
+function dgWays() {
+  const W = D.start.ecc.ways, G = '#9aa6b2', T = '#0f6e66'; let s = '';
+  W.forEach((w, i) => { const x = 4 + i * 112;
+    s += txt(x, 14, 106, w[0], {fs: 9.5, b: 1}) + txt(x, 28, 106, w[1], {fs: 9, c: 'var(--mut)'});
+    if (i === 0) { s += rct(x + 4, 42, 44, 30, {s: G, f: '#f3f5f7'}) + txt(x + 4, 57, 44, 'ECC', {fs: 10.5, vc: true}) + rct(x + 58, 92, 44, 30, {s: T, sw: 1.6}) + txt(x + 58, 107, 44, 'S/4', {fs: 10.5, vc: true, b: 1}) + arw(x + 30, 72, x + 70, 91, {c: T, m: 't', dash: 1}) + txt(x + 52, 70, 54, 'データ', {fs: 9, a: 'start', c: T}); }
+    if (i === 1) { s += rct(x + 30, 42, 44, 30, {s: G, f: '#f3f5f7'}) + txt(x + 30, 57, 44, 'ECC', {fs: 10.5, vc: true}) + arw(x + 52, 72, x + 52, 91, {c: T, m: 't'}) + rct(x + 30, 92, 44, 30, {s: T, sw: 1.6}) + txt(x + 30, 107, 44, 'S/4', {fs: 10.5, vc: true, b: 1}) + txt(x + 58, 84, 48, '変換', {fs: 9, a: 'start', c: T}); }
+    if (i === 2) { s += rct(x + 4, 42, 50, 30, {s: G, f: '#f3f5f7'}) + [0, 1, 2].map(k => `<rect x="${x + 9 + k * 15}" y="51" width="11" height="11" rx="2" fill="${k < 2 ? T : '#c9d0d8'}"/>`).join('') + rct(x + 54, 92, 50, 30, {s: T, sw: 1.6}) + [0, 1].map(k => `<rect x="${x + 64 + k * 15}" y="101" width="11" height="11" rx="2" fill="${T}"/>`).join('') + arw(x + 34, 72, x + 70, 91, {c: T, m: 't', dash: 1}) + txt(x + 52, 70, 56, '選んで', {fs: 9, a: 'start', c: T}); }
+    s += txt(x, 138, 106, w[2], {fs: 9.5, c: 'var(--ink2)'}); });
+  return svgBox(340, 166, s, '移行の3つのやり方の図');
+}
+// ---- ECC：コンバージョンの段 ----
+function dgConv() {
+  const F = D.start.ecc.flow, w = 66, T = '#0f6e66'; let s = '';
+  F.forEach((f, i) => { const x = 3 + i * w; s += `<path d="M${x} 6h${w - 10}l10 16l-10 16h-${w - 10}${i ? 'l10 -16z' : 'z'}" fill="${i === 3 ? T : '#e3f1ef'}" stroke="${T}"/>` + txt(x + (i ? 8 : 2), 22, w - 12, f[0], {fs: 10.5, b: 1, vc: true, c: i === 3 ? '#fff' : T}) + txt(x + 2, 54, w - 6, f[1], {fs: 9, c: 'var(--ink2)'}); });
+  return svgBox(340, 54 + 4 * 12, s, 'システムコンバージョンの段の図');
+}
+// ---- IT：ロック ----
+function dgLock() {
+  const A = '#1f4fb8', Bc = '#c0641c', T = '#0f6e66', xs = [52, 170, 288]; let s = '';
+  [['利用者 A', A], ['ロックテーブル', T], ['利用者 B', Bc]].forEach(([n, c], i) => { s += rct(xs[i] - 50, 4, 100, 26, {s: c, sw: 1.4}) + txt(xs[i] - 50, 17, 100, n, {fs: 9.5, vc: true, b: 1}) + `<line x1="${xs[i]}" y1="30" x2="${xs[i]}" y2="238" stroke="${c}" stroke-dasharray="3 3"/>`; });
+  const msg = (y, a, b, t, c, m) => arw(xs[a], y, xs[b] + (a < b ? -3 : 3), y, {c, m}) + txt(Math.min(xs[a], xs[b]), y - 5, Math.abs(xs[b] - xs[a]), t, {fs: 9.5, c});
+  s += msg(52, 0, 1, '伝票 100 を変更で開く', A, 'b') + txt(xs[1] + 4, 70, 112, '「伝票100：A」を記録', {fs: 9.5, a: 'start', c: T});
+  s += msg(100, 2, 1, '伝票 100 を変更で開く', Bc, 'o') + msg(124, 1, 2, '「A が処理中」→ 待つ', T, 't');
+  s += msg(162, 0, 1, '保存（ロックを外す）', A, 'b') + msg(200, 2, 1, 'もう一度開く', Bc, 'o') + msg(226, 1, 2, 'B が使える', T, 't');
+  return svgBox(340, 244, s, 'SAP のロックの図：A が使っている伝票を、B は A が保存するまで変更できない');
+}
+// ---- IT：稼働率 ----
+function dgAvail() {
+  const {a, b} = D.start.itb.avail, ser = a * b, par = 1 - (1 - a) * (1 - b), T = '#0f6e66'; let s = '';
+  const box = (x, y, t) => rct(x, y, 52, 26, {s: T, sw: 1.4}) + txt(x, y + 13, 52, t, {fs: 10.5, vc: true});
+  s += `<text x="4" y="14" font-size="11" font-weight="700" fill="var(--ink2)">直列（両方が動かないと使えない）</text>`;
+  s += `<line x1="12" y1="40" x2="190" y2="40" stroke="#7d8a99"/>` + box(40, 27, `A ${a}`) + box(120, 27, `B ${b}`);
+  s += txt(198, 44, 140, `${a}×${b}＝${ser.toFixed(4)}`, {fs: 11, a: 'start', b: 1, c: T});
+  s += `<text x="4" y="86" font-size="11" font-weight="700" fill="var(--ink2)">並列（どちらかが動けば使える）</text>`;
+  s += `<path d="M12 128h30M42 110v36M42 110h28M42 146h28M122 110h28M122 146h28M150 110v36M150 128h40" stroke="#7d8a99" fill="none"/>` + box(70, 97, `A ${a}`) + box(70, 133, `B ${b}`);
+  s += txt(198, 120, 140, `1−(1−${a})(1−${b})`, {fs: 10.5, a: 'start', c: T}) + txt(198, 136, 140, `＝${par.toFixed(4)}`, {fs: 11, a: 'start', b: 1, c: T});
+  const hs = (1 - ser) * 8760, hp = (1 - par) * 8760 * 60;
+  s += txt(4, 180, 332, `1年（8,760時間）で止まる時間の目安：直列 約${Math.round(hs)}時間、並列 約${Math.round(hp)}分`, {fs: 10.5, c: 'var(--ink2)'});
+  return svgBox(340, 210, s, '稼働率の計算の図：直列と並列');
+}
+// ---- IT：バックアップと回復 ----
+function dgBackup() {
+  const T = '#0f6e66', R = '#b3361f', B = '#1f4fb8'; let s = '';
+  const X0 = 14, X1 = 326, y = 70;
+  s += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" stroke="#7d8a99" stroke-width="1.5" marker-end="url(#MKg)"/>`;
+  s += rct(X0, y - 34, 70, 26, {s: T, f: '#e3f1ef', sw: 1.4}) + txt(X0, y - 21, 70, 'データのバックアップ', {fs: 9, vc: true, c: T, b: 1});
+  for (let i = 0; i < 8; i++) { const x = X0 + 84 + i * 22; s += `<rect x="${x}" y="${y - 22}" width="12" height="14" rx="2" fill="${i < 6 ? B : '#c9d0d8'}"/>`; }
+  s += txt(X0 + 84, y - 30, 200, 'ログのバックアップ（くり返しとる）', {fs: 9.5, a: 'start', c: B});
+  const xp = X0 + 84 + 5 * 22 + 16, xe = X0 + 84 + 8 * 22 + 4;
+  s += `<line x1="${xp}" y1="${y - 6}" x2="${xp}" y2="${y + 30}" stroke="${T}" stroke-width="2"/>` + txt(xp - 50, y + 44, 100, 'この時点にもどす', {fs: 9.5, c: T, b: 1});
+  s += `<path d="M${xe - 6} ${y - 6}l12 12M${xe + 6} ${y - 6}l-12 12" stroke="${R}" stroke-width="2.4"/>` + txt(xe - 30, y + 22, 60, '障害', {fs: 9.5, c: R, b: 1});
+  s += txt(4, y + 66, 332, '使うもの：その時点より前のデータのバックアップ ＋ そのあとのログのバックアップ', {fs: 10.5, c: 'var(--ink2)'});
+  return svgBox(340, y + 84, s, 'バックアップと、ある時点への回復の図');
+}
+// ---- IT：開発の進め方 ----
+function dgDev() {
+  const T = '#0f6e66', B = '#1f4fb8'; let s = '';
+  s += `<text x="4" y="14" font-size="11" font-weight="700" fill="var(--ink2)">ウォーターフォール</text>`;
+  ['要件', '設計', '開発', 'テスト'].forEach((t, i) => { s += rct(6 + i * 34, 24 + i * 22, 42, 20, {s: B, f: '#eaf1fb'}) + txt(6 + i * 34, 34 + i * 22, 42, t, {fs: 9.5, vc: true}); if (i) s += `<path d="M${6 + (i - 1) * 34 + 42} ${34 + (i - 1) * 22}h8v11" fill="none" stroke="${B}" stroke-width="1.5" marker-end="url(#MKb)"/>`; });
+  s += `<text x="180" y="14" font-size="11" font-weight="700" fill="var(--ink2)">アジャイル（スプリント）</text>`;
+  [0, 1, 2].forEach(i => { const cx = 205 + i * 50, cy = 52; s += `<circle cx="${cx}" cy="${cy}" r="18" fill="#e3f1ef" stroke="${T}"/><text x="${cx}" y="${cy + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${T}">${i + 1}</text>` + txt(cx - 25, cy + 32, 50, 'スプリント', {fs: 8.5, c: T}) + (i < 2 ? arw(cx + 18, cy, cx + 31, cy, {c: T, m: 't'}) : ''); });
+  s += txt(180, 104, 156, '作って見せて直す、をくり返し、できた機能をふやす', {fs: 9.5, a: 'start', c: 'var(--ink2)'});
+  return svgBox(340, 132, s, 'ウォーターフォールとアジャイルの図');
+}
+// ---- プロジェクト：フェーズの帯 ----
+function dgPhases() {
+  const P = D.start.proj.phases, w = 55, T = '#0f6e66'; let s = '';
+  P.forEach((p, i) => { const x = 3 + i * w, core = i >= 1 && i <= 4; s += `<path d="M${x} 20h${w - 8}l8 14l-8 14h-${w - 8}${i ? 'l8 -14z' : 'z'}" fill="${core ? T : '#e3f1ef'}" stroke="${T}"/>` + txt(x + (i ? 7 : 1), 34, w - 8, p.k, {fs: 9, b: 1, vc: true, c: core ? '#fff' : T});
+    if (i) s += `<path d="M${x + 2} 10l4 -4l4 4l-4 4z" fill="#c98a1c"/>`; });
+  s += `<path d="M${3 + w + 4} 54v5H${3 + 5 * w - 4}v-5" fill="none" stroke="${T}"/>` + txt(3 + w, 72, w * 4, '中心の4つのフェーズ', {fs: 10, b: 1, c: T});
+  s += `<path d="M10 84l4 -4l4 4l-4 4z" fill="#c98a1c"/>` + txt(24, 88, 300, '品質ゲート（フェーズの区切りで確かめる）', {fs: 9.5, a: 'start', c: 'var(--ink2)'});
+  return svgBox(340, 96, s, 'SAP Activate の6つのフェーズの帯');
+}
+// ---------- SAP とは ----------
+function sapPage() {
+  const S = D.start.sapb;
+  let h = `<p class="lead">${lk(S.intro)}</p><h3>言葉の関係 ${kbadge('k1', true)}</h3><div class="nest"><button class="nst n0" data-card="sapco"><b>SAP</b><small>会社の名前</small></button>
+  <div class="nst n1"><button class="nsh" data-card="it_erp"><b>ERP</b><small>製品の種類（業務をつなぐソフトウェア）</small></button><div class="nsr"><button class="nsi now" data-card="s4"><b>SAP S/4HANA</b><small>今の SAP の ERP</small></button><span class="nsa" aria-hidden="true">←置きかえる</span><button class="nsi old" data-card="ecc"><b>SAP ECC</b><small>1つ前の世代</small></button></div></div></div>
+  <p class="note">SAP は会社、ERP は製品の種類、SAP S/4HANA と SAP ECC は SAP の ERP の名前です。</p>${srcDet(S.nestsrc)}`;
+  h += `<h3>ERP があると、何が変わる？ ${kbadge('k3', true)}</h3>${dgErp()}<p class="note">${esc(S.erpnote)}</p>${srcDet(S.erpsrc)}`;
+  h += `<h3>SAP の歩み ${kbadge('k1', true)}</h3><ol class="tline">${S.hist.map(r => `<li class="${+r[0] > 2026 ? 'fut' : ''}"><i>${esc(r[0])}</i><span>${lk(r[1])}</span>${cardChip(r[2])}</li>`).join('')}</ol><p class="note">色のうすい年は、これからの予定です。</p>${srcDet(S.histsrc)}`;
+  h += `<h3>SAP S/4HANA の4つの層 ${kbadge('k1', true)}</h3><div class="s4l">${S.layers.map((r, i) => `<button class="s4i s4i${i}" data-card="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('')}</div>${srcDet(S.layersrc)}<div class="btns"><button class="btn ghost" data-sv="tech">技術のしくみをくわしく見る</button></div>`;
+  h += `<h3>3つの提供形態 ${kbadge('k1', true)}</h3><div class="edc">${S.edhead.map((n, i) => `<div class="edi ed${i}"><b>${esc(n)}</b><dl>${S.ed.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[i + 1])}</dd></div>`).join('')}</dl></div>`).join('')}</div>${chipsOf(S.edcards)}${srcDet(S.edsrc)}`;
+  h += `<h3>S/4HANA のまわりの製品 ${kbadge('k1', true)}</h3><p class="lead">${lk(S.around)}</p>${chipsOf(['btp'])}${srcDet(S.aroundsrc)}`;
+  h += `<div class="btns"><button class="btn" data-sv="ecc">ECC と S/4HANA のちがいを見る</button></div>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(S.cards)}`;
+}
+// ---------- ECC と S/4HANA ----------
+function eccPage() {
+  const E = D.start.ecc;
+  let h = `<p class="lead">${lk(E.intro)}</p><h3>保守のタイムライン ${kbadge('k1', true)}</h3>${dgTimeline()}<p class="note">${esc(E.tlnote)}</p>${chipsOf(['maint', 'release'])}${srcDet(E.tlsrc)}`;
+  h += `<h3>ECC と S/4HANA のくらべ</h3><div class="vs"><div class="vsh"><span></span><span>SAP ECC</span><span>SAP S/4HANA</span></div>${E.cmp.map(r => `<div class="vsr"><b>${esc(r[0])}</b><span class="vo">${esc(r[1])}</span><span class="vn">${esc(r[2])}${C[r[3]] ? `<button class="vsc" data-card="${r[3]}" aria-label="${esc(C[r[3]].name)}のカード">›</button>` : ''}</span></div>`).join('')}</div>
+  <p class="note">${esc(E.cmpnote)}</p>${srcDet([...new Set(E.cmp.flatMap(r => r[4]))])}`;
+  h += `<h3>データの持ち方の変化 ${kbadge('k1', true)}</h3><div class="dmv">${E.dm.map(r => `<div class="dmr"><div class="dmo"><code>${esc(r[0])}</code></div><div class="dma" aria-hidden="true">→</div><div class="dmn"><code>${esc(r[1])}</code></div><p>${lk(r[2])} ${cardChip(r[3])}</p></div>`).join('')}</div>${srcDet([...new Set(E.dm.flatMap(r => r[4]))])}`;
+  h += `<h3>できるようになったこと</h3><ul class="gl2">${E.gain.map(r => `<li>${kbadge(r[3], true)} ${lk(r[0])} ${cardChip(r[1])}</li>`).join('')}</ul>${srcDet([...new Set(E.gain.flatMap(r => r[2]))])}`;
+  h += `<h3>なくなったこと・置きかわったこと ${kbadge('k1', true)}</h3><div class="lst">${E.lost.map(r => `<div><span class="lo">${esc(r[0])}</span><span class="la" aria-hidden="true">→</span><span class="ln">${esc(r[1])}</span>${cardChip(r[2])}</div>`).join('')}</div><p class="note">${esc(E.lostnote)}</p>${chipsOf(['simpl'])}${srcDet([...new Set(E.lost.flatMap(r => r[3]))])}`;
+  h += `<h3>移行の3つのやり方 ${kbadge('k1', true)}</h3>${dgWays()}${chipsOf(['trans3'])}${srcDet(E.wayssrc)}`;
+  h += `<h3>システムコンバージョンの流れ ${kbadge('k1', true)}</h3>${dgConv()}<ol class="pth">${E.flow.map(r => `<li><b>${esc(r[0])}：${esc(r[1])}</b><span>${lk(r[2])}</span>${cardChip(r[3])}</li>`).join('')}</ol>${srcDet(E.flowsrc)}`;
+  h += `<h3>移るときに気をつけること</h3><ul class="gl2 care">${E.care.map(r => `<li>${kbadge(r[1], true)} ${lk(r[0])} ${cardChip(r[2])}</li>`).join('')}</ul>${srcDet(E.caresrc)}`;
+  h += `<div class="btns"><button class="btn ghost" data-quiz="case:c_cvi">ケースでためす</button></div>`;
+  return h + `<h3>この分野のカード</h3>${chipsOf(E.cards)}`;
+}
+// ---------- IT の基礎 ----------
+function itPage() {
+  const I = D.start.itb;
+  let h = `<p class="lead">${lk(I.intro)}</p><div class="frn"><b>試験の制度が変わります</b><p>${esc(I.fresh)}</p>${srcDet(I.freshsrc)}</div>`;
+  h += `<h3>基本情報の分野と SAP</h3><div class="itm">${I.map.map(r => `<div class="itc it-${r[0] === 'テクノロジ' ? 't' : r[0] === 'マネジメント' ? 'm' : 's'}"><small>${esc(r[0])}系</small><b>${esc(r[1])}</b><p>${lk(r[2])}</p>${chipsOf(r[3])}</div>`).join('')}</div><p class="note">${esc(I.mapnote)}</p>${srcDet(I.mapsrc)}`;
+  h += `<h3>通信の段と SAP ${kbadge('k3', true)}</h3><div class="netl">${I.net.map((r, i) => `<div class="nb nb${i}"><b>${esc(r[0])}</b><span><small>教科書</small>${esc(r[1])}</span><span><small>SAP では</small>${lk(r[2])}</span></div>`).join('')}</div><p class="note">${esc(I.netnote)}</p>${chipsOf(['fe_net', 'fe_tls', 'rfc'])}${srcDet(I.netsrc)}`;
+  h += `<h3>ログオンから記録まで ${kbadge('k1', true)}</h3><ol class="pth">${I.auth.map(r => `<li><b>${esc(r[0])}</b><span>${lk(r[1])}</span>${cardChip(r[2])}</li>`).join('')}</ol>${srcDet(I.authsrc)}`;
+  h += `<h3>同時に同じ伝票を変えようとしたら（ロック） ${kbadge('k1', true)}</h3>${dgLock()}<p class="note">SAP のロックは、データベースではなく、エンキューサーバのメモリのロックテーブルに記録されます。図の流れは作成者の例です。</p>${chipsOf(['fe_lock', 'it_tx'])}${srcDet(['x8_lock', 'x8_lock2', 'x8_sm12'])}`;
+  h += `<h3>稼働率の計算 ${kbadge('k3', true)}</h3>${dgAvail()}<p class="note">${esc(I.availnote)}</p>${chipsOf(['fe_avail'])}`;
+  h += `<h3>バックアップと回復 ${kbadge('k1', true)}</h3>${dgBackup()}${chipsOf(['fe_backup'])}${srcDet(['x8_bkp', 'x8_bkp2'])}`;
+  h += `<h3>文字コード ${kbadge('k1', true)}</h3><table class="tbt chr"><tr><th>文字</th><th>シフト JIS</th><th>UTF-8</th></tr>${I.chars.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table><p class="note">${esc(I.charnote)} SAP S/4HANA は Unicode だけで動きます。</p>${chipsOf(['fe_char'])}`;
+  h += `<h3>開発の進め方 ${kbadge('k3', true)}</h3>${dgDev()}<div class="tb2">${I.dev.map(r => `<div><code style="font-family:inherit">${esc(r[0])}</code><span>${lk(r[1])}<br>${cardChip(r[2])}</span></div>`).join('')}</div>`;
+  return h + `<div class="btns"><button class="btn ghost" data-quiz="case:c_lock">ケースでためす</button></div><h3>この分野のカード</h3>${chipsOf(I.cards)}`;
+}
+
+// ---- 4つの領域：作業ごとの境目（表） ----
+function boundTable() {
+  const A = D.start.area, ids = ['app', 'dev', 'basis', 'infra'];
+  return `<div class="bmx" role="table" aria-label="作業ごとに中心になる領域と、いっしょに動く領域"><div class="bmr bmh" role="row"><span role="columnheader">作業</span>${ids.map(a => `<span role="columnheader" style="color:${AC[a]}">${esc(A.names[a])}</span>`).join('')}</div>
+  ${A.bound.map(b => `<div class="bmr" role="row"><span role="rowheader">${esc(b[0])}</span>${ids.map(a => `<span role="cell">${b[1] === a ? `<i class="bm2" style="--c:${AC[a]}" aria-label="中心"></i>` : b[2].includes(a) ? `<i class="bm1" style="--c:${AC[a]}" aria-label="いっしょに"></i>` : ''}</span>`).join('')}</div>`).join('')}</div>`;
 }
 // ---------- ホーム ----------
 const FIGN = {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
@@ -991,7 +1287,7 @@ function stateName(s) {
   return '';
 }
 const tiles = () => [
-  ['はじめの一歩', [['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
+  ['はじめの一歩', [['SAP とは', 'start|sv=sap', '会社・ERP・S/4HANA'], ['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['IT の基礎', 'start|sv=it', '基本情報と SAP'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['ECC と S/4', 'start|sv=ecc', '変化と移行'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
   ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
   ['現場', [['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', '原因と直し方'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
@@ -1012,9 +1308,10 @@ function homeList() {
   }
   let h = '';
   if (!ST.gd) h += `<div class="guide"><b>はじめての人へ</b><p>この順に進むと、全体がつかみやすくなります。説明の中の点線の用語は、タップすると意味のカードが開きます。</p>
-    <button class="gstep" data-go="start|sv=ops"><i>1</i><span><b>SAP の画面と基本操作</b><small>見本の画面で、名前と使い方を知る</small></span></button>
-    <button class="gstep" data-go="start|sv=book"><i>2</i><span><b>簿記の超入門</b><small>仕訳を T 字の図で読む</small></span></button>
-    <button class="gstep" data-goday="0"><i>3</i><span><b>学習コースを1日目から</b><small>カード → 図解 → クイズ</small></span></button>
+    <button class="gstep" data-go="start|sv=sap"><i>1</i><span><b>SAP とは</b><small>会社・ERP・S/4HANA のちがいを図で知る</small></span></button>
+    <button class="gstep" data-go="start|sv=ops"><i>2</i><span><b>SAP の画面と基本操作</b><small>見本の画面で、名前と使い方を知る</small></span></button>
+    <button class="gstep" data-go="start|sv=book"><i>3</i><span><b>簿記の超入門</b><small>仕訳を T 字の図で読む</small></span></button>
+    <button class="gstep" data-goday="0"><i>4</i><span><b>学習コースを1日目から</b><small>カード → 図解 → クイズ</small></span></button>
     <button class="sw2" data-gd>とじる（下の「はじめの一歩」からいつでも開けます）</button></div>`;
   const nL = D.cards.filter(c => learned(c.id)).length, nD = D.course.filter(d => { const [a, b] = dayProg(d); return a === b; }).length, nC = D.start.career.check.filter(c => ST.ck[c[0]]).length;
   h += `<div class="prog"><div><b>${nL}</b><span>/ ${D.cards.length} 覚えたカード</span></div><div><b>${nD}</b><span>/ ${D.course.length} 日のコース</span></div><div><b>${nC}</b><span>/ ${D.start.career.check.length} チェックリスト</span></div></div><div class="pb" style="margin-bottom:6px"><i style="width:${nL / D.cards.length * 100}%"></i></div>`;
@@ -1401,8 +1698,8 @@ function viewFC() {
 function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
-  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP の基本操作・簿記の超入門・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li></ul>
+  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
@@ -1410,9 +1707,9 @@ function viewAbout() {
   <div>${kbadge('k5')}<span>法令そのものではない公式の解説（国税庁の Q&A、公正取引委員会の運用基準、内部統制の実施基準、会計基準の適用指針など）にもとづくこと。</span></div>
   <div>${kbadge('k4')}<span>法令・会計・監査の判断が必要なこと。専門家に確かめる。</span></div></div>
   <h3>日本語の用語</h3><p>SAP Learning の日本語版で使われている表記を使い、見つからないものは作成者が訳しました（カードに表示）。日本の法令・会計基準の用語と、日本の商習慣・業務の用語（締め日・検収など）は、その名前のまま使っています。英語と日本語の対照は「現場」の「用語」にあります。画面の表記は、版や言語の設定で変わることがあります。SAP ヘルプの日本語版には機械翻訳の部分があるため、内容は英語版で確かめました。</p>
-  <h3>鮮度の管理</h3><ul><li>SAP S/4HANA 2025 の次の機能パック（FPS）が出たら、出典を見直します。</li><li>SAP Learning の講座の多くは版の表示がありません。クラウド版の講座からとった説明は「標準設定の場合」にしています。</li><li>ITパスポート試験のシラバスは Ver.6.4（2025年4月改訂）を参照しています。2027年4月から新しい試験制度になる予定です（IPA、2026年12月22日公開）。そのときに見直します。</li><li>法令・会計のカードには「改正と鮮度」（施行日・適用日・確認した資料・見直す時期）をのせています。改正や Q&A の改訂があったら見直します。</li></ul>
+  <h3>鮮度の管理</h3><ul><li>SAP S/4HANA 2025 の次の機能パック（FPS）が出たら、出典を見直します。</li><li>SAP Learning の講座の多くは版の表示がありません。クラウド版の講座からとった説明は「標準設定の場合」にしています。</li><li>ITパスポート試験のシラバスは Ver.6.4（2025年4月改訂）、基本情報技術者試験のシラバスは Ver.9.1 を参照しています。2027年4月から新しい試験制度になる予定です（IPA、2026年12月22日公開）。そのときに見直します。</li><li>SAP ECC と S/4HANA の保守の期限、提供形態の名前（SAP Cloud ERP など）は変わることがあります。SAP の発表があったら見直します。</li><li>法令・会計のカードには「改正と鮮度」（施行日・適用日・確認した資料・見直す時期）をのせています。改正や Q&A の改訂があったら見直します。</li></ul>
   <h3>出典</h3>${g}
-  <div class="tm"><p>SAP、SAP S/4HANA、SAP HANA、SAP Fiori および本ツールで言及するその他の SAP の製品・サービスとそれぞれのロゴは、ドイツおよびその他の国における SAP SE（または SAP の関連会社）の商標または登録商標です。</p><p>SAP and other SAP products and services mentioned herein as well as their respective logos are trademarks or registered trademarks of SAP SE (or an SAP affiliate company) in Germany and other countries.</p><p>本ツールは非公式の学習用ツールで、SAP SE およびその関連会社が作成・承認・提供したものではありません。ITパスポート試験は IPA の試験です。本ツールは IPA とも関係ありません。官公庁・会計基準の設定主体・日本公認会計士協会・監査法人とも関係ありません。</p></div>
+  <div class="tm"><p>SAP、SAP S/4HANA、SAP HANA、SAP Fiori および本ツールで言及するその他の SAP の製品・サービスとそれぞれのロゴは、ドイツおよびその他の国における SAP SE（または SAP の関連会社）の商標または登録商標です。</p><p>SAP and other SAP products and services mentioned herein as well as their respective logos are trademarks or registered trademarks of SAP SE (or an SAP affiliate company) in Germany and other countries.</p><p>本ツールは非公式の学習用ツールで、SAP SE およびその関連会社が作成・承認・提供したものではありません。ITパスポート試験と基本情報技術者試験は IPA の試験です。本ツールは IPA とも関係ありません。官公庁・会計基準の設定主体・日本公認会計士協会・監査法人とも関係ありません。</p></div>
   <p class="foot">ERPコンサルタント学習ツール ・ ${esc(D.ver)}</p></div>`;
 }
 // ---------- 描画 ----------
