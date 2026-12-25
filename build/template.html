@@ -43,8 +43,16 @@ p{margin:6px 0}
 .seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 4px;font-size:calc(14px*var(--z));cursor:pointer;color:var(--ink2);min-width:0}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .seg.rv button[aria-pressed="true"].r{color:var(--rev)}
-.seg.fig{display:grid;grid-template-columns:repeat(3,1fr)}
+.seg.fig{display:grid;grid-template-columns:repeat(4,1fr)}
 .seg.fig button{font-size:calc(13.5px*var(--z));padding:7px 2px}
+html[data-fz="1.25"] .seg.fig{grid-template-columns:repeat(3,1fr)}
+.cph{display:flex;align-items:center;gap:7px;margin:16px 0 8px}.cph i{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.cst{border:1px solid var(--line);border-radius:10px;padding:9px 10px 6px;margin:0 0 8px;background:#fff}
+.csh{display:flex;align-items:flex-start;gap:8px}.csh b{flex:1;min-width:0;font-size:calc(15px*var(--z));line-height:1.45}
+.cn{flex:0 0 auto;min-width:24px;height:24px;border-radius:12px;color:#fff;font-weight:700;font-size:calc(12.5px*var(--z));display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:3px 0 0 32px}.crw{font-size:calc(12px*var(--z));color:var(--ink2);background:#eef1f4;border-radius:6px;padding:1px 7px}
+.cst>p{margin:7px 0 0;font-size:calc(14px*var(--z));line-height:1.65}.cst .cwy{color:var(--ink2)}.cst .cwy b{color:var(--ink)}.cst .chips{margin-top:6px}
+.cstb{cursor:pointer}
 .seg.ind{display:grid;grid-template-columns:repeat(4,auto)}
 .seg.ind button{font-size:calc(13px*var(--z));padding:8px 6px;white-space:nowrap}
 @media (max-width:400px){.seg.ind{grid-template-columns:1fr 1fr}}
@@ -679,7 +687,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null};
+const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m'};
 const FD = D.field, FM = {}, TR = {}, WYM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -717,13 +725,26 @@ function lk(text, self) {
   });
 }
 // ---------- 流れ ----------
-const FIGS = [['flow', '流れ'], ['ind', '業種'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う'], ['law', '法令']];
+const FIGS = [['flow', '流れ'], ['close', '決算'], ['ind', '業種'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う'], ['law', '法令']];
 function viewFig() {
   let h = `<div class="wrap">${true ? '' : `<div class="intro"><b>はじめに</b><p>1つの業務で、<span class="tx-d">データ（伝票）</span>・<span class="tx-m">モノ（在庫）</span>・<span class="tx-k">カネ（会計）</span>が同時に動きます。「流れ」で業務のつながりを、「業種」で業種ごとの商流を、「組織」で組織の割当を、「つながり」でマスタと仕訳の関係を、「1件を追う」で伝票番号とテーブルを、「法令」で法令・会計の境界を見られます。「現場」では帳票・業務の用語・お困りごと・ERP の効果を、カードで用語を見て、「学習」のコースとクイズで定着させましょう。</p><button class="sw2" data-intro>とじる</button></div>`}
   <div class="seg fig">${FIGS.map(([k, n]) => `<button data-fig="${k}" aria-pressed="${V.fig === k}">${n}</button>`).join('')}</div>`;
-  h += V.fig === 'org' ? viewOrg() : V.fig === 'map' ? viewMap() : V.fig === 'trace' ? viewTrace() : V.fig === 'ind' ? viewInd() : V.fig === 'law' ? viewLaw() : viewFlow();
+  h += V.fig === 'org' ? viewOrg() : V.fig === 'map' ? viewMap() : V.fig === 'trace' ? viewTrace() : V.fig === 'ind' ? viewInd() : V.fig === 'law' ? viewLaw() : V.fig === 'close' ? viewClose() : viewFlow();
   return h + '</div>';
 }
+// ---------- 決算 ----------
+function viewClose() {
+  const m = V.clm === 'y' ? 'y' : 'm', d = D.close[m];
+  let h = `<div class="seg"><button data-clm="m" aria-pressed="${m === 'm'}">月次決算</button><button data-clm="y" aria-pressed="${m === 'y'}">年次決算</button></div>
+  <p class="lead">${lk(d.lead)}</p><div class="chips" style="margin-bottom:8px">${cardChip('getsuji')}${cardChip(m === 'y' ? 'carryfwd' : 'fiscyr')}</div>${dgClose(m)}`;
+  d.ph.forEach((p, pi) => { h += `<h3 class="cph"><i style="background:${CPC[pi]}"></i>${esc(p)}</h3>` + d.steps.map((st, i) => st.ph === pi ? closeStep(st, i, pi) : '').join(''); });
+  h += `<h3>気をつけること</h3><ul class="fit">${D.close.note.map(n => `<li>${esc(n[0])} ${kbadge(n[1], true)}</li>`).join('')}</ul>${srcDet(D.close.src)}
+  <div class="btns"><button class="btn ghost" data-go="field|fv=why|wg=会計">会計の「なぜ？」を見る</button></div><div class="btns"><button class="btn ghost" data-go="field|fv=trouble|tg=会計・月末">会計・月末のお困りごとを見る</button></div>`;
+  return h;
+}
+const closeStep = (st, i, pi) => `<div class="cst" id="cs-${i}"><div class="csh"><span class="cn" style="background:${CPC[pi]}">${i + 1}</span><b>${esc(st.t)}</b></div>
+  <div class="cmeta"><span class="crw">${esc(st.row)}</span>${kbadge(st.k, true)}</div><p>${lk(st.what)}</p><p class="cwy"><b>なぜ：</b>${lk(st.why)}</p>
+  <div class="chips">${st.codes.map(codeBtn).join('')}${st.cards.map(cardChip).join('')}${st.tr.filter(x => TR[x]).map(x => `<button class="chip" data-tgo="${x}">お困りごと：${esc(TR[x].msg || TR[x].title.slice(0, 12))}</button>`).join('')}</div>${whyBtns(st.wy)}${srcDet(st.src)}</div>`;
 const srcDet = ids => ids && ids.length ? `<details class="sd"><summary>出典（${ids.length}）</summary>${srcList(ids)}</details>` : '';
 const cname = id => C[id] ? C[id].name : id;
 const GT = new Set(D.gloss.map(g => g[0]));
@@ -1086,7 +1107,7 @@ function wrapT(s, maxEm) {
     if (/^\s+$/.test(t)) { if (cur.length) { cur.push(' '); w += 0.3; } continue; }
     if (w + tw > maxEm && cur.length) {
       if (KINS.test(t)) { const last = cur.pop(); if (cur.length) { flush(); cur = [last]; w = tokW(last); } else cur = [last]; }
-      else flush();
+      else { const carry = []; while (cur.length > 1 && /^[（「『【]$/.test(cur[cur.length - 1])) carry.unshift(cur.pop()); flush(); if (carry.length) { cur = carry; w = carry.reduce((a, x) => a + tokW(x), 0); } }
     }
     if (tw > maxEm) { for (const ch of t) { const cw = tokW(ch); if (w + cw > maxEm && cur.length) flush(); cur.push(ch); w += cw; } continue; }
     cur.push(t); w += tw;
@@ -1318,13 +1339,75 @@ function dgRecon() {
 // ---- なぜ？：標準原価と移動平均原価（作成者の例） ----
 const priceFig = () => `<div class="pcx" role="group" aria-label="標準原価と移動平均原価の入庫の例"><div class="pc pc-s"><b>標準原価（S）</b><ol><li>品目の値段：100円（変わらない）</li><li>入庫：10個、発注の値段 110円</li><li>在庫の金額：＋1,000円（10個×100円）</li><li>差の 100円 → 価格差異の勘定</li></ol><p class="pr">入庫のあとの値段 <b>100円</b></p></div>
   <div class="pc pc-v"><b>移動平均原価（V）</b><ol><li>はじめの在庫：10個・1,000円（1個 100円）</li><li>入庫：10個、発注の値段 110円（1,100円）</li><li>在庫：20個・2,100円</li><li>2,100円 ÷ 20個</li></ol><p class="pr">入庫のあとの値段 <b>105円</b></p></div></div><p class="note">数字は作成者の例です。標準原価では差が価格差異に、移動平均原価では差が在庫の金額に入ります。</p>`;
-const WFIG = {mmpv: dgMmpv, recon: dgRecon, price: priceFig};
+// ---- なぜ？：外貨評価（作成者の例） ----
+function dgFx() {
+  const T = '#0f6e66', O = '#c0641c'; let s = txt(4, 12, 332, '100 ドルの売掛金（数字は作成者の例）', {fs: 9.5, a: 'start', c: 'var(--mut)'});
+  [[4, '取引の日', '1 ドル＝140 円', '14,000 円', '#fff', '#9aa6b2'], [120, '月末（評価）', '1 ドル＝150 円', '15,000 円で示す', '#e3f1ef', T], [236, '次の月の初め', '評価を戻す', '14,000 円に戻る', '#fff', '#9aa6b2']].forEach(([x, t, r, v, f, c], i) => {
+    s += rct(x, 20, 100, 62, {f, s: c, sw: 1.3}) + txt(x, 37, 100, t, {fs: 10.5, b: 1}) + txt(x, 54, 100, r, {fs: 9.5, c: 'var(--ink2)'}) + txt(x, 72, 100, v, {fs: 10, b: 1, c: i === 1 ? T : 'var(--ink)'});
+    if (i < 2) s += arw(x + 101, 51, x + 115, 51);
+  });
+  s += arw(170, 82, 170, 95, {c: O, m: 'o'}) + rct(120, 96, 100, 44, {f: '#fff4ea', s: O}) + txt(120, 113, 100, '差 ＋1,000 円', {fs: 10.5, b: 1, c: O}) + txt(120, 130, 100, '為替の評価の益', {fs: 9.5, c: O});
+  s += arw(286, 82, 286, 95, {c: O, m: 'o'}) + rct(236, 96, 100, 44, {f: '#fff', s: O, dash: 1}) + txt(236, 113, 100, '反対の転記', {fs: 10.5, b: 1, c: O}) + txt(236, 130, 100, '−1,000 円', {fs: 9.5, c: O});
+  s += txt(4, 158, 332, '月末ごとに、残っている明細を、その月のレートで評価しなおす。', {fs: 10, c: 'var(--ink2)'});
+  return svgBox(340, 168, s, '外貨評価の図：取引の日に14,000円だった100ドルの売掛金を、月末に1ドル150円で15,000円と評価し、差の1,000円を転記する。次の月の初めに反対の転記で戻す');
+}
+// ---- なぜ？：残高繰越（作成者の例） ----
+function dgCarry() {
+  const T = '#0f6e66', O = '#c0641c', G = '#9aa6b2'; let s = '';
+  s += txt(4, 12, 130, '前の年度の終わり', {fs: 10, b: 1}) + txt(206, 12, 130, '新しい年度の初め', {fs: 10, b: 1});
+  const L = (y, t, v) => rct(4, y, 130, 46, {s: G}) + txt(4, y + 18, 130, t, {fs: 10, b: 1}) + txt(4, y + 35, 130, v, {fs: 10, c: 'var(--ink2)'});
+  const R = (y, t, v, c, f) => rct(206, y, 130, 46, {s: c || G, f: f || '#fff', sw: c ? 1.4 : 1}) + txt(206, y + 18, 130, t, {fs: 10, b: 1, c: c || 'var(--ink)'}) + txt(206, y + 35, 130, v, {fs: 10, c: 'var(--ink2)'});
+  s += L(22, '貸借対照表の勘定', '現金 300・売掛金 500') + R(22, '貸借対照表の勘定', '現金 300・売掛金 500');
+  s += arw(135, 45, 204, 45, {c: T, m: 't'}) + txt(135, 39, 69, '同じ勘定へ', {fs: 9, c: T});
+  s += L(84, '損益の勘定', '売上 1,000・費用 800') + R(84, '損益の勘定', '売上 0・費用 0');
+  s += arw(135, 107, 204, 107) + txt(135, 101, 69, '0 にする', {fs: 9, c: 'var(--mut)'});
+  s += R(150, '繰越利益剰余金', '＋200（前の年度の利益）', O, '#fff4ea');
+  s += `<path d="M69 130V173H204" fill="none" stroke="${O}" stroke-width="1.5" marker-end="url(#MKo)"/>` + txt(76, 167, 120, '利益 200 を運ぶ', {fs: 9, a: 'start', c: O});
+  s += txt(4, 214, 332, '', {fs: 9.5, c: 'var(--ink2)', lines: ['伝票はできない。前の年度に転記すると、繰越の残高は自動で直る。', '（数字は作成者の例）']});
+  return svgBox(340, 236, s, '残高繰越の図：貸借対照表の勘定の残高は同じ勘定へ運び、損益の勘定は0にして、利益200を繰越利益剰余金へ運ぶ');
+}
+// ---- なぜ？：伝票分割（作成者の例） ----
+function dgSplit() {
+  const T = '#0f6e66', R = '#b3361f', cx = [4, 122, 222], cw = [118, 100, 110];
+  const tbl = (y0, title, rows) => {
+    let o = txt(4, y0, 330, title, {fs: 10, b: 1, a: 'start'}); const hy = y0 + 6;
+    o += rct(4, hy, 328, 20, {f: '#eef1f4', r: 4}) + ['勘定', '金額', '利益センタ'].map((h, i) => txt(cx[i], hy + 14, cw[i], h, {fs: 9.5, b: 1, c: 'var(--ink2)'})).join('');
+    rows.forEach((r, ri) => { const y = hy + 20 + ri * 22; o += rct(4, y, 328, 22, {r: 0});
+      r.slice(0, 3).forEach((v, i) => { const hi = i === 2 && (v === '（なし）' || r[3]); o += txt(cx[i], y + 15, cw[i], v, {fs: 10, b: hi ? 1 : 0, c: i === 2 && v === '（なし）' ? R : hi ? T : 'var(--ink)'}); }); });
+    return o;
+  };
+  let s = tbl(12, 'そのまま（仕入先の請求書の仕訳）', [['費用 A', '借方 600', 'PC1'], ['費用 B', '借方 400', 'PC2'], ['買掛金', '貸方 1,000', '（なし）']]);
+  s += arw(168, 110, 168, 132, {c: T, m: 't'}) + txt(178, 125, 154, '利益センタを引きつぐ', {fs: 9.5, a: 'start', c: T});
+  s += tbl(150, '伝票分割のあと', [['費用 A', '借方 600', 'PC1'], ['費用 B', '借方 400', 'PC2'], ['買掛金', '貸方 600', 'PC1', 1], ['買掛金', '貸方 400', 'PC2', 1]]);
+  s += txt(4, 284, 332, '', {fs: 9.5, c: 'var(--ink2)', lines: ['PC1・PC2 ごとに借方と貸方が合い、利益センタごとの', '貸借対照表が作れる（数字は作成者の例）。']});
+  return svgBox(340, 308, s, '伝票分割の図：買掛金の1,000の明細に利益センタがないので、費用の明細にあわせて PC1 の600と PC2 の400に分ける');
+}
+// ---- 決算の流れ：段階と部門の図 ----
+const CPC = ['#0f6e66', '#1f4fb8', '#c0641c'];
+function dgClose(m) {
+  const d = D.close[m], rows = D.close.rows.filter(r => d.steps.some(st => st.row === r)), np = d.ph.length;
+  const LX = 62, W = 340, cw = (W - LX - 2) / np, top = 36, rh = 34, gap = 4, H = top + rows.length * (rh + gap) + 14;
+  let s = '';
+  d.ph.forEach((p, i) => { const x = LX + i * cw; s += rct(x + 1, 2, cw - 12, 26, {f: CPC[i], s: CPC[i], r: 6}) + txt(x + 1, 19, cw - 12, p, {fs: 10.5, b: 1, c: '#fff'}); if (i < np - 1) s += arw(x + cw - 10, 15, x + cw + 1, 15); });
+  rows.forEach((r, ri) => {
+    const y = top + ri * (rh + gap), cy = y + rh / 2;
+    s += rct(0, y, W, rh, {f: ri % 2 ? '#fff' : '#f4f6f8', s: ri % 2 ? 'var(--line)' : '#f4f6f8', r: 6}) + txt(4, cy, LX - 6, r, {fs: 10, b: 1, a: 'start', vc: true});
+    d.ph.forEach((p, pi) => {
+      const ns = d.steps.map((st, i) => [st, i]).filter(([st]) => st.row === r && st.ph === pi), x0 = LX + pi * cw + (cw - 11) / 2 - (ns.length - 1) * 12.5;
+      ns.forEach(([st, i], k) => { const cx = x0 + k * 25; s += `<g class="cstb" data-cst="${i}"><title>${esc(st.t)}</title><circle cx="${cx}" cy="${cy}" r="10.5" fill="${CPC[pi]}"/><text x="${cx}" y="${cy + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text></g>`; });
+    });
+  });
+  for (let i = 1; i < np; i++) s += `<line x1="${LX + i * cw - 5.5}" y1="${top - 2}" x2="${LX + i * cw - 5.5}" y2="${H - 14}" stroke="#c6ced8" stroke-dasharray="3 3"/>`;
+  s += txt(0, H - 3, W, '番号をタップすると、その作業の説明へ移ります。', {fs: 9.5, c: 'var(--mut)'});
+  return svgBox(W, H, s, d.t + 'の図：' + d.ph.join('、') + 'の段階ごとに、部門の作業の番号を並べた');
+}
+const WFIG = {mmpv: dgMmpv, recon: dgRecon, price: priceFig, fx: dgFx, carry: dgCarry, split: dgSplit};
 // ---------- ホーム ----------
-const FIGN = {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
+const FIGN = {flow:'流れ', close:'決算', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
 const FVN = {forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定'};
 function stateName(s) {
   if (!s) return '';
-  if (s.tab === 'flow') return '図解：' + (FIGN[s.fig] || '') + (s.fig === 'flow' && D.flows[s.flow] ? '（' + D.flows[s.flow].name + '）' : '');
+  if (s.tab === 'flow') return '図解：' + (FIGN[s.fig] || '') + (s.fig === 'flow' && D.flows[s.flow] ? '（' + D.flows[s.flow].name + '）' : '') + (s.fig === 'close' ? (s.clm === 'y' ? '（年次）' : '（月次）') : '');
   if (s.tab === 'cards') return s.card && C[s.card] ? '用語：' + C[s.card].name : s.cv === 'gloss' ? '略語・コード' : s.cv === 'bm' ? 'しおり' : '用語カード';
   if (s.tab === 'field') return s.fm && FM[s.fm] ? '帳票：' + FM[s.fm].name : '現場：' + (FVN[s.fv] || '');
   if (s.tab === 'quiz') return 'クイズ';
@@ -1335,7 +1418,7 @@ function stateName(s) {
 }
 const tiles = () => [
   ['はじめの一歩', [['SAP とは', 'start|sv=sap', '会社・ERP・S/4HANA'], ['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['IT の基礎', 'start|sv=it', '基本情報と SAP'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['ECC と S/4', 'start|sv=ecc', '変化と移行'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
-  ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'],
+  ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'], ['月次決算', 'flow|fig=close|clm=m', '締めの順番'], ['年次決算', 'flow|fig=close|clm=y', '年度末の作業'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
   ['現場', [['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', 'エラーと直し方'], ['なぜ？', 'field|fv=why', '機能の目的と背景'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
   ['調べる', [['用語カード', 'cards|cv=cards', D.cards.length + '語'], ['略語・コード', 'cards|cv=gloss', 'トランザクション・アプリ'], ['英語と日本語', 'field|fv=terms|tv=enjp', '対照表'], ['しおり', 'cards|cv=bm', ST.bm.length + '件']]],
@@ -1381,7 +1464,7 @@ function goTo(spec) {
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
 const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
 // ---------- 戻る（ブラウザの履歴） ----------
-const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy'];
+const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
 let navKey = '', restoring = false;
 function pushNav(prevY) {
@@ -1585,7 +1668,9 @@ function searchMore(q) {
   const gs = D.gloss.filter(g => has(q, [g[0], g[2], g[6]])).slice(0, 8);
   const es = D.enjp.filter(r => has(q, [r[0], r[1]])).slice(0, 8);
   const ws = D.start.proj.words.filter(w => has(q, [w[0], w[1]]));
+  const cls = ['m', 'y'].flatMap(m => D.close[m].steps.map((st, i) => ({m, i, st}))).filter(x => has(q, [x.st.t, x.st.what, x.st.why, x.st.codes.join(' ')]));
   let h = '';
+  if (cls.length) h += `<div class="srh">決算の流れ（${cls.length}）</div><div class="list">${cls.map(x => `<button class="li" data-csgo="${x.m}:${x.i}"><div class="n"><b>${esc(x.st.t)}</b></div><div class="meta"><span class="ct">${esc(D.close[x.m].t)}・${x.i + 1}</span></div></button>`).join('')}</div>`;
   if (ws.length) h += `<div class="srh">プロジェクトの言葉（${ws.length}）</div><div class="gl">${ws.map(w => `<button class="gr" data-card="${w[2]}"><div class="gt"><b>${esc(w[0])}</b></div><p>${esc(w[1])}</p><small>カード：${esc(cname(w[2]))} ›</small></button>`).join('')}</div>`;
   if (fs.length) h += `<div class="srh">帳票（${fs.length}）</div><div class="list">${fs.map(formItem).join('')}</div>`;
   if (ts.length) h += `<div class="srh">お困りごと（${ts.length}）</div><div class="list">${ts.map(t => `<button class="li" data-tgo="${t.id}"><div class="n"><b>${esc(t.title)}</b>${t.msg ? `<span>${esc(t.msg)}</span>` : ''}</div><div class="meta"><span class="ct">${esc(t.g)}</span></div></button>`).join('')}</div>`;
@@ -1715,7 +1800,7 @@ function viewCourse() {
 }
 function viewDay(i) {
   const d = D.course[i], [a, b] = dayProg(d);
-  const fn = d.fig[0] === 'start' ? 'はじめの一歩（' + SVN[d.fig[1]] + '）' : d.fig[0] === 'field' ? '現場（用語・帳票・お困りごと）' : {flow:'流れ', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
+  const fn = d.fig[0] === 'start' ? 'はじめの一歩（' + SVN[d.fig[1]] + '）' : d.fig[0] === 'field' ? '現場（用語・帳票・お困りごと）' : {flow:'流れ', close:'決算', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
   return `<div class="wrap"><button class="back" data-dayback>‹ 学習にもどる</button><div class="qk">${i + 1}日目</div><h2>${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p>
   <div class="pb"><i style="width:${a / b * 100}%"></i></div><p class="note">覚えたカード ${a} / ${b}</p>
   <div class="btns"><button class="btn pri" data-fc="day:${i}">① カードを順に見る</button></div>
@@ -1766,7 +1851,7 @@ function viewFC() {
 function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
-  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
+  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学ぶための、個人が作った非公式のツールです。</p>
   <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
@@ -1806,12 +1891,15 @@ function closeCard() {
   if (f) { V.tab = f.tab; render(); $('#app').scrollTop = f.y; } else render();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,[data-card],[data-fm],[data-gost],a[href="#"],[data-flip]');
+  const t = e.target.closest('button,[data-card],[data-fm],[data-gost],[data-cst],a[href="#"],[data-flip]');
   if (!t) return;
   const d = t.dataset;
   if (t.tagName === 'A' && t.getAttribute('href') === '#') e.preventDefault();
   if (t.id === 'easy') { ST.easy = !ST.easy; save(); if (V.quiz && V.quiz.i < V.quiz.list.length && !V.quiz.ans) V.quiz = null; render(true); return; }
   if (d.go) { goTo(d.go); return; }
+  if (d.clm) { V.clm = d.clm; render(); return; }
+  if ('cst' in d) { const el = document.getElementById('cs-' + d.cst); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
+  if (d.csgo) { const [m, i] = d.csgo.split(':'); V.card = null; V.cardFrom = null; V.fm = null; V.tab = 'flow'; V.fig = 'close'; V.clm = m; render(); const el = document.getElementById('cs-' + i); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if ('resume' in d) { if (ST.last) { Object.assign(V, ST.last); V.cardFrom = null; V.fmFrom = null; render(); } return; }
   if (d.fz) { ST.fz = +d.fz; save(); applyFz(); render(true); return; }
   if (d.sv) { V.sv = d.sv; render(); return; }
