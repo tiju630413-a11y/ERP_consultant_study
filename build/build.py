@@ -42,21 +42,25 @@ from close10 import CLOSE
 from quiz10 import ORDER10, MCQ10, PAIRS10, WHY10, CASES10
 from sources11 import S11
 from sources12 import S12
+from sources13 import S13
+from cards12 import CATS12, NEW12, ABBR12
+from guide12 import HG, HEAR, HEAR_NOTE, GG, WHO, GUIDE, ROLES
+from quiz12 import MCQ12, WHY12, CASES12, CODES12
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13)
 TG = TG + TG9 + TG10 + TG11
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
 TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11
-CODES = CODES + CODES9 + CODES10 + CODES11
+CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12
 GROUPS = GROUPS + GROUPS6
 import re
-CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + CATS3[7:] + [CATS6[1]] + CATS7
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11
-CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11
+CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]]
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12
+CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11 + CASES12
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -95,7 +99,15 @@ COURSE = [C0[0],
   dict(t='ECC と S/4HANA のちがい', goal='保守の期限・データの持ち方の変化・できるようになったこと・なくなったこと・システムコンバージョンの道具と留意点を知る。「はじめの一歩」の ECC と S/4 のページで、タイムラインとくらべの表を見る。', fig=['start', 'ecc'],
     cards=['maint', 'simpl', 'dmodel', 'conv', 'cvi', 'mledger', 'mrplive']),
   dict(t='4つの領域と、これからのキャリア', goal='アプリ・開発・ベイシス・インフラの4つの領域のちがいと、いっしょに働く場面を知る。最後に「キャリア」のページで、1年目のチェックリストを見る。', fig=['start', 'area'],
-    cards=['ar_app', 'ar_dev', 'ar_basis', 'ar_infra'])]
+    cards=['ar_app', 'ar_dev', 'ar_basis', 'ar_infra']),
+  dict(t='ヒアリングと設計・テストの実務', goal='業務のヒアリング・課題と Q&A の管理・機能設計書・テストケース・変更管理を知る。「現場」のヒアリングの質問集と、実務の手引きの「設計と管理」を見る。', fig=['field', 'hear'],
+    cards=['hearing', 'issue', 'fspec', 'testcase', 'chgreq']),
+  dict(t='拡張と開発', goal='RICEFW・クリーンコアのレベル（A〜D）・キーユーザーの拡張と ABAP Cloud・BAdI・修正と SPAU を知る。実務の手引きの「作るか、作らないか」で、考える順番を見る。', fig=['field', 'guide'],
+    cards=['ricefw', 'ccl', 'keyext', 'badi', 'modif']),
+  dict(t='保守・運用と SAP サポート', goal='障害対応の流れ・SAP へのケースと優先度・KBA と SAP Note・EarlyWatch Alert・SAP Cloud ALM を知る。実務の手引きの「保守と運用」で、点検の画面を見る。', fig=['field', 'guide'],
+    cards=['incident', 'scase', 'kba', 'ewa', 'calm']),
+  dict(t='日本の商習慣・契約と SAP', goal='締め請求・全銀・消費税の端数処理・振込手数料と、請負と準委任・偽装請負を知る。実務の手引きの「日本の商習慣と SAP の対応」の表を見る。', fig=['field', 'guide'],
+    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou'])]
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -109,8 +121,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
-WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -129,7 +141,7 @@ MVTC = {'101': 'gr', '102': 'grcan', '122': 'retv', '124': 'retv', '201': 'mvt',
   '543': 'subcon', '551': 'mvt', '561': 'mvt', '601': 'pgi', '602': 'pgican', '651': 'ret', '653': 'ret', '701': 'mvt', '351': 'sto'}
 def gadd(term, kind, mean, card, area=None, src=None, en='', steps=None):
     if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card, area, src or [], en, steps or []]
-for a in ABBR + ABBR7 + ABBR8 + ABBR10 + ABBR11: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
+for a in ABBR + ABBR7 + ABBR8 + ABBR10 + ABBR11 + ABBR12: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
 KINDPRE = [('明細カテゴリ ', '区分・カテゴリ'), ('納入日程行カテゴリ ', '区分・カテゴリ'), ('特殊調達 ', '区分・カテゴリ'), ('特殊在庫 ', '区分・カテゴリ'), ('計画戦略 ', '区分・カテゴリ'), ('請求関連 ', '区分・カテゴリ'), ('伝票タイプ ', '伝票タイプ')]
 for c in CARDS:
     for s in c.get('codes', []):
@@ -400,6 +412,34 @@ if [r[0] for r in COVER] != [r[0] for r in TECH['stack']] or any(set(r[1]) != se
 if len(COOPS) != len(AREA['coop']) or any(len(COOPS[i]) != len(AREA['coop'][i][1]) for i in range(len(COOPS))): err.append(('coops',))
 cid = [c['id'] for c in CASES]
 if len(cid) != len(set(cid)) or set(cid) & (ids | set(qids) | set(fids)): err.append(('case ids',))
+# ---- 第12段：ヒアリング・実務の手引き・役割 ----
+CFGIDS = {c[0] for c in CONFIG}
+GT12 = {g[0] for g in GLOSS}
+GCIDS = {g['id'] for g in GUIDE}
+hids = [h['id'] for h in HEAR]
+if len(hids) != len(set(hids)) or [h['g'] for h in HEAR] != HG: err.append(('hear ids/groups',))
+for h in HEAR:
+    err += sid('hearsrc', h['src'])
+    for q in h['qs']:
+        if not (q['q'] and q['why'] and q['sap']) or q['k'] not in KSET: err.append(('hearq', q['q'][:20]))
+        err += [('hearcard', q['q'][:16], x) for x in q['cards'] if x not in ids] + [('hearcfg', x) for x in q['cfg'] if x not in CFGIDS]
+if len(GCIDS) != len(GUIDE): err.append(('dup guide',))
+for g in GUIDE:
+    if g['g'] not in GG or not g['who'] or any(w not in WHO for w in g['who']): err.append(('guide g/who', g['id']))
+    err += sid('guidesrc', g['src']) + [('guidecard', g['id'], x) for x in g['cards'] if x not in ids] + [('guidecode', g['id'], x) for x in g['codes'] if x not in GT12]
+    for sc in g['sec']:
+        if len(sc) != 3 or sc[1] not in KSET or not sc[2]: err.append(('guidesec', g['id'], sc[0]))
+    if g['tbl']:
+        n = len(g['tbl'][0])
+        if any(len(r) != n for r in g['tbl']): err.append(('guidetbl', g['id']))
+        if g['tbl'][0][-1] == 'カード': err += [('guidetblcard', r[-1]) for r in g['tbl'][1:] if r[-1] not in ids]
+def gospec12(sp):
+    if not gospec(sp): return False
+    m = re.search(r'gc=(\w+)', sp)
+    return not m or m.group(1) in GCIDS
+for r in ROLES:
+    if r['id'] not in WHO: err.append(('role id', r['id']))
+    err += [('rolestep', r['id'], st[1]) for st in r['steps'] if not gospec12(st[1])]
 # ---- 決算の流れ ----
 GT0c = {g[0] for g in GLOSS}
 for mk in ('m', 'y'):
@@ -412,8 +452,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) if '"' + k + '"' not in used]
+used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -462,9 +502,9 @@ now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
             ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
-            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON), enjp=EJ,
+            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
