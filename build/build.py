@@ -40,17 +40,22 @@ from cards10 import NEW10, ABBR10
 from whys10 import WHYS10, TG10, TROUBLES10, CODES10
 from close10 import CLOSE
 from quiz10 import ORDER10, MCQ10, PAIRS10, WHY10, CASES10
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10)
-TG = TG + TG9 + TG10
-WHYS = WHYS + WHYS10
+from sources11 import S11
+from cards11 import CATS11, NEW11, ABBR11
+from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
+from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11)
+TG = TG + TG9 + TG10 + TG11
+WG = WG + WG11
+WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
-TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10
-CODES = CODES + CODES9 + CODES10
+TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11
+CODES = CODES + CODES9 + CODES10 + CODES11
 GROUPS = GROUPS + GROUPS6
 import re
-CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS3[7:] + [CATS6[1]] + CATS7
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10
-CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10
+CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + CATS3[7:] + [CATS6[1]] + CATS7
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11
+CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -66,8 +71,14 @@ COURSE = [C0[0],
     cards=['bk5', 'dc', 'it_fs', 'tb', 'pkey'])] + C0[1:] + [
   dict(t='決算の流れ（月次・年次）', goal='月次決算と年次決算で、だれが・何を・どの順番でするかを知る。「図解」の決算のページで、段階と部門の図を見て、外貨評価・減価償却・配賦・残高繰越などの意味をつかむ。', fig=['close'],
     cards=['fiscyr', 'exrate', 'fxval', 'aa', 'alloc', 'wip', 'costest', 'docsplit', 'carryfwd']),
-  dict(t='在庫と販売の、もう一歩', goal='在庫の種類・品質検査・在庫転送・MRP タイプ・明細カテゴリ・条件契約を知る。「現場」のお困りごとで、関係するエラーと直し方を見る。', fig=['field', 'trouble'],
+  dict(t='在庫と販売の、もう一歩', goal='在庫タイプ・品質検査・在庫転送・MRP タイプ・明細カテゴリ・条件契約を知る。「現場」のお困りごとで、関係するエラーと直し方を見る。', fig=['field', 'trouble'],
     cards=['stocktype', 'qminsp', 'sto', 'mrptype', 'itemcat', 'ccm']),
+  dict(t='保全とプロジェクト', goal='機能場所と設備・保全通知・保全指図・保全計画と、プロジェクト定義・WBS 要素・ネットワーク・予算を知る。「現場」の保全・プロジェクトのお困りごとで、予算のエラーや保全コールの止まり方を見る。', fig=['field', 'trouble'],
+    cards=['techobj', 'pmnotif', 'pmorder', 'mplan', 'wbs', 'network', 'psbudget']),
+  dict(t='倉庫・分類・バッチ・シリアル番号', goal='EWM と在庫室管理・倉庫番号と棚番・倉庫タスクと、分類（特性とクラス）・バッチ・シリアル番号を知る。「現場」の「なぜ？」のほかの業務で、なぜ2段の在庫管理なのかを見る。', fig=['field', 'why'],
+    cards=['ewm', 'ewmbin', 'ewmwt', 'clf', 'batch', 'serial']),
+  dict(t='資金・債権・税・連結', goal='銀行取引明細の取り込み・回収管理・紛争管理・税コードと、連結（連結単位・会社間の消去）を知る。会計の「なぜ？」で、入金の消込と税コードの理由を見る。', fig=['field', 'why'],
+    cards=['ebs', 'collect', 'dispute', 'taxcode', 'grcons', 'icelim']),
   dict(t='プロジェクトの進め方', goal='SAP Activate の6つのフェーズと、Fit-to-Standard・SAP Best Practices・拡張の考え方を知る。「はじめの一歩」のプロジェクトのページで、フェーズの図を見る。', fig=['start', 'prj'],
     cards=['activate', 'bestp', 'fts', 'yoken', 'ext', 'trans3']),
   dict(t='テスト・移行・本番稼働', goal='テストの種類・移送・データ移行・カットオーバーとハイパーケアを知る。', fig=['start', 'prj'],
@@ -78,8 +89,8 @@ COURSE = [C0[0],
     cards=['fe_sql', 'fe_lock', 'fe_backup', 'fe_if', 'fe_dev', 'fe_test', 'fe_itsm']),
   dict(t='技術のしくみ（1）：層とデータベース', goal='3層構造・ABAP Platform・SAP HANA・ワークプロセス・ABAP Dictionary・透過テーブルを知る。「はじめの一歩」の技術のしくみのページで、4つの段の図と、SAP GUI の画面が動くまでを見る。', fig=['start', 'tech'],
     cards=['arch3', 'abapp', 'hana', 'colstore', 'wp', 'ddic', 'transp', 'dtel', 'dump']),
-  dict(t='技術のしくみ（2）：CDS・OData・つなぐ技術・運用', goal='CDS ビュー・VDM・互換性ビュー・OData と SAP Gateway・RAP・RFC と IDoc、バックグラウンドジョブと SAP Note を知る。技術のしくみのページで、Fiori のアプリが数字を出すまでの通り道を見る。', fig=['start', 'tech'],
-    cards=['cds', 'vdm', 'compat', 'odata', 'fes', 'rap', 'rfc', 'idoc', 'bgjob', 'snote']),
+  dict(t='技術のしくみ（2）：CDS・OData・つなぐ技術・運用', goal='CDS ビュー・VDM・互換性ビュー・OData と SAP Gateway・RAP・RFC と IDoc、バックグラウンドジョブと SAP Note、データのアーカイブと変更伝票を知る。技術のしくみのページで、Fiori のアプリが数字を出すまでの通り道を見る。', fig=['start', 'tech'],
+    cards=['cds', 'vdm', 'compat', 'odata', 'fes', 'rap', 'rfc', 'idoc', 'bgjob', 'snote', 'archive', 'changedoc']),
   dict(t='ECC と S/4HANA のちがい', goal='保守の期限・データの持ち方の変化・できるようになったこと・なくなったこと・システムコンバージョンの道具と留意点を知る。「はじめの一歩」の ECC と S/4 のページで、タイムラインとくらべの表を見る。', fig=['start', 'ecc'],
     cards=['maint', 'simpl', 'dmodel', 'conv', 'cvi', 'mledger', 'mrplive']),
   dict(t='4つの領域と、これからのキャリア', goal='アプリ・開発・ベイシス・インフラの4つの領域のちがいと、いっしょに働く場面を知る。最後に「キャリア」のページで、1年目のチェックリストを見る。', fig=['start', 'area'],
@@ -97,8 +108,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10
-WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -117,7 +128,7 @@ MVTC = {'101': 'gr', '102': 'grcan', '122': 'retv', '124': 'retv', '201': 'mvt',
   '543': 'subcon', '551': 'mvt', '561': 'mvt', '601': 'pgi', '602': 'pgican', '651': 'ret', '653': 'ret', '701': 'mvt', '351': 'sto'}
 def gadd(term, kind, mean, card, area=None, src=None, en='', steps=None):
     if term not in GL: GL[term] = [term, kind, GMEAN.get(term, mean), card, area, src or [], en, steps or []]
-for a in ABBR + ABBR7 + ABBR8 + ABBR10: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
+for a in ABBR + ABBR7 + ABBR8 + ABBR10 + ABBR11: gadd(a[0], '略語', a[1] + '：' + a[2], a[3])
 KINDPRE = [('明細カテゴリ ', '区分・カテゴリ'), ('納入日程行カテゴリ ', '区分・カテゴリ'), ('特殊調達 ', '区分・カテゴリ'), ('特殊在庫 ', '区分・カテゴリ'), ('計画戦略 ', '区分・カテゴリ'), ('請求関連 ', '区分・カテゴリ'), ('伝票タイプ ', '伝票タイプ')]
 for c in CARDS:
     for s in c.get('codes', []):
@@ -401,7 +412,7 @@ for mk in ('m', 'y'):
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
 used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) if '"' + k + '"' not in used]
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -429,6 +440,10 @@ LALIAS = {'伝票': 'doc', '明細': 'doc', 'ヘッダ': 'doc', '転記': 'post'
   'バックアップ': 'fe_backup', 'TCP/IP': 'fe_net', 'DNS': 'fe_net', 'HTTP': 'fe_net', 'HTTPS': 'fe_tls', 'TLS': 'fe_tls', 'SNC': 'fe_tls', 'デジタル証明書': 'fe_tls', '証明書': 'fe_tls', '認証': 'fe_auth',
   'シングルサインオン': 'fe_auth', 'Unicode': 'fe_char', '文字コード': 'fe_char', 'EDI': 'fe_if', 'JSON': 'fe_if', 'XML': 'fe_if', 'ウォーターフォール': 'fe_dev', 'アジャイル': 'fe_dev', 'ITIL': 'fe_itsm', 'SLA': 'fe_itsm',
   'インシデント': 'fe_itsm', '変更管理': 'fe_itsm', 'ブラックボックステスト': 'fe_test', 'SAP ECC': 'ecc', 'ECC': 'ecc', 'SAP Cloud ERP': 'edition', 'ビジネスパートナ（BP）': 'cvi'}
+LNOAUTO |= {'clf', 'grcons', 'network', 'ewm'}
+LALIAS.update({'機能場所': 'techobj', '保全計画': 'mplan', 'WBS 要素': 'wbs', 'プロジェクト定義': 'wbs', '有効予算チェック': 'psbudget', 'EWM': 'ewm', '在庫室管理': 'ewm',
+  '棚番': 'ewmbin', '倉庫番号': 'ewmbin', '倉庫タスク': 'ewmwt', 'クラスタイプ': 'clf', 'バッチ決定': 'batch', 'バッチ管理': 'batch', 'シリアル番号': 'serial', '銀行取引明細': 'ebs',
+  '紛争ケース': 'dispute', '税コード': 'taxcode', '連結単位': 'grcons', '連結グループ': 'grcons', '会社間の消去': 'icelim', 'アーカイブ': 'archive', 'ILM': 'archive'})
 LK = {}
 for c in CARDS:
     if c['id'] in LNOAUTO: continue

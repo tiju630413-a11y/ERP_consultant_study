@@ -4,6 +4,8 @@ LJ10 = 'https://learning.sap.com/learning-journeys/'
 K10 = 'https://userapps.support.sap.com/sap/support/knowledge/en/'
 H10 = 'https://help.sap.com/'
 S10 = {
+  # 日本語の用語
+  'x10_gloss': ('help', 'SAP Glossary（SAP の用語集、日本語）', H10 + 'glossary/', '用語の日本語の表記を確かめるために使った。ブラウザで開く'),
   # 決算の流れ
   'x10_close': ('learn', 'Explaining the Periodic Closing Process（月次・年次の決算の順番：締めの準備・管理会計の締め・外部への報告）', L10 + 'configuring-the-financial-closing-in-sap-s-4hana/explaining-the-periodic-closing-process', ''),
   'x10_tech': ('learn', 'Managing Technical Steps During the Period-End Closing Activities（期間の開け閉め・残高繰越・会計年度バリアント・CO の期間ロック）', L10 + 'configuring-the-financial-closing-in-sap-s-4hana/managing-technical-steps-during-the-period-end-closing-activities', ''),
@@ -16,9 +18,9 @@ S10 = {
   'x10_fyv': ('learn', 'Managing Fiscal Year Variants（12の転記期間と4つの特別期間、K4）', L10 + 'customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-fiscal-year-variants-1', ''),
   'x10_ppv': ('learn', 'Using Posting Period Variants to Control the Opening and Closing of Posting Periods（特別期間は年度末の修正の転記に使う）', LJ10 + 'outlining-the-record-to-report-process-in-sap-s-4hana/using-posting-period-variants-to-control-the-opening-and-closing-of-posting-periods_e7818699-66ac-451f-8687-981376d9b6aa', ''),
   'x10_spech': ('help', 'Special Periods（特別期間は、最後の転記期間をいくつかの決算の期間に分ける）', H10 + 'saphelp_me60/helpdata/en/22/52d7531a4d424de10000000a174cb4/content.htm', 'SAP ERP の古い版'),
-  'x10_cur': ('learn', 'Identifying the Basic Functionality of Currency Keys and Exchange Rate Types（レートタイプは目的ごとに分ける）', L10 + 'customizing-core-settings-in-financial-accounting-in-sap-s4hana/identifying-the-basic-functionality-of-currency-keys-and-exchange-rate-types', ''),
-  'x10_curtype': ('learn', 'Managing Currency Types（レートタイプの例：M・B・G・P）', L10 + 'maintaining-financial-accounting-core-settings/managing-currency-types', ''),
-  'x10_ratem': ('learn', 'Checking Countries and Currencies（転記と消込はレートタイプ M を使う）', L10 + 'cross-functional-customizing-in-sap-s-4hana-materials-management/checking-countries-and-currencies', ''),
+  'x10_cur': ('learn', 'Identifying the Basic Functionality of Currency Keys and Exchange Rate Types（換算レートタイプは目的ごとに分ける）', L10 + 'customizing-core-settings-in-financial-accounting-in-sap-s4hana/identifying-the-basic-functionality-of-currency-keys-and-exchange-rate-types', ''),
+  'x10_curtype': ('learn', 'Managing Currency Types（換算レートタイプの例：M・B・G・P）', L10 + 'maintaining-financial-accounting-core-settings/managing-currency-types', ''),
+  'x10_ratem': ('learn', 'Checking Countries and Currencies（転記と消込は換算レートタイプ M を使う）', L10 + 'cross-functional-customizing-in-sap-s-4hana-materials-management/checking-countries-and-currencies', ''),
   'x10_sg105': ('kba', 'KBA 1952621（MIRO の SG 105 為替レートがない：OB08）', K10 + '1952621', ''),
   'x10_sg105b': ('kba', 'KBA 3475997（FAGL_FCV の SG 105）', K10 + '3475997', ''),
   'x10_sg105c': ('kba', 'KBA 3751865（通貨換算のテーブルにレートがない）', K10 + '3751865', ''),
@@ -32,9 +34,9 @@ S10 = {
   'x10_aaye': ('learn', 'Identifying Tasks in Year-End Closing Asset Accounting（資産会計の年度の締めは、総勘定元帳の年度の締めより前）', L10 + 'asset-accounting-year-end-closing-activities/identifying-tasks-in-year-end-closing-asset-accounting_d4c29a6d-98f3-446a-8e6a-61f219136f47', ''),
   'x10_aafy': ('kba', 'KBA 2584908（資産会計の年度の切替：ECC は AJRW、S/4HANA は FAGLGVTR）', K10 + '2584908', ''),
   'x10_aa347': ('kba', 'KBA 2679765（AA 347 この会計年度の資産には転記できない）', K10 + '2679765', ''),
-  'x10_alloc': ('learn', 'Analyzing Overhead Allocation Cycles（配賦のサイクル：送り手と受け手・配賦の原価要素）', L10 + 'explaining-cost-center-accounting/analyzing-overhead-allocation-cycles_a7f00fe8-713d-4818-aa24-bad313b1199d', ''),
-  'x10_dist': ('learn', 'Performing Period-End Closing（分配は1次の原価要素のまま・配賦の実行は何度でも戻せる）', L10 + 'cost-center-and-internal-order-accounting-in-sap-s-4hana/performing-period-end-closing', ''),
-  'x10_alloc2': ('learn', 'Differentiating Between Distribution and Overhead Allocation（Manage Allocations・分配と配賦のちがい）', L10 + 'detailing-overhead-cost-accounting/differentiating-between-distribution-and-overhead-allocation_d3bcfcf4-62f7-40b7-a05c-feaf4ff542c6', ''),
+  'x10_alloc': ('learn', 'Analyzing Overhead Allocation Cycles（配賦のサイクル：送り手と受け手・配賦原価要素）', L10 + 'explaining-cost-center-accounting/analyzing-overhead-allocation-cycles_a7f00fe8-713d-4818-aa24-bad313b1199d', ''),
+  'x10_dist': ('learn', 'Performing Period-End Closing（配分は1次の原価要素のまま・配賦の実行は何度でも戻せる）', L10 + 'cost-center-and-internal-order-accounting-in-sap-s-4hana/performing-period-end-closing', ''),
+  'x10_alloc2': ('learn', 'Differentiating Between Distribution and Overhead Allocation（Manage Allocations・配分と配賦のちがい）', L10 + 'detailing-overhead-cost-accounting/differentiating-between-distribution-and-overhead-allocation_d3bcfcf4-62f7-40b7-a05c-feaf4ff542c6', ''),
   'x10_pcorder': ('help', 'Product Cost by Order: Scenario（期末の製造指図：活動の配賦・再評価・間接費・仕掛品・差異・決済の順）', H10 + 'saphelp_erp60_sp/helpdata/en/ab/c9d8530439414de10000000a174cb4/content.htm', 'SAP ERP 6.0 の古い版'),
   'x10_coctl': ('help', 'Control Parameters in Cost Object Controlling（仕掛品には結果分析キー、差異には差異キーが必要）', H10 + 'saphelp_erp60_sp/helpdata/en/ab/01fd5299eccb20e10000000a441470/content.htm', 'SAP ERP 6.0 の古い版'),
   'x10_sce': ('learn', 'Creating a Standard Cost Estimate（BOM と作業手順から標準原価を計算、保存すると KA）', L10 + 'configuring-core-product-cost-planning/creating-a-standard-cost-estimate_da7a77c3-fd43-4174-9a71-eaa1db1f4925', 'Private Cloud 2025 FPS0 の講座'),
@@ -61,10 +63,10 @@ S10 = {
   'x10_mrpno': ('kba', 'KBA 1890440（MRP で計画されない品目：計画ファイルの登録など）', K10 + '1890440', ''),
   'x10_nd': ('kba', 'KBA 3574704（MRP タイプ ND は「計画しない」）', K10 + '3574704', ''),
   'x10_61130': ('kba', 'KBA 3577613（61 130 品目のステータスで MRP を動かせない）', K10 + '3577613', ''),
-  'x10_qmgr': ('learn', 'Performing Quality Inspection at Goods Receipt（検査タイプ 01・検査ロット・品質検査在庫）', LJ10 + 'configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt', ''),
+  'x10_qmgr': ('learn', 'Performing Quality Inspection at Goods Receipt（品質検査タイプ 01・品質検査ロット・品質検査中在庫）', LJ10 + 'configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt', ''),
   'x10_ud': ('learn', 'Explaining the Lifecycle of an Inspection Lot（使用決定で検査が終わり、在庫を転記する）', LJ10 + 'configuring-sap-s-4hana-quality-management/explaining-the-lifecycle-of-an-inspection-lot', ''),
-  'x10_qa495': ('kba', 'KBA 2784432（QA 495 品質検査在庫は QM でだけ変える）', K10 + '2784432', ''),
-  'x10_qa495b': ('kba', 'KBA 2742702（QA 495 と、検査ロットができないとき）', K10 + '2742702', ''),
+  'x10_qa495': ('kba', 'KBA 2784432（QA 495 品質検査中在庫は QM でだけ変える）', K10 + '2784432', ''),
+  'x10_qa495b': ('kba', 'KBA 2742702（QA 495 と、品質検査ロットができないとき）', K10 + '2742702', ''),
   'x10_sto': ('learn', 'Explaining Stock Transfer Business Processes in SAP S/4HANA（在庫転送オーダー UB・明細カテゴリ U・出庫 351 と入庫 101・輸送中在庫）', L10 + 'procurement-process-overview/explaining-stock-transfer-business-processes-in-sap-s-4hana', ''),
   'x10_sto2': ('learn', 'Exploring Stock Transfer Processes（出荷伝票を作り、出庫すると輸送中在庫になる）', L10 + 'experiencing-supply-chain-business-scenarios-in-sap-s-4hana-cloud-public-edition/exploring-the-stock-transfer-with-delivery-bme-scenario_ed874dea-eba3-45b9-b8f3-2816db45ba75', 'Cloud Public Edition の講座'),
   'x10_stoh': ('help', 'Stock Transport Order（会社コードがちがうと、出庫で会計伝票が2つできる）', H10 + 'doc/saphelp_erp60_sp/6.0/en-US/09/62bd534f22b44ce10000000a174cb4/content.htm', 'SAP ERP 6.0 の古い版'),

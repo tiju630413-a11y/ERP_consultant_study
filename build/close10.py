@@ -18,7 +18,7 @@ CLOSE = dict(
         why='資産の費用を、毎月の損益にのせるため。', codes=['AFAB'], cards=['aa', 'genka'], wy=['w_depr'], tr=[], k='k1', src=['l_depr', 'x10_deprun']),
       dict(ph=1, row='生産', area='生産', t='製造指図の期末の処理をする', what='製造指図ごとに、活動の配賦・実際の価格での再評価・間接費の計算・仕掛品の計算・差異の計算をして、決済で結果を送る。',
         why='作りかけの原価と、計画とのずれを、月ごとに分けて見るため。', codes=[], cards=['wip', 'settle'], wy=['w_wip', 'w_settle'], tr=[], k='k1', src=['x10_pcorder', 'x10_coctl']),
-      dict(ph=1, row='管理会計', area='会計', t='配賦と分配を動かす', what='補助の原価センタ（建物・IT など）の費用を、決めた割合や指標で、受け手の原価センタなどへ送る（配賦と分配のサイクル）。',
+      dict(ph=1, row='管理会計', area='会計', t='配賦と配分を動かす', what='補助の原価センタ（建物・IT など）の費用を、決めた割合や指標で、受け手の原価センタなどへ送る（配賦と配分のサイクル）。',
         why='共通の費用も、部門や製品に負担させるため。', codes=[], cards=['alloc', 'costctr'], wy=['w_alloc'], tr=[], k='k1', src=['x10_close', 'x10_alloc', 'x10_dist']),
       dict(ph=1, row='管理会計', area='会計', t='管理会計の前の期間をロックする', what='管理会計の取引ごとに、前の期間をロックする（OKP1）。締めたあとに、配賦などが入らないようにする。',
         why='管理会計の数字を確定させるため。', codes=['OKP1'], cards=['alloc', 'coarea'], wy=[], tr=[], k='k1', src=['x10_close', 'x10_tech']),
