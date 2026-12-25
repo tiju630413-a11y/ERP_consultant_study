@@ -648,6 +648,16 @@ html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{gr
 .pc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:7px 10px}.pc>b{color:var(--c);font-size:calc(14.5px*var(--z))}
 .pc ol{margin:4px 0;padding-left:18px;font-size:calc(13px*var(--z))}.pc .pr{margin:4px 0 0;font-size:calc(13px*var(--z))}.pc .pr b{font-size:calc(17px*var(--z));color:var(--c)}
 .pc-s{--c:#1f4fb8}.pc-v{--c:#0f6e66}
+.xflow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;margin:10px 0 6px}
+.xf{background:#f2f6fb;border:1px solid #d3dfee;border-radius:10px;padding:6px 8px;min-width:0}.xf.to{background:#fff3ee;border-color:#efcdbd}
+.xf small{display:block;color:var(--ink2);font-size:calc(11.5px*var(--z))}.xf b{display:block;font-size:calc(13.5px*var(--z));line-height:1.4;overflow-wrap:anywhere}.xf span{display:block;font-size:calc(12.5px*var(--z));color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
+.xa{align-self:center;color:var(--acc);font-weight:700;font-size:calc(16px*var(--z))}
+.chip.mod{cursor:default;background:#eef3fb;border-color:#d3dfee}.chip.mod b{font-weight:700;color:var(--ink)}
+.rcl{display:grid;gap:4px;margin:8px 0 4px;font-size:calc(13px*var(--z))}.rcl span{display:flex;gap:6px;align-items:center}
+.rc{font-style:normal;display:inline-block;min-width:1.7em;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:calc(12px*var(--z));line-height:1.7}
+.rc-A{background:#b5452f}.rc-R{background:#2f6db5}.rc-C{background:#5d8a3a}.rc-I{background:#7a7f87}
+.rcr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.rcr>b{display:block;font-size:calc(14.5px*var(--z));line-height:1.45}
+.rcr dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;margin:6px 0 4px;font-size:calc(13.5px*var(--z));line-height:1.5}.rcr dt{margin:0}.rcr dd{margin:0;overflow-wrap:anywhere}.rcr .chips{margin:0}
 .hl{animation:hl 1.6s ease-out}
 @keyframes hl{0%{box-shadow:0 0 0 3px #3fb6a8}100%{box-shadow:0 0 0 0 transparent}}
 </style>
@@ -693,8 +703,8 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new'};
-const FD = D.field, FM = {}, TR = {}, WYM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w);
+const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xv:'list', xi:null};
+const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
 const JPN = {L:'SAP Learning 日本語版の表記', G:'SAP の用語集（日本語）の表記', A:'作成者の訳', J:'日本の法令・会計基準の用語', B:'日本の商習慣・業務の用語'};
@@ -1416,7 +1426,7 @@ function dgClose(m) {
 const WFIG = {mmpv: dgMmpv, recon: dgRecon, price: priceFig, fx: dgFx, carry: dgCarry, split: dgSplit};
 // ---------- ホーム ----------
 const FIGN = {flow:'流れ', close:'決算', ind:'業種', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
-const FVN = {hear:'ヒアリング', guide:'実務の手引き', forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定'};
+const FVN = {hear:'ヒアリング', guide:'実務の手引き', cross:'またがる課題', forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定'};
 function stateName(s) {
   if (!s) return '';
   if (s.tab === 'flow') return '図解：' + (FIGN[s.fig] || '') + (s.fig === 'flow' && D.flows[s.flow] ? '（' + D.flows[s.flow].name + '）' : '') + (s.fig === 'close' ? (s.clm === 'y' ? '（年次）' : '（月次）') : '');
@@ -1433,7 +1443,7 @@ const tiles = () => [
   ['はじめの一歩', [['SAP とは', 'start|sv=sap', '会社・ERP・S/4HANA'], ['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['IT の基礎', 'start|sv=it', '基本情報と SAP'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['ECC と S/4', 'start|sv=ecc', '変化と移行'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
   ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'], ['月次決算', 'flow|fig=close|clm=m', '締めの順番'], ['年次決算', 'flow|fig=close|clm=y', '年度末の作業'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
-  ['現場', [['ヒアリング', 'field|fv=hear', '業務ごとの質問'], ['実務の手引き', 'field|fv=guide', '手順とチェック'], ['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', 'エラーと直し方'], ['なぜ？', 'field|fv=why', '機能の目的と背景'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
+  ['現場', [['ヒアリング', 'field|fv=hear', '業務ごとの質問'], ['実務の手引き', 'field|fv=guide', '手順とチェック'], ['またがる課題', 'field|fv=cross', 'モジュール・部署をまたぐ'], ['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', 'エラーと直し方'], ['なぜ？', 'field|fv=why', '機能の目的と背景'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
   ['調べる', [['用語カード', 'cards|cv=cards', D.cards.length + '語'], ['略語・コード', 'cards|cv=gloss', 'トランザクション・アプリ'], ['英語と日本語', 'field|fv=terms|tv=enjp', '対照表'], ['しおり', 'cards|cv=bm', ST.bm.length + '件']]],
   ['学ぶ', [['学習コース', 'review', D.course.length + '日'], ['クイズ', 'quiz', 'ケースもある'], ['出典', 'about', 'このツールについて']]],
 ];
@@ -1477,7 +1487,7 @@ function goTo(spec) {
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
 const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
 // ---------- 戻る（ブラウザの履歴） ----------
-const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl'];
+const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xv', 'xi'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
 let navKey = '', restoring = false;
 function pushNav(prevY) {
@@ -1581,11 +1591,11 @@ function viewConfig() {
     <div class="chips">${c[6].map(cardChip).join('')}</div>${srcDet(c[8])}</div>`).join('');
 }
 // ---------- 現場 ----------
-const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['forms', '帳票'], ['terms', '用語'], ['trouble', 'お困りごと'], ['why', 'なぜ？'], ['erp', 'ERPの効果'], ['master', 'マスタの項目'], ['config', '設定']];
+const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['cross', 'またがる課題'], ['forms', '帳票'], ['terms', '用語'], ['trouble', 'お困りごと'], ['why', 'なぜ？'], ['erp', 'ERPの効果'], ['master', 'マスタの項目'], ['config', '設定']];
 const isNum = x => /^[0-9,]+$/.test(x);
 function viewField() {
   if (V.fm && FM[V.fm]) return viewForm(FM[V.fm]);
-  const body = V.fv === 'hear' ? viewHear() : V.fv === 'guide' ? viewGuide() : V.fv === 'terms' ? viewTerms() : V.fv === 'trouble' ? viewTrouble() : V.fv === 'why' ? viewWhy() : V.fv === 'erp' ? viewErp() : V.fv === 'master' ? viewMaster() : V.fv === 'config' ? viewConfig() : viewForms();
+  const body = V.fv === 'hear' ? viewHear() : V.fv === 'guide' ? viewGuide() : V.fv === 'cross' ? viewCross() : V.fv === 'terms' ? viewTerms() : V.fv === 'trouble' ? viewTrouble() : V.fv === 'why' ? viewWhy() : V.fv === 'erp' ? viewErp() : V.fv === 'master' ? viewMaster() : V.fv === 'config' ? viewConfig() : viewForms();
   return `<div class="wrap"><div class="seg f6">${FV.map(([k, n]) => `<button data-fv="${k}" aria-pressed="${V.fv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
 const fgChips = (list, cur, key) => `<div class="cats">${['all'].concat(list).map(g => `<button data-${key}="${esc(g)}" aria-pressed="${cur === g}">${esc(g === 'all' ? 'すべて' : g)}</button>`).join('')}</div>`;
@@ -1701,11 +1711,35 @@ function guidePage(g) {
   h += `<h3>関係するカード</h3>${chipsOf(g.cards)}${g.codes.length ? `<div class="chips">${g.codes.map(codeBtn).join('')}</div>` : ''}${srcDet(g.src)}`;
   return h;
 }
+// ---------- またがる課題・責任分担表 ----------
+const modChip = m => `<span class="chip mod"><b>${esc(m)}</b> ${esc(FD.modn[m] || '')}</span>`;
+const xiBox = x => `<details class="wy" id="x-${x.id}"${V.xi === x.id ? ' open' : ''}><summary><b>${esc(x.t)}</b><small>${lk(x.lead)}</small></summary><div class="wyb">${bmBtn(x.id)}
+  <div class="xflow"><div class="xf"><small>起きるところ</small><b>${esc(x.frm[0])}</b><span>${esc(x.frm[1])}</span></div><div class="xa" aria-hidden="true">→</div><div class="xf to"><small>表に出るところ</small><b>${esc(x.to[0])}</b><span>${esc(x.to[1])}</span></div></div>
+  <div class="chips">${x.mods.map(modChip).join('')}</div>
+  ${x.sec.map(sc => `<h5>${esc(sc[0])} ${kbadge(sc[1], true)}</h5><ul>${sc[2].map(t => `<li>${lk(t)}</li>`).join('')}</ul>`).join('')}
+  <div class="chips" style="margin-top:8px">${x.cards.map(cardChip).join('')}${x.codes.map(codeBtn).join('')}</div>
+  ${x.tr.length ? `<div class="wtr"><small>関係するお困りごと</small>${x.tr.filter(t => TR[t]).map(t => `<button class="chip" data-tgo="${t}">${TR[t].msg ? esc(TR[t].msg) + '：' : ''}${esc(TR[t].title)}</button>`).join('')}</div>` : ''}${whyBtns(x.wy)}${srcDet(x.src)}</div></details>`;
+function viewCross() {
+  const seg = `<div class="seg">${[['list', 'またがる課題'], ['raci', '責任分担表']].map(([k, n]) => `<button data-xv="${k}" aria-pressed="${V.xv === k}">${n}</button>`).join('')}</div>`;
+  if (V.xv === 'raci') return seg + raciView();
+  const xg = FD.xg.includes(V.xg) ? V.xg : 'all';
+  const l = FD.xi.filter(x => xg === 'all' || x.g === xg);
+  return seg + `<p class="lead">SAP では、1つの部署の入力が、別のモジュールや部署の数字を動かします。そのために起きやすい課題を、「起きるところ」と「表に出るところ」、部署ごとに確かめること、前もって決めておくことに分けてまとめました。タップすると開きます。</p><p class="note">${esc(FD.xnote)}</p>
+  ${fgChips(FD.xg, xg, 'xg')}${l.map(xiBox).join('')}<div class="btns"><button class="btn ghost" data-xv="raci">マスタと設定の責任分担表（例）を見る</button></div>`;
+}
+function raciView() {
+  const R = FD.raci;
+  return `<p class="lead">部署にまたがるマスタと設定について、だれが決め、だれが登録し、だれに相談し、だれに知らせるかの例です。${kbadge('k3', true)}</p><p class="note">${esc(R.note)}</p>
+  <div class="rcl">${R.cols.map(c => `<span><i class="rc rc-${c[0]}">${c[0]}</i>${esc(c[1])}</span>`).join('')}</div>` +
+  R.groups.map(g => `<h3>${esc(g.g)}</h3>` + g.rows.map(r => `<div class="rcr"><b>${esc(r.t)}</b><dl>${R.cols.map(c => `<dt><i class="rc rc-${c[0]}">${c[0]}</i></dt><dd>${esc(r[c[0].toLowerCase()])}</dd>`).join('')}</dl><div class="chips">${cardChip(r.card)}</div></div>`).join('')).join('') +
+  `<h3>表の使い方</h3>` + R.sec.map(sc => `<h5>${esc(sc[0])} ${kbadge(sc[1], true)}</h5><ul>${sc[2].map(t => `<li>${lk(t)}</li>`).join('')}</ul>`).join('') + srcDet(R.src) +
+  `<div class="btns"><button class="btn ghost" data-xv="list">またがる課題の例を見る</button></div>`;
+}
 function hearText(h) { return h.g + '\n' + h.qs.map((q, i) => `${i + 1}. ${q.q}`).join('\n'); }
 // ---------- しおり・全体検索 ----------
 function viewBm() {
-  const items = ST.bm.slice().reverse().map(id => C[id] ? cardItem(C[id]) : FM[id] ? formItem(FM[id]) : TR[id] ? `<button class="li" data-tgo="${id}"><div class="n"><b>${esc(TR[id].title)}</b></div><div class="meta"><span class="ct">お困りごと・${esc(TR[id].g)}</span><span class="star">★ しおり</span></div></button>` : WYM[id] ? `<button class="li" data-wgo="${id}"><div class="n"><b>${esc(WYM[id].q)}</b></div><div class="meta"><span class="ct">なぜ？・${esc(WYM[id].g)}</span><span class="star">★ しおり</span></div></button>` : '').join('');
-  return `<div class="wrap">${cvSeg()}<p class="lead">カード・帳票・お困りごと・なぜ？の「☆ しおり」をタップすると、ここに入ります（新しい順）。</p><div class="list">${items || '<p class="empty">しおりはまだありません。</p>'}</div></div>`;
+  const items = ST.bm.slice().reverse().map(id => C[id] ? cardItem(C[id]) : FM[id] ? formItem(FM[id]) : TR[id] ? `<button class="li" data-tgo="${id}"><div class="n"><b>${esc(TR[id].title)}</b></div><div class="meta"><span class="ct">お困りごと・${esc(TR[id].g)}</span><span class="star">★ しおり</span></div></button>` : WYM[id] ? `<button class="li" data-wgo="${id}"><div class="n"><b>${esc(WYM[id].q)}</b></div><div class="meta"><span class="ct">なぜ？・${esc(WYM[id].g)}</span><span class="star">★ しおり</span></div></button>` : XIM[id] ? `<button class="li" data-xgo="${id}"><div class="n"><b>${esc(XIM[id].t)}</b></div><div class="meta"><span class="ct">またがる課題・${esc(XIM[id].g)}</span><span class="star">★ しおり</span></div></button>` : '').join('');
+  return `<div class="wrap">${cvSeg()}<p class="lead">カード・帳票・お困りごと・なぜ？・またがる課題の「☆ しおり」をタップすると、ここに入ります（新しい順）。</p><div class="list">${items || '<p class="empty">しおりはまだありません。</p>'}</div></div>`;
 }
 const has = (q, a) => norm(a.join(' ')).includes(q);
 function searchMore(q) {
@@ -1720,7 +1754,11 @@ function searchMore(q) {
   const cls = ['m', 'y'].flatMap(m => D.close[m].steps.map((st, i) => ({m, i, st}))).filter(x => has(q, [x.st.t, x.st.what, x.st.why, x.st.codes.join(' ')]));
   const hqs = FD.hear.flatMap(hh => hh.qs.map(qq => ({hh, qq}))).filter(x => has(q, [x.qq.q, x.qq.why, x.qq.sap]));
   const gcs = FD.guide.filter(g => has(q, [g.t, g.lead, g.sec.map(sc => sc[0] + ' ' + sc[2].join(' ')).join(' '), g.steps.join(' '), g.ck.join(' '), g.tbl ? g.tbl.flat().join(' ') : '']));
+  const xis = FD.xi.filter(x => has(q, [x.t, x.lead, x.g, x.frm.join(' '), x.to.join(' '), x.sec.map(sc => sc[2].join(' ')).join(' '), x.codes.join(' ')]));
+  const rcs = FD.raci.groups.flatMap(g => g.rows).filter(r => has(q, [r.t, r.a, r.r, r.c, r.i]));
   let h = '';
+  if (xis.length) h += `<div class="srh">またがる課題（${xis.length}）</div><div class="list">${xis.map(x => `<button class="li" data-xgo="${x.id}"><div class="n"><b>${esc(x.t)}</b></div><div class="meta"><span class="ct">またがる課題・${esc(x.g)}</span></div></button>`).join('')}</div>`;
+  if (rcs.length) h += `<div class="srh">責任分担表（${rcs.length}）</div><div class="list">${rcs.map(r => `<button class="li" data-go="field|fv=cross|xv=raci"><div class="n"><b>${esc(r.t)}</b></div><div class="meta"><span class="ct">決める：${esc(r.a)}</span></div></button>`).join('')}</div>`;
   if (gcs.length) h += `<div class="srh">実務の手引き（${gcs.length}）</div><div class="list">${gcs.map(g => `<button class="li" data-go="field|fv=guide|gc=${g.id}"><div class="n"><b>${esc(g.t)}</b></div><div class="meta"><span class="ct">${esc(g.g)}</span></div></button>`).join('')}</div>`;
   if (hqs.length) h += `<div class="srh">ヒアリングの質問（${hqs.length}）</div><div class="list">${hqs.slice(0, 12).map(x => `<button class="li" data-go="field|fv=hear|hg=${esc(x.hh.g)}"><div class="n"><b>${esc(x.qq.q)}</b></div><div class="meta"><span class="ct">ヒアリング・${esc(x.hh.g)}</span></div></button>`).join('')}</div>`;
   if (cls.length) h += `<div class="srh">決算の流れ（${cls.length}）</div><div class="list">${cls.map(x => `<button class="li" data-csgo="${x.m}:${x.i}"><div class="n"><b>${esc(x.st.t)}</b></div><div class="meta"><span class="ct">${esc(D.close[x.m].t)}・${x.i + 1}</span></div></button>`).join('')}</div>`;
@@ -1904,7 +1942,7 @@ function viewFC() {
 function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
-  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、保全・プロジェクト・倉庫・分類とバッチ・資金・債権・税・連結、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学び、さらに SAP の導入と保守の仕事（ヒアリング・設計書・テスト・変更管理・拡張と開発・アップグレード・障害とサポートへの問い合わせ・日本の商習慣・契約と働き方）の進め方を、新人・若手・営業や PM の役割から引ける、個人が作った非公式のツールです。</p>
+  <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、保全・プロジェクト・倉庫・分類とバッチ・資金・債権・税・連結、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学び、さらに SAP の導入と保守の仕事（ヒアリング・設計書・テスト・変更管理・拡張と開発・アップグレード・障害とサポートへの問い合わせ・日本の商習慣・契約と働き方）の進め方と、モジュールや部署にまたがる課題・マスタと設定の責任分担を、新人・若手・営業や PM の役割から引ける、個人が作った非公式のツールです。</p>
   <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
@@ -1984,6 +2022,9 @@ document.addEventListener('click', e => {
   if (d.fg) { V.fg = d.fg; render(true); return; }
   if (d.tg) { V.tg = d.tg; render(true); return; }
   if (d.wg) { V.wg = d.wg; V.wy = null; render(true); return; }
+  if (d.xg) { V.xg = d.xg; V.xi = null; render(true); return; }
+  if (d.xv) { V.xv = d.xv; V.xi = null; render(); return; }
+  if (d.xgo) { const x = XIM[d.xgo]; if (!x) return; V.card = null; V.tab = 'field'; V.fv = 'cross'; V.xv = 'list'; V.xg = 'all'; V.xi = x.id; V.fm = null; V.gc = null; render(); const el = document.getElementById('x-' + x.id); if (el) { el.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.wgo) { const w = WYM[d.wgo]; if (!w) return; addRecent('w', w.id); V.card = null; V.tab = 'field'; V.fv = 'why'; V.wg = 'all'; V.wy = w.id; V.fm = null; render(); const el = document.getElementById('w-' + w.id); if (el) { el.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.tv) { V.tv = d.tv; render(); return; }
   if (d.fm) { V.fmFrom = V.tab === 'field' ? null : {tab:V.tab, y:$('#app').scrollTop}; V.fmY = $('#app').scrollTop; addRecent('f', d.fm); V.card = null; V.tab = 'field'; V.fv = 'forms'; V.fm = d.fm; render(); return; }

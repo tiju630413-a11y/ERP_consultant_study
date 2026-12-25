@@ -265,7 +265,7 @@ TROUBLES10 = [
    k='k1', cards=['trreq', 'it_env'], why=['w_rc'], src=['x10_rc', 'x10_rc8']),
  dict(id='t_fiori', g='技術・連携', title='Fiori のタイルを開くと「アプリを開けませんでした」と出る', msg='Could not open app', en='Could not open app. Please try again later.', type='E', who=['basis', 'app'],
    cause=['ユーザーのロールに、そのアプリのカタログやサービスの権限が割り当てられていない。', 'アプリの OData のサービスが有効になっていない（/IWFND/ERROR_LOG に「No service found」）。', 'ラウンチパッドの設定のまちがい。', '原因がたくさんある、一般的なメッセージ。ひとつに決めつけず、記録を見て調べる。'],
-   check=['/IWFND/ERROR_LOG のエラー', 'ユーザーのロール（PFCG）'],
+   check=['/IWFND/ERROR_LOG のエラー', 'ユーザーのロール（PFCG）', 'アプリの ICF のノード（SICF）と OData サービス（/IWFND/MAINT_SERVICE）が有効か（ベイシスの担当者）'],
    fix=['ロールの割当なら、権限の担当者に依頼する。', 'サービスの有効化やラウンチパッドの設定なら、ベイシスの担当者に依頼する。'],
    k='k2', cards=['flp', 'odata'], why=[], src=['x10_fiori', 'x10_fiori2', 'x10_fiori3']),
 ]

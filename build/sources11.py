@@ -15,7 +15,7 @@ S11 = {
   'x11_pmteco': ('learn', 'Explaining Reactive Maintenance (4HH)（技術完了で、残っている購買依頼・予約・能力を減らす）', L11 + 'implementing-sap-s-4hana-cloud-public-edition-asset-management/explaining-reactive-maintenance-4hh-', 'Cloud Public Edition の講座'),
   'x11_mplan': ('learn', 'Describing Maintenance Plans（保全計画・保全項目・タスクリスト・周期、アプリ Manage Maintenance Plans F5325・Manage Maintenance Items F5356）', L11 + 'exploring-preventive-maintenance-in-sap-s-4hana-asset-management/describing-maintenance-plans', ''),
   'x11_ip10a': ('kba', 'KBA 2417252（IP439：保全項目がまだ割り当てられていないので、日程計画ができない。IP02 で項目を足す）', K11 + '2417252', ''),
-  'x11_ip10b': ('kba', 'KBA 3474955（ジョブの日程計画で I0104：保全計画プラントがユーザマスタにない。IP10 の画面では動く）', K11 + '3474955', 'SAP ERP の環境の記載'),
+  'x11_ip10b': ('kba', 'KBA 3474955（ジョブの日程計画で I0104：保全計画プラントがユーザマスタにない。IP10 の画面では動く）', K11 + '3474955', ''),
   'x11_ip10c': ('kba', 'KBA 2582440（IP10・IP30 で IP730：工場カレンダがない、または有効でない）', K11 + '2582440', ''),
   'x11_ip10d': ('kba', 'KBA 2849752（日程計画の期間の全部の保全コールができない：IP10・IP30）', K11 + '2849752', ''),
   'x11_ip30': ('kba', 'KBA 2480222（どのジョブが、どの保全計画を日程計画するか：RISTRA20）', K11 + '2480222', ''),
@@ -33,7 +33,7 @@ S11 = {
   'x11_bprof': ('kba', 'KBA 3577521（予算プロファイル、CJ30・CJ31・CJ32、下の WBS 要素だけでチェックする）', K11 + '3577521', ''),
   'x11_cj34': ('kba', 'KBA 3683535（予算の振替 CJ34 での BP603）', K11 + '3683535', ''),
   'x11_bs013': ('kba', 'KBA 2877967（BS013「System status CRTD is active」：ステータス CRTD では会計の転記ができない）', K11 + '2877967', ''),
-  'x11_bs013b': ('kba', 'KBA 2797833（ステータス LKD の WBS 要素で、ME51N が BS013「System status & is active (&)」）', K11 + '2797833', ''),
+  'x11_bs013b': ('kba', 'KBA 2797833（ステータス LKD の WBS 要素で、ME51N が BS013「System status & is active (&)」）', K11 + '2797833', 'S/4HANA 1709 の記載'),
   'x11_cj20n': ('kba', 'KBA 2531898（リリース（REL）のあと、CJ20N でプロジェクト定義と WBS 要素の番号を変えられない）', K11 + '2531898', ''),
   # 倉庫
   'x11_ewmst': ('learn', 'Outlining Warehouse Structures（倉庫番号は ERP の WM では3けた、EWM では4けた。棚番の座標・保管タイプ・容量）', L11 + 'processes-in-sap-s-4hana-ewm/outlining-warehouse-structures', ''),
@@ -46,8 +46,8 @@ S11 = {
   'x11_ewmorg': ('learn', 'Explaining Warehouse Processing（在庫管理はプラントと保管場所。プラントと保管場所を倉庫番号に結びつけて、倉庫管理を使う）', L11 + 'exploring-end-to-end-business-processes-in-sap/explaining-warehouse-processing_ca153b10-96ad-4637-8845-8ad0e51a9091', ''),
   'x11_put039': ('kba', 'KBA 3440592（倉庫タスクで /SCWM/PUT_BIN_DET037・039：入庫の保管タイプの検索順序の設定がない）', K11 + '3440592', ''),
   'x11_put075': ('kba', 'KBA 3628487（/SCWM/PUT_BIN_DET075：保管タイプ・セクション・棚番タイプの設定がそろっていない）', K11 + '3628487', ''),
-  'x11_put054': ('kba', 'KBA 3603768（/SCWM/PUT_BIN_DET054：行き先をすべては決められない。棚番タイプ・品目マスタ）', K11 + '3603768', ''),
-  'x11_put071': ('kba', 'KBA 3584949（/SCWM/PUT_BIN_DET071：保管タイプの最大の数量を超える）', K11 + '3584949', ''),
+  'x11_put054': ('kba', 'KBA 3603768（/SCWM/PUT_BIN_DET054「行き先のデータをすべては決められない」）', K11 + '3603768', ''),
+  'x11_put071': ('kba', 'KBA 3584949（/SCWM/PUT_BIN_DET071「保管タイプの最大の数量を超える」）', K11 + '3584949', ''),
   'x11_sel064': ('kba', 'KBA 2736265（ピッキングで /SCWM/WM_SEL064：棚番が見つからない。倉庫処理タイプ）', K11 + '2736265', ''),
   # 分類・バッチ・シリアル番号
   'x11_clf': ('learn', 'Introducing Classification in SAP S/4HANA（特性で似た物をクラスに分類し、あとで早く探す。4つの作業。90 を超えるオブジェクトを分類できる）', L11 + 'classification-in-s-4hana/introducing-classification-in-sap-s-4hana_e214078d-f5e7-4636-ad54-c5528c35bde8', ''),
@@ -70,9 +70,9 @@ S11 = {
   'x11_ebsalg': ('kba', 'KBA 3628871（S/4HANA で加わった解釈アルゴリズム 411・419・421。FF_5・OTPM）', K11 + '3628871', ''),
   'x11_ebs028': ('kba', 'KBA 3715982（解釈アルゴリズム 028 で、消込の伝票が1つに決まらない）', K11 + '3715982', ''),
   'x11_feban': ('kba', 'KBA 3787689（あとの処理 FEBAN・FEB_BSPROC、転記ルール OT83）', K11 + '3787689', ''),
-  'x11_otpm': ('kba', 'KBA 3741408（検索文字列 OTPM で、参照番号を取り出す）', K11 + '3741408', ''),
+  'x11_otpm': ('kba', 'KBA 3741408（銀行取引明細の参照番号に記号があると、読み取れない）', K11 + '3741408', ''),
   'x11_f5263': ('kba', 'KBA 1676001（FF_5 で F5 263：解釈アルゴリズム・番号の範囲・許容の範囲）', K11 + '1676001', ''),
-  'x11_ebsbp': ('kba', 'KBA 1514568（請求書が見つかっても自動消込できない：取引先の特定・勘定の種類）', K11 + '1514568', ''),
+  'x11_ebsbp': ('kba', 'KBA 1514568（請求書が見つかっても自動消込できない：取引先の特定・勘定の種類）', K11 + '1514568', 'SAP ERP の記載'),
   # 債権の管理
   'x11_coll': ('learn', 'Integrating Dispute and Collections Management（回収のワークリスト・回収方針・支払の約束・紛争ケース。入金で紛争ケースを閉じる）', LJ11 + 'describing-the-receivables-management-process-in-sap-s-4hana/integrating-dispute-and-collections-management_e666cb86-b112-4bd6-a299-4d9ef60cffc9', ''),
   'x11_dispapp': ('learn', 'Understanding the Applications and Authorizations in SAP Dispute Management（スコープ項目 BFC：Collections and Dispute Management）', L11 + 'detailing-dispute-and-collections-management/understanding-the-applications-and-authorizations-in-sap-dispute-management_a11743ed-cc06-4f29-b5d3-ed02da26c68b', ''),
@@ -101,6 +101,6 @@ S11 = {
   'x11_cdbp2': ('kba', 'KBA 2925251（取引先の変更履歴に BUT000 の変更だけが出て、KNA1・LFA1 の変更が出ない）', K11 + '2925251', ''),
   'x11_cdmm': ('kba', 'KBA 2625505（S/4HANA の MM04 で変更伝票が二重に出る：読みこみの不具合と SAP Note）', K11 + '2625505', ''),
   'x11_cdshow': ('kba', 'KBA 3710706（品目の変更が CA_SHOW_CD に出ないが、CDHDR・CDPOS にはある）', K11 + '3710706', ''),
-  'x11_cdarch': ('kba', 'KBA 3541699（アーカイブのあと、取引先の変更伝票が出ない）', K11 + '3541699', ''),
+  'x11_cdarch': ('kba', 'KBA 3541699（取引先の変更履歴は、アーカイブした変更伝票を表示しない）', K11 + '3541699', ''),
   'x11_cdpo': ('kba', 'KBA 1942051（購買発注の変更履歴：CDHDR）', K11 + '1942051', ''),
 }

@@ -146,7 +146,7 @@ dict(id='scase', cat='run', name='SAP へのケース（問い合わせ）と優
   field='ケースには、再現の手順・メッセージの番号・調べた KBA と SAP Note・システムの版を書く。1つのケースに1つの問題だけを書く（作成者の説明）。',
   why='SAP が多くの問い合わせを、影響の大きいものから順に、早く正しく処理するため（作成者の説明）。',
   pair='kba', pn='ケースを出す前に、KBA と SAP Note をさがす。',
-  ks=[['k1', 'High・Medium・Low の定義は SAP Support の資料に記載。'], ['k2', 'Very High のときの例とリモートの接続は SAP の社員のブログと KBA の要約に記載。'], ['k1', 'SAP Enterprise Support の SLA は SAP Support のページに記載。'], K3],
+  ks=[['k1', 'High・Medium・Low の定義は SAP Support の資料に記載。'], ['k1', 'Very High にできるときとリモートの接続は KBA に記載（SAP の社員のブログにもある）。'], ['k1', 'SAP Enterprise Support の SLA は SAP Support のページに記載。'], K3],
   src=['x13_prio', 'x13_prio2', 'x13_vh', 'x13_esla']),
 dict(id='kba', cat='run', name='KBA（ナレッジベース記事）と SAP Note のさがし方', en='Knowledge Base Article / SAP Note Search', jp='A',
   one='KBA は、症状・原因・解き方を書いた SAP サポートの記事。SAP Note は、不具合の直し方やさけ方で、プログラムの修正の指示をふくむことがある。',
