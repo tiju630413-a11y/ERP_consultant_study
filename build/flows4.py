@@ -25,7 +25,7 @@ LANES = {
     br=[['Warehouse Clerk', 'SAP_BR_WAREHOUSE_CLERK'], ['Inventory Manager', 'SAP_BR_INVENTORY_MANAGER']],
     trig='仕入先から品物が届く（納品書がつく）',
     aim='届いた品物を確かめて、在庫として記録する',
-    focus=['注文どおりか（品目・数量・品質）', '保管場所と在庫の種類（品質検査中など）', 'その日のうちに入力する（在庫と会計の日付がずれないように）'],
+    focus=['注文どおりか（品目・数量・品質）', '保管場所と在庫タイプ（品質検査中など）', 'その日のうちに入力する（在庫と会計の日付がずれないように）'],
     imp=[['在庫', '在庫が増える（入出庫伝票）'], ['会計', '在庫の金額と GR/IR 勘定が記録される'], ['購買', '発注の履歴に入庫が入る']],
     forms=['f_slip', 'f_kenshu'], ext=[['in', '納品書', None]], inner='f_slip', inv=True, fi=True, k='k2', src=['x_r_req', 'x_f0843', 'h_grir']),
   'iv': dict(lane='ap', sl='請求書照合', who='経理（買掛金）の担当者',

@@ -41,10 +41,11 @@ from whys10 import WHYS10, TG10, TROUBLES10, CODES10
 from close10 import CLOSE
 from quiz10 import ORDER10, MCQ10, PAIRS10, WHY10, CASES10
 from sources11 import S11
+from sources12 import S12
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12)
 TG = TG + TG9 + TG10 + TG11
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
@@ -412,7 +413,7 @@ for mk in ('m', 'y'):
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
 used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) if '"' + k + '"' not in used]
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)

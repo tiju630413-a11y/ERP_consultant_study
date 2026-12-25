@@ -24,7 +24,7 @@ CODES = [
  # 在庫
  ['MIGO', T, 'Post Goods Movement', '入庫・出庫・振替などの在庫の動きを入力する', 'mvt', '在庫', ['p2p:gr', 'p2m:gi261', 'p2m:grprod'], ['x_f0843'], 'k1'],
  ['F0843', A, 'Post Goods Receipt for Purchasing Document', '購買発注を参照して入庫を入力する', 'gr', '在庫', ['p2p:gr'], ['x_f0843', 'x_r_req'], 'k1'],
- ['F1062', A, 'Manage Stock', '在庫の管理（在庫の種類の変更など）', 'mvt', '在庫', [], ['x_f0843'], 'k2'],
+ ['F1062', A, 'Manage Stock', '在庫の管理（在庫タイプの変更など）', 'mvt', '在庫', [], ['x_f0843'], 'k2'],
  ['F1061', A, 'Transfer Stock - In-Plant', 'プラントの中で在庫を移す', 'mvt', '在庫', [], ['x_f0843'], 'k2'],
  ['F1957', A, 'Transfer Stock - Cross-Plant', 'プラントの間で在庫を移す', 'mvt', '在庫', [], ['x_f0843'], 'k2'],
  ['MMBE', T, '', '在庫の一覧（品目の在庫を見る）', 'mvt', '在庫', [], ['x_f1076'], 'k1'],
