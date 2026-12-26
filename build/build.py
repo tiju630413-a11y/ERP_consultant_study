@@ -50,21 +50,32 @@ from sources14 import S14
 from cards13 import NEW13, COURSE13
 from cross13 import XG, MODN, XNOTE, XISSUES, RACI, RACI_COLS, RACI_NOTE, RACI_SEC, RACI_SRC
 from quiz13 import MCQ13, WHY13, CASES13, CODES13
+from sources15 import S15
+from cards14 import NEW14, COURSE14
+from cross14 import XG14, RON, RO_KEYS, RO13, XISSUES14, RACI14, RACI14_SRC
+from hear14 import HG14, HEAR14, HEAR14_ADD, HEAR14_SRC
+from quiz14 import MCQ14, WHY14, CASES14, CODES14
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15)
+# 第14段：職種と、ヒアリングの追加
+for _x in XISSUES: _x['ro'] = RO13[_x['id']]
+XISSUES = XISSUES + XISSUES14; XG = XG + XG14
+RACI = RACI + RACI14; RACI_SRC = RACI_SRC + RACI14_SRC
+for _h in HEAR: _h['qs'] = _h['qs'] + HEAR14_ADD.get(_h['id'], []); _h['src'] = _h['src'] + [x for x in HEAR14_SRC.get(_h['id'], []) if x not in _h['src']]
+HEAR = HEAR + HEAR14; HG = HG + HG14
 TG = TG + TG9 + TG10 + TG11
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
 TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11
-CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13
+CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]]
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13
-CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11 + CASES12 + CASES13
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14
+CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11 + CASES12 + CASES13 + CASES14
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
   cards=[c['id'] for c in NEW5])]
@@ -111,7 +122,7 @@ COURSE = [C0[0],
   dict(t='保守・運用と SAP サポート', goal='障害対応の流れ・SAP へのケースと優先度・KBA と SAP Note・EarlyWatch Alert・SAP Cloud ALM を知る。実務の手引きの「保守と運用」で、点検の画面を見る。', fig=['field', 'guide'],
     cards=['incident', 'scase', 'kba', 'ewa', 'calm']),
   dict(t='日本の商習慣・契約と SAP', goal='締め請求・全銀・消費税の端数処理・振込手数料と、請負と準委任・偽装請負を知る。実務の手引きの「日本の商習慣と SAP の対応」の表を見る。', fig=['field', 'guide'],
-    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13]
+    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14]
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -125,8 +136,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
-WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -454,6 +465,9 @@ for x in XISSUES:
     err += [('xicard', x['id'], c) for c in x['cards'] if c not in ids] + [('xitr', x['id'], t) for t in x['tr'] if t not in TIDS] + [('xiwy', x['id'], w) for w in x['wy'] if w not in WIDS]
     err += [('xisrc', x['id'], c) for c in x['src'] if c not in S] + [('xicode', x['id'], c) for c in x['codes'] if c not in GT12]
 if [g for g in XG if not any(x['g'] == g for x in XISSUES)]: err.append(('xg empty',))
+err += [('xi ro', x['id']) for x in XISSUES if not x.get('ro') or any(r not in RON for r in x['ro'])]
+err += [('ron card', k) for k, v in RON.items() if v[1] and v[1] not in ids]
+if set(RO13) - {x['id'] for x in XISSUES} or len(HEAR14_ADD) != len([h for h in HEAR if h['id'] in HEAR14_ADD]): err.append(('ro13/hearadd',))
 for g in RACI:
     for r in g['rows']:
         if r['card'] not in ids or not all(r[k] for k in 'arci'): err.append(('raci', r['t']))
@@ -471,7 +485,7 @@ for mk in ('m', 'y'):
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
 used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) if '"' + k + '"' not in used]
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -520,7 +534,7 @@ now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
             ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
-            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
+            field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, ron=RON, rok=RO_KEYS, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
             start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
