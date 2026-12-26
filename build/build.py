@@ -79,12 +79,21 @@ from sources21 import S21
 from cards21 import NEW21, COURSE21
 from biz21 import CO, CONOTE, WAY, CMP
 from quiz21 import MCQ21, WHY21, CASES21
+from sources22 import S22
+from cards22 import NEW22, COURSE22
+from fn22 import FN22
+from fn22a import FN22A
+from fn22b import FN22B
+from fn22c import FN22C
+from fn22d import FN22D
+from fn22e import FN22E
+from quiz22 import MCQ22, WHY22, MCQ22F
 assert not set(NT2) & set(NT) and not set(NREF2) & set(NREF)
 NT.update(NT2); NTSRC.update(NTSRC2); NREF.update(NREF2)
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -103,7 +112,13 @@ CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]] + CATS15
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22
+FN = dict(FN22)
+for _F in (FN22A, FN22B, FN22C, FN22D, FN22E):
+    assert not set(_F) & set(FN), set(_F) & set(FN)
+    FN.update(_F)
+for _c in CARDS:
+    if _c['id'] in FN: _c['fn'] = FN[_c['id']]
 # 第17段：今あるカードの見直し
 for _c in CARDS:
     _u = UPD18.get(_c['id'])
@@ -167,7 +182,7 @@ COURSE = [C0[0],
   dict(t='保守・運用と SAP サポート', goal='障害対応の流れ・SAP へのケースと優先度・KBA と SAP Note・EarlyWatch Alert・SAP Cloud ALM を知る。実務の手引きの「保守と運用」で、点検の画面を見る。', fig=['field', 'guide'],
     cards=['incident', 'scase', 'kba', 'ewa', 'calm']),
   dict(t='日本の商習慣・契約と SAP', goal='締め請求・全銀・消費税の端数処理・振込手数料と、請負と準委任・偽装請負を知る。実務の手引きの「日本の商習慣と SAP の対応」の表を見る。', fig=['field', 'guide'],
-    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21]
+    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21] + COURSE22
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -181,8 +196,8 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
-WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21 + WHY22
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
 TABLE_NAMES = dict(TABLE_NAMES); TABLE_NAMES.update(TABLE_NAMES3)
@@ -570,6 +585,13 @@ _ng = [n_ for g_ in NGROUPS + TGROUPS for n_ in g_[1]]
 if sorted(_ng) != sorted(NT): err.append(('ngroups', set(NT) ^ set(_ng)))
 err += [('nt unused', n_) for n_ in NT if not any(n_ in v_ for v_ in NREF.values())]
 err += [('ntsrc', n_, s_) for n_, s_ in NTSRC.items() if n_ not in NT or s_ not in S]
+# ---- 第21段：カードの設定・メリット・導入の注意 ----
+err += [('fn card', k_) for k_ in FN if k_ not in ids]
+for k_, f_ in FN.items():
+    if not (f_.get('cfg') and f_.get('merit') and f_.get('care') and f_.get('src')): err.append(('fn empty', k_))
+    err += [('fn cfg', k_, r_[0][:12]) for r_ in f_.get('cfg', []) if len(r_) != 3 or not r_[0] or not r_[1] or r_[2] not in KSET]
+    err += [('fn line', k_, r_[0][:12]) for r_ in f_.get('merit', []) + f_.get('care', []) if len(r_) != 2 or not r_[0] or r_[1] not in KSET]
+    err += [('fn src', k_, x_) for x_ in f_.get('src', []) if x_ not in S]
 # ---- 第20段：会社の例 ----
 WAYK = {w[0] for w in WAY}
 if len({c_['id'] for c_ in CO}) != len(CO): err.append(('co ids',))
@@ -602,8 +624,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([CO, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) if '"' + k + '"' not in used]
+used = json.dumps([FN, CO, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
