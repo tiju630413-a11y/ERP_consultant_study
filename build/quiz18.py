@@ -1,0 +1,41 @@
+# 第17段のクイズ（SAP Business AI Platform・名前・版・新リース会計基準・インボイスの経過措置）
+MCQ18 = [
+ dict(id='m_b1', q='SAP Business AI Platform について正しいのは？', a=['SAP BTP・SAP Business Data Cloud・SAP Business AI を1つの環境にまとめたもの', 'SAP GUI の新しい名前', 'ECC の新しい版', 'オンプレミスだけの製品'],
+   exp='2026年5月の SAP Sapphire で発表された。SAP BTP・SAP Business Data Cloud・SAP Business AI を、1つの管理された環境にまとめる。', card='baip', src=['n18_sap26']),
+ dict(id='m_b2', q='SAP Business AI Platform の中心にあると SAP が発表したものは？', a=['SAP Knowledge Graph', 'SAP GUI', 'IDoc', 'IMG（SPRO）'],
+   exp='SAP Knowledge Graph が、業務の物事・流れ・つながりを、AI のエージェントにわかる形で表す。', card='baip', src=['n18_sap26']),
+ dict(id='m_b3', q='2026年5月の発表のあと、SAP BTP の機能（Integration Suite など）はどうなった？', a=['SAP Business AI Platform の一部として続く', 'すべて使えなくなった', 'オンプレミスに移った', 'SAP GUI の中に入った'],
+   exp='SAP の製品のページでは、SAP BTP は今は SAP Business AI Platform の一部とされている。', card='btp', src=['s18_baip']),
+ dict(id='m_b4', q='SAP Autonomous Suite として SAP が出すと発表したものは？', a=['50をこえる Joule Assistants と、200をこえる専門のエージェント', '新しい ECC の版', '紙の帳票の新しい様式', '新しいデータベース'],
+   exp='業務のアプリに AI のエージェントを入れて、業務を最後まで進める。発表には提供の時期は書かれていない。', card='jagent', src=['n18_sap26']),
+ dict(id='m_b5', q='「SAP Cloud ERP」は、どの製品の宣伝の名前？', a=['SAP S/4HANA Cloud Public Edition', 'SAP S/4HANA Cloud Private Edition', 'SAP ECC', 'SAP BTP'],
+   exp='宣伝の名前は SAP Cloud ERP（Public）と SAP Cloud ERP Private（Private）。売り方の名前は GROW with SAP と RISE with SAP。', card='edition', src=['l18_names']),
+ dict(id='m_b6', q='SAP S/4HANA の名前について正しいのは？', a=['正式な製品の名前のままで、お客さまは SAP S/4HANA をふくむ SAP Business Suite のパッケージを買う', 'もう使われない名前', 'オンプレミスだけの名前', 'BTP の別名'],
+   exp='SAP Learning では、SAP S/4HANA は正式な製品の名前のままで、お客さまはパッケージを買うと説明されている。', card='edition', src=['l18_names2']),
+ dict(id='m_b7', q='SAP S/4HANA 2025（オンプレミスと Private）の提供が始まったのは？', a=['2025年10月8日', '2024年10月1日', '2027年12月31日', '2026年5月12日'],
+   exp='SAP S/4HANA 2025 と Private Edition 2025 は、2025年10月8日に提供が始まった。', card='release', src=['c18_s4_2025']),
+ dict(id='m_l1', q='新リース会計基準（企業会計基準第34号）で、借手のリースはどうなる？', a=['原則すべてのリースで、使用権資産とリース負債を計上する', 'ファイナンス・リースだけを計上する', '支払うたびに費用にするだけ', '計上しなくてよい'],
+   exp='借手は、ファイナンス・リースかオペレーティング・リースかにかかわらず、原則すべてのリースで使用権資産とリース負債を計上する。', card='lease34', src=['c18_lease']),
+ dict(id='m_l2', q='新リース会計基準の原則適用は、いつから？', a=['2027年4月1日以後に始まる年度の期首から', '2024年9月13日から', '2030年12月31日から', '2023年10月1日から'],
+   exp='2027年4月1日以後に始まる連結会計年度と事業年度の期首から原則適用。2025年4月1日以後に始まる年度から早期適用できる。', card='lease34', src=['c18_lease2']),
+ dict(id='m_l3', q='SAP S/4HANA で、リースの契約を管理して評価と仕訳をする機能は？', a=['SAP Contract and Lease Management', 'SAP Credit Management', 'SAP Cloud ALM', 'SAP Integration Suite'],
+   exp='SAP Contract and Lease Management は、S/4HANA の機能で、クラウドとオンプレミスのどちらにも対応する。', card='lease34', src=['n18_clm']),
+ dict(id='m_i1', q='2026年10月1日からの、免税事業者等からの課税仕入れの経過措置で控除できる割合は？', a=['70%', '80%', '50%', '100%'],
+   exp='2026年10月1日から70%、2028年10月1日から50%、2030年10月1日から30%。1つの相手から年1億円をこえる分は対象外。', card='law_inv', src=['g18_ntar8']),
+]
+WHY18 = [
+ dict(id='y_b1', card='baip', q='SAP が、BTP・データ・AI の土台を1つにまとめたのはなぜ？', a=['AI のエージェントを、業務のデータと権限・記録のしくみの上で安全に動かすため', '名前を短くするため', 'オンプレミスをやめるため', 'ライセンスをなくすため'],
+   exp='SAP は、AI のエージェントを業務のプロセス・データ・ガバナンスに結びつけ、正確で安全な結果にすると説明している（まとめは作成者の説明）。', src=['n18_sap26']),
+ dict(id='y_l1', card='lease34', q='新リース会計基準の準備で、はじめに契約の一覧を作るのはなぜ？', a=['どの契約がリースにあたるかの判定とリース期間の決め方に手間がかかり、システムの準備にも時間が要るため', '契約書を捨てるため', '税率を決めるため', '支払を止めるため'],
+   exp='監査法人の解説では、リースの識別とリース期間に手間がかかり、件数が多いときはシステムでの管理も要るとされている。', src=['c18_lease3']),
+]
+CASES18 = [
+ dict(id='c_xbaip', title='お客さまから「BTP はなくなるのですか？」と聞かれた', card='baip',
+  story='あなたは、BTP の上で連携と拡張を作っているお客さまの担当です。SAP Sapphire 2026 のニュースを見たお客さまから「BTP がなくなって、作ったものが使えなくなるのですか」と聞かれました。',
+  steps=[dict(q='最初に伝えることは？', a=['SAP Business AI Platform は BTP・Business Data Cloud・Business AI をまとめたもので、BTP の機能はその一部として続く', 'BTP はなくなるので、すべて作り直す', 'すぐにオンプレミスに戻す', 'わからないとだけ答える'],
+              exp='SAP の発表と製品のページでは、SAP BTP は SAP Business AI Platform の一部とされている。', card='baip', k='k1', src=['n18_sap26', 's18_baip']),
+         dict(q='次にすることは？', a=['お客さまが使っている機能（Integration Suite・Cloud Connector・ABAP 環境など）を一覧にして、名前や契約で変わるところを SAP の資料と担当で確かめる', '契約をすぐに解約する', 'ニュースを転送するだけにする', 'AI を全部の業務に入れる'],
+              exp='機能の名前で話をそろえ、変わるところ（名前・契約・提供の時期）は SAP の資料と担当で確かめる（作成者の説明）。', card='btp', k='k3', src=['s18_baip']),
+         dict(q='「AI のエージェントも使いたい」と言われたら、先に決めることは？', a=['任せる作業・人が承認する作業・残す記録と、エージェントの権限', '画面の色', 'サーバの台数だけ', '何も決めずに試す'],
+              exp='エージェントは業務のデータと権限の上で動く。任せ方・承認・記録・権限を先に決める（作成者の説明）。', card='jagent', k='k3', src=['n18_sap26'])]),
+]

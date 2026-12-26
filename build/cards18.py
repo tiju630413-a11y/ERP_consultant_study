@@ -1,0 +1,46 @@
+# 第17段：カードの追加と、今あるカードの見直し（SAP Sapphire 2026・製品の名前・版・日本の制度）
+K3 = ['k3', 'たとえと「現場では」は作成者の説明。']
+NEW18 = [
+dict(id='baip', cat='cld', name='SAP Business AI Platform（2026年からの土台）', en='SAP Business AI Platform', jp='A',
+  one='SAP BTP・SAP Business Data Cloud・SAP Business AI を、1つの管理された環境にまとめた、AI とアプリを作って動かすための SAP の土台。2026年5月に発表された。',
+  df='SAP は2026年5月の SAP Sapphire で、SAP Business AI Platform を発表した。SAP Business Technology Platform（BTP）・SAP Business Data Cloud・SAP Business AI を、1つの管理された環境にまとめたもので、中心に、業務の物事・流れ・つながりを表す SAP Knowledge Graph がある。SAP の製品のページでは、SAP BTP は今は SAP Business AI Platform の一部とされている。エージェントやアプリを作る道具として、ノーコード・プロコード・ほかの AI のフレームワークを使える Joule Studio がある。同じときに、業務のアプリに AI のエージェントを入れる SAP Autonomous Suite（50をこえる Joule Assistants と、200をこえる専門のエージェント）と、Joule を中心にした新しい使い方の Joule Work も発表された。発表には、どれも提供の時期は書かれていない。',
+  easy='SAP の「クラウドの土台」（BTP）に、データと AI をまとめた、新しい土台の名前です。',
+  ana='駅ビルの建てかえ。今までの店（BTP の機能）はそのまま入り、データの倉庫と AI の案内所が、同じ建物にまとまった。',
+  field='資料や会話では「BTP」と「Business AI Platform」の両方が出てくる。BTP の機能（Integration Suite・Cloud Connector・ABAP 環境など）がなくなったわけではないので、機能の名前で話をそろえる（作成者の説明）。',
+  why='AI のエージェントを、業務のデータとしくみ（権限・記録）の上で安全に動かすため、ばらばらだった土台を1つにまとめた（作成者の説明）。',
+  pair='btp', pn='SAP BTP は、今も SAP Business AI Platform の中の機能の名前として使われる。',
+  ks=[['k1', 'まとめたもの・SAP Knowledge Graph・Joule Studio・Autonomous Suite・Joule Work は SAP のニュースに記載。'], ['k1', 'BTP が Business AI Platform の一部であることは SAP の製品のページに記載。'], ['k1', 'Solution Architect の資格と学びの道は SAP Learning に記載。'], K3],
+  src=['n18_sap26', 'n18_sap26jp', 's18_baip', 'l18_baipcert', 'l18_baippos']),
+dict(id='lease34', cat='law', name='新リース会計基準（企業会計基準第34号）', en='Accounting Standard for Leases (ASBJ Statement No. 34)', jp='A',
+  one='借手が、原則すべてのリースについて、使用権資産とリース負債を貸借対照表にのせる、日本の新しい会計基準。2027年4月1日以後に始まる年度の期首から原則適用。',
+  df='企業会計基準委員会（ASBJ）は、2024年9月13日に、企業会計基準第34号「リースに関する会計基準」と、企業会計基準適用指針第33号を公表した。借手は、ファイナンス・リースかオペレーティング・リースかにかかわらず、原則すべてのリースについて使用権資産とリース負債を計上し、使用権資産の減価償却費と、リース負債の利息相当額を計上する（IFRS 第16号と同じ考え方の、1つの会計処理のモデル）。2027年4月1日以後に始まる連結会計年度と事業年度の期首から原則適用で、2025年4月1日以後に始まる年度から早期適用できる。準備では、契約がリースをふくむかの判定（リースの識別）とリース期間の決め方に手間がかかり、件数が多いときはシステムでの管理も要る。SAP S/4HANA には、リースの契約を管理して評価と仕訳をする SAP Contract and Lease Management があり、クラウドとオンプレミスのどちらにも対応する。',
+  easy='借りている物（事務所・車・機械など）も、「使う権利」と「払う義務」として、決算書にのせるようになります。',
+  ana='月ぎめで借りている部屋も、「この先何年分の家賃を払う約束」として、家計簿の借金の欄に書くようなもの。',
+  field='リースの案件では、まず「どの契約がリースにあたるか」の一覧を、経理と、契約を持つ部署（総務・購買など）と作る。不動産・車・機械のほか、サービスの契約の中にリースがふくまれていないかも確かめる（作成者の説明）。',
+  why='借手のリースを資産と負債として貸借対照表にのせ、国際的な会計基準（IFRS 第16号など）とそろえて、会社どうしを比べやすくするため。',
+  pair='aa', pn='資産会計は、会社が持つ固定資産の管理。リースの使用権資産も、資産として管理する。',
+  fresh=[['公表', '2024年9月13日'], ['原則適用', '2027年4月1日以後に始まる連結会計年度と事業年度の期首から'], ['早期適用', '2025年4月1日以後に始まる年度から'], ['見直す時期', 'ASBJ が基準・適用指針・関連する資料を改めたとき']],
+  ks=[['k2', '公表日・適用の時期・借手の処理・ねらいは、監査法人の解説にもとづく。正式には ASBJ の基準と適用指針で確かめる。'], ['k1', 'SAP Contract and Lease Management がクラウドとオンプレミスに対応することは SAP の資料に記載。'], K3],
+  src=['c18_lease', 'c18_lease2', 'c18_lease3', 'c18_lease4', 'n18_clm', 's18_clm']),
+]
+# 今あるカードの見直し（df に足す文・出典・確度）
+UPD18 = {
+ 'btp': dict(df='2026年5月、SAP は、SAP BTP・SAP Business Data Cloud・SAP Business AI を1つにまとめた SAP Business AI Platform を発表した。SAP の製品のページでは、SAP BTP は今は SAP Business AI Platform の一部とされている。',
+             src=['n18_sap26', 's18_baip'], ks=[['k1', 'SAP Business AI Platform の発表と、BTP がその一部であることは、SAP のニュースと製品のページに記載。']]),
+ 'bdc': dict(df='2026年5月からは、SAP BTP・SAP Business AI とあわせて、SAP Business AI Platform の一部になった。',
+             src=['n18_sap26'], ks=[['k1', 'SAP Business AI Platform にまとめられたことは SAP のニュースに記載。']]),
+ 'aif': dict(df='2026年5月に発表された SAP Business AI Platform は、SAP BTP・SAP Business Data Cloud・SAP Business AI をまとめたもので、エージェントやアプリを作る Joule Studio もその中で使う。',
+             src=['n18_sap26'], ks=[['k1', 'SAP Business AI Platform と Joule Studio の位置づけは SAP のニュースに記載。']]),
+ 'jagent': dict(df='2026年5月、SAP は、業務ごとの50をこえる Joule Assistants と、200をこえる専門のエージェントを、SAP Autonomous Suite として出すと発表した（提供の時期は発表に書かれていない）。',
+                src=['n18_sap26'], ks=[['k1', 'Joule Assistants とエージェントの数は SAP のニュースに記載。']]),
+ 'joule': dict(df='2026年5月、SAP は、アプリをさがして開く代わりに、Joule と話して仕事を進める新しい使い方「Joule Work」を発表した（デスクトップ・モバイル・音声で、SAP と SAP 以外のシステムをまたいで使える予定）。',
+               src=['n18_sap26'], ks=[['k1', 'Joule Work は SAP のニュースに記載。']]),
+ 'edition': dict(df='SAP S/4HANA は正式な製品の名前のままで、お客さまは、SAP S/4HANA をふくむ SAP Business Suite のパッケージを買う。売り方の名前（GROW with SAP・RISE with SAP）、宣伝の名前（SAP Cloud ERP・SAP Cloud ERP Private）、技術の製品の名前（SAP S/4HANA Cloud Public Edition・Private Edition）を使い分ける。',
+                 src=['l18_names', 'l18_names2'], ks=[['k1', '3つの名前の使い分けとパッケージは SAP Learning に記載。']]),
+ 'release': dict(df='SAP S/4HANA 2025 は2025年10月8日に提供が始まり、FPS01 向けの資料は2026年2月、FPS02 向けの資料は2026年10月に出た。Public Edition の2026年8月の版は 2608。',
+                 src=['c18_s4_2025', 'h18_start', 'h18_upg', 'n18_fps02', 's18_2608'], ks=[['k1', '2025 の提供日と、FPS01・FPS02 の資料の日付は、SAP の資料とニュースに記載。']]),
+ 'bsuite': dict(df='2026年5月の SAP Sapphire では、SAP Business AI Platform と、業務のアプリに AI のエージェントを入れる SAP Autonomous Suite を、「自律型エンタープライズ（Autonomous Enterprise）」として発表した。',
+                src=['n18_sap26', 'n18_sap26jp'], ks=[['k1', 'Autonomous Enterprise の発表は SAP のニュースに記載。']]),
+}
+COURSE18 = dict(t='2026年の変化と、これからの学び方', goal='SAP Business AI Platform と新リース会計基準を知る。スキル診断で自分の力をはかり、「2027年から」の変化の記録と公式の学びで、次に学ぶことを決める。', fig=['start', 'y2027'],
+  cards=['baip', 'lease34'])
