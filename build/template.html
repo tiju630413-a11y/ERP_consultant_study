@@ -711,7 +711,7 @@ ul.pre{margin:4px 0;padding-left:20px}
 .fncfg dt{font-weight:700;line-height:1.5}.fncfg dd{margin:2px 0 0;color:var(--ink2);line-height:1.6}
 details.cfn{padding:0}details.cfn>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}details.cfn>summary::-webkit-details-marker{display:none}
 details.cfn>summary b{flex:1 1 auto;min-width:0;font-size:calc(14.5px*var(--z));line-height:1.45}details.cfn[open]>summary{border-bottom:1px solid #eef0f2}
-details.cfn .fncfg,details.cfn .btns{padding:0 12px}details.cfn .btns{padding-bottom:10px}
+details.cfn .fncfg,details.cfn .btns,details.cfn>h5,details.cfn>ul{padding:0 12px}details.cfn>h5{margin:8px 0 3px;font-size:calc(13px*var(--z));color:var(--ink2)}details.cfn>ul{padding-left:30px;margin:0 0 6px}details.cfn .btns{padding-bottom:10px}
 .hl{animation:hl 1.6s ease-out}
 @keyframes hl{0%{box-shadow:0 0 0 3px #3fb6a8}100%{box-shadow:0 0 0 0 transparent}}
 </style>
@@ -1007,9 +1007,10 @@ function cardList() {
   const more = searchMore(q);
   return (q ? `<div class="srh">用語カード（${list.length}）${V.cat !== 'all' ? '・' + esc(CATN[V.cat]) + 'だけ' : ''}</div>` : '') + (list.length ? `<div class="list">${list.map(cardItem).join('')}</div>` : more ? '' : '<p class="empty">見つかりませんでした。</p>') + more;
 }
-const fnText = c => c.fn ? [c.fn.cfg.map(r => r[0] + ' ' + r[1]).join(' '), c.fn.merit.map(r => r[0]).join(' '), c.fn.care.map(r => r[0]).join(' ')].join(' ') : '';
+const fnText = c => c.fn ? [c.fn.cfg.map(r => r[0] + ' ' + r[1]).join(' '), c.fn.merit.map(r => r[0]).join(' '), c.fn.care.map(r => r[0]).join(' '), (c.fn.hear || []).join(' '), (c.fn.test || []).join(' ')].join(' ') : '';
+const fnList = (a, id) => `<ul class="fit">${a.map(x => `<li>${lk(x, id)}</li>`).join('')}</ul>`;
 const fnCfg = rows => `<dl class="fncfg">${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${lk(r[1])} ${kbadge(r[2], true)}</dd></div>`).join('')}</dl>`;
-const fnSec = c => c.fn ? `<div class="sec fnx"><h4>設定と導入</h4><h5>設定が要るところ</h5>${fnCfg(c.fn.cfg)}<h5>実務でのメリット</h5><ul class="fit">${c.fn.merit.map(r => `<li>${lk(r[0], c.id)} ${kbadge(r[1], true)}</li>`).join('')}</ul><h5>導入時の注意</h5><ul class="fit">${c.fn.care.map(r => `<li>${lk(r[0], c.id)} ${kbadge(r[1], true)}</li>`).join('')}</ul><p class="kn">設定の名前は、版や提供形態（オンプレミス・Private・Public）で変わることがあります。本番の設定は、会社の手順（変更の依頼・テスト・移送）で変えます。</p>${srcDet(c.fn.src)}</div>` : '';
+const fnSec = c => c.fn ? `<div class="sec fnx"><h4>設定と導入</h4><h5>設定が要るところ</h5>${fnCfg(c.fn.cfg)}<h5>実務でのメリット</h5><ul class="fit">${c.fn.merit.map(r => `<li>${lk(r[0], c.id)} ${kbadge(r[1], true)}</li>`).join('')}</ul><h5>導入時の注意</h5><ul class="fit">${c.fn.care.map(r => `<li>${lk(r[0], c.id)} ${kbadge(r[1], true)}</li>`).join('')}</ul>${c.fn.hear ? `<h5>決める前に聞くこと</h5>${fnList(c.fn.hear, c.id)}` : ''}${c.fn.test ? `<h5>確かめ方（テスト）</h5>${fnList(c.fn.test, c.id)}` : ''}<p class="kn">設定の名前は、版や提供形態（オンプレミス・Private・Public）で変わることがあります。本番の設定は、会社の手順（変更の依頼・テスト・移送）で変えます。「決める前に聞くこと」と「確かめ方」は作成者の説明です。</p>${srcDet(c.fn.src)}</div>` : '';
 const cardItem = c => `<button class="li" data-card="${c.id}"><div class="n"><b>${esc(c.name)}</b><span>${esc(c.en)}</span></div><p>${esc(c.one)}</p><div class="meta"><span class="ct">${esc(CATN[c.cat])}</span>${kbadge(c.ks[0][0], true)}${doneMark(c.id)}${isBm(c.id) ? '<span class="star">★ しおり</span>' : ''}</div></button>`;
 function inFlow(id) {
   for (const [k, f] of Object.entries(D.flows)) { if (f.steps.some(s => s.card === id)) return [k, 'n']; if (f.steps.some(s => (s.rev || []).some(r => r.card === id))) return [k, 'r']; }
@@ -1701,9 +1702,9 @@ function viewCfgFn() {
   const gs = co.filter(k => fc.some(c => c.cat === k)), cg = gs.includes(V.cfg2) ? V.cfg2 : 'all';
   const l = fc.filter(c => cg === 'all' || c.cat === cg).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
   V.lastList = l.map(c => c.id);
-  return `<p class="lead">機能のカードごとに、設定が要るところと、そこで決めることです。名前をタップすると設定が開きます。カードを開くと、実務でのメリットと導入時の注意も見られます。</p><div class="warn" style="margin-bottom:10px">${esc(D.configNote)}</div>
+  return `<p class="lead">機能のカードごとに、設定が要るところと、そこで決めることです。名前をタップすると、設定と「決める前に聞くこと」が開きます。カードを開くと、実務でのメリット・導入時の注意・確かめ方（テスト）も見られます。</p><div class="warn" style="margin-bottom:10px">${esc(D.configNote)}</div>
   <div class="cats hsc"><button data-cfg2="all" aria-pressed="${cg === 'all'}">すべて（${fc.length}）</button>${gs.map(k => `<button data-cfg2="${k}" aria-pressed="${cg === k}">${esc(CATN[k])}（${fc.filter(c => c.cat === k).length}）</button>`).join('')}</div>` +
-    l.map(c => `<details class="cfg cfn" id="cf-${c.id}"><summary><b>${esc(c.name)}</b><span class="ct">${esc(CATN[c.cat])}・設定 ${c.fn.cfg.length}</span></summary>${fnCfg(c.fn.cfg)}<div class="btns"><button class="btn ghost" data-card="${c.id}">カードを開く（メリットと導入の注意）</button></div></details>`).join('');
+    l.map(c => `<details class="cfg cfn" id="cf-${c.id}"><summary><b>${esc(c.name)}</b><span class="ct">${esc(CATN[c.cat])}・設定 ${c.fn.cfg.length}</span></summary>${fnCfg(c.fn.cfg)}${c.fn.hear ? `<h5>決める前に聞くこと</h5>${fnList(c.fn.hear, c.id)}` : ''}<div class="btns"><button class="btn ghost" data-card="${c.id}">カードを開く（メリット・導入の注意・確かめ方）</button></div></details>`).join('');
 }
 // ---------- 現場 ----------
 const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['cross', 'またがる課題'], ['forms', '帳票'], ['terms', '用語'], ['trouble', 'お困りごと'], ['why', 'なぜ？'], ['erp', 'ERPの効果'], ['master', 'マスタの項目'], ['config', '設定']];
