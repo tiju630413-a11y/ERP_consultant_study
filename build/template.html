@@ -43,7 +43,7 @@ p{margin:6px 0}
 .seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 4px;font-size:calc(14px*var(--z));cursor:pointer;color:var(--ink2);min-width:0}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .seg.rv button[aria-pressed="true"].r{color:var(--rev)}
-.seg.fig{display:grid;grid-template-columns:repeat(4,1fr)}
+.seg.fig{display:grid;grid-template-columns:repeat(3,1fr)}
 .seg.fig button{font-size:calc(13.5px*var(--z));padding:7px 2px}
 html[data-fz="1.25"] .seg.fig{grid-template-columns:repeat(3,1fr)}
 .cph{display:flex;align-items:center;gap:7px;margin:16px 0 8px}.cph i{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
@@ -690,6 +690,10 @@ ul.pre{margin:4px 0;padding-left:20px}
 .rcr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.rcr>b{display:block;font-size:calc(14.5px*var(--z));line-height:1.45}
 .rcr dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;margin:6px 0 4px;font-size:calc(13.5px*var(--z));line-height:1.5}.rcr dt{margin:0}.rcr dd{margin:0;overflow-wrap:anywhere}.rcr .chips{margin:0}
 .seg.co{display:grid;grid-template-columns:repeat(3,1fr)}html[data-fz="1.25"] .seg.co{grid-template-columns:1fr 1fr}.seg.co button{font-size:calc(13px*var(--z));padding:8px 2px;line-height:1.3}
+.exc{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin:6px 0 4px;background:#fff;text-align:center}.exc b{display:block;font-size:calc(16px*var(--z))}.exc span{font-size:calc(12.5px*var(--z));color:var(--ink2)}
+.exi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px 6px;margin:0 0 8px}.exn{all:unset;cursor:pointer;font-weight:700;font-size:calc(15px*var(--z));line-height:1.45;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.exo{margin:4px 0 6px;font-size:calc(13.5px*var(--z));color:var(--ink2)}.exd{margin:0 0 4px}.exd div{display:grid;grid-template-columns:6.2em 1fr;gap:6px;padding:4px 0;border-top:1px solid #eef0f2}.exd dt{font-weight:700;font-size:calc(12.5px*var(--z));color:var(--ink2)}.exd dd{margin:0;font-size:calc(13.5px*var(--z))}
+html[data-fz="1.25"] .exd div{grid-template-columns:1fr;gap:2px}
 .coh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 4px}.coh h3{margin:0;font-size:calc(17px*var(--z))}
 .cof{margin:8px 0 6px;font-size:calc(13.5px*var(--z))}.cof>div{display:flex;gap:8px;padding:6px 0;border-top:1px solid #e6e3dc}.cof dt{flex:0 0 5.6em;color:var(--ink2);font-size:calc(12.5px*var(--z));padding-top:2px}.cof dd{margin:0;flex:1;min-width:0;line-height:1.55}.cof .chips{margin:0}
 .cojump{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
@@ -797,11 +801,11 @@ function lk(text, self) {
   });
 }
 // ---------- 流れ ----------
-const FIGS = [['flow', '流れ'], ['close', '決算'], ['ind', '業種'], ['co', '会社の例'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う'], ['law', '法令']];
+const FIGS = [['flow', '流れ'], ['close', '決算'], ['ind', '業種'], ['co', '会社の例'], ['ext', '周辺'], ['org', '組織'], ['map', 'つながり'], ['trace', '1件を追う'], ['law', '法令']];
 function viewFig() {
   let h = `<div class="wrap">${true ? '' : `<div class="intro"><b>はじめに</b><p>1つの業務で、<span class="tx-d">データ（伝票）</span>・<span class="tx-m">モノ（在庫）</span>・<span class="tx-k">カネ（会計）</span>が同時に動きます。「流れ」で業務のつながりを、「業種」で業種ごとの商流を、「組織」で組織の割当を、「つながり」でマスタと仕訳の関係を、「1件を追う」で伝票番号とテーブルを、「法令」で法令・会計の境界を見られます。「現場」では帳票・業務の用語・お困りごと・ERP の効果を、カードで用語を見て、「学習」のコースとクイズで定着させましょう。</p><button class="sw2" data-intro>とじる</button></div>`}
   <div class="seg fig">${FIGS.map(([k, n]) => `<button data-fig="${k}" aria-pressed="${V.fig === k}">${n}</button>`).join('')}</div>`;
-  h += V.fig === 'org' ? viewOrg() : V.fig === 'map' ? viewMap() : V.fig === 'trace' ? viewTrace() : V.fig === 'ind' ? viewInd() : V.fig === 'co' ? viewCo() : V.fig === 'law' ? viewLaw() : V.fig === 'close' ? viewClose() : viewFlow();
+  h += V.fig === 'org' ? viewOrg() : V.fig === 'map' ? viewMap() : V.fig === 'trace' ? viewTrace() : V.fig === 'ind' ? viewInd() : V.fig === 'co' ? viewCo() : V.fig === 'ext' ? viewExt() : V.fig === 'law' ? viewLaw() : V.fig === 'close' ? viewClose() : viewFlow();
   return h + '</div>';
 }
 // ---------- 決算 ----------
@@ -922,6 +926,15 @@ function viewCo() {
   h += srcDet(c.src) + `<p class="note">${esc(D.co.note)}</p>`;
   const nx = L[(L.indexOf(c) + 1) % L.length];
   return h + `<div class="btns"><button class="btn ghost" data-co="${nx.id}">次の会社：${esc(nx.name)} ›</button></div><div class="btns"><button class="btn ghost" data-co="cmp">5社をくらべる</button></div>`;
+}
+function viewExt() {
+  const E = D.ext;
+  let h = `<h3>周辺ソリューションの地図</h3><p class="lead">S/4HANA のまわりで使う SAP のソリューションを、業務の領域ごとに並べました。S/4HANA から出すもの・S/4HANA へ入るもの・つなぎ方を見られます。名前をタップするとカードが開きます。</p>
+  <div class="exc"><b>SAP S/4HANA</b><span>会計・購買・販売・生産・在庫の中心</span></div>`;
+  h += E.groups.map(g => `<h3>${esc(g.g)}</h3>` + g.items.map(x => `<div class="exi" id="ex-${x.id}"><button class="exn" data-card="${x.id}">${esc(cname(x.id))}</button><p class="exo">${esc(C[x.id] ? C[x.id].one : '')}</p>
+    <dl class="exd"><div><dt>S/4HANA → </dt><dd>${lk(x.out)}</dd></div><div><dt>→ S/4HANA</dt><dd>${lk(x.inn)}</dd></div><div><dt>つなぎ方</dt><dd>${lk(x.how)} ${kbadge(x.k, true)}</dd></div></dl>${srcDet(x.src)}</div>`).join('')).join('');
+  h += `<h3>つなぐための土台</h3><p class="note">周辺ソリューションとつなぐときに、よく出てくる SAP の仕組みです。</p><div class="chips">${E.base.map(cardChip).join('')}</div><p class="note">${esc(E.note)}</p>`;
+  return h;
 }
 function coCmp() {
   const L = D.co.list;
@@ -1532,7 +1545,7 @@ function dgClose(m) {
 }
 const WFIG = {mmpv: dgMmpv, recon: dgRecon, price: priceFig, fx: dgFx, carry: dgCarry, split: dgSplit};
 // ---------- ホーム ----------
-const FIGN = {flow:'流れ', close:'決算', ind:'業種', co:'会社の例', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
+const FIGN = {flow:'流れ', close:'決算', ind:'業種', co:'会社の例', ext:'周辺ソリューション', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
 const FVN = {hear:'ヒアリング', guide:'実務の手引き', cross:'またがる課題', forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定'};
 function stateName(s) {
   if (!s) return '';
@@ -2208,7 +2221,7 @@ function viewCourse() {
 }
 function viewDay(i) {
   const d = D.course[i], [a, b] = dayProg(d);
-  const fn = d.fig[0] === 'start' ? 'はじめの一歩（' + SVN[d.fig[1]] + '）' : d.fig[0] === 'field' ? '現場（' + (d.fig[1] && FVN[d.fig[1]] ? FVN[d.fig[1]] : '用語・帳票・お困りごと') + '）' : {flow:'流れ', close:'決算', ind:'業種', co:'会社の例', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
+  const fn = d.fig[0] === 'start' ? 'はじめの一歩（' + SVN[d.fig[1]] + '）' : d.fig[0] === 'field' ? '現場（' + (d.fig[1] && FVN[d.fig[1]] ? FVN[d.fig[1]] : '用語・帳票・お困りごと') + '）' : {flow:'流れ', close:'決算', ind:'業種', co:'会社の例', ext:'周辺ソリューション', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'}[d.fig[0]] + (d.fig[1] ? `（${d.fig[0] === 'trace' ? (D.trace[d.fig[1]].name || '') : D.flows[d.fig[1]].name}${d.fig[2] ? '・取消' : ''}）` : '');
   return `<div class="wrap"><button class="back" data-dayback>‹ 学習にもどる</button><div class="qk">${i + 1}日目</div><h2>${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p>
   <div class="pb"><i style="width:${a / b * 100}%"></i></div><p class="note">覚えたカード ${a} / ${b}</p>
   <div class="btns"><button class="btn pri" data-fc="day:${i}">① カードを順に見る</button></div>
@@ -2262,7 +2275,7 @@ function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
   <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、保全・プロジェクト・倉庫・分類とバッチ・資金・債権・税・連結、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学び、さらに SAP の導入と保守の仕事（ヒアリング・設計書・テスト・変更管理・拡張と開発・アップグレード・障害とサポートへの問い合わせ・日本の商習慣・契約と働き方）の進め方と、モジュールや部署にまたがる課題・マスタと設定の責任分担を、新人・若手・営業や PM の役割から引ける、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。Private と Public は、カードの「提供形態のちがい」と、はじめの一歩の比べる表で扱います。</li><li>機能のカードの「設定と導入」は、設定が要るところ・実務でのメリット・導入時の注意です。設定の名前は SAP の公式資料で確かめたものだけをのせ、版や提供形態で変わるところは「標準設定の場合」にしています。</li><li>図解の「会社の例」は、業態の特徴をつかむために作成者がつくった架空の5社（PC・家具・缶詰・自動車部品・産業機械）です。実在の会社とは関係ありません。SAP の機能と法令は出典にもとづきます。</li><li>実機の研修シナリオ（学習 → 研修シナリオ）は、標準の流れの一般的な例です。「きっかけ」の会社・品目・数量・金額は架空です。研修の環境の値は、講師の指示にしたがってください。</li><li>保守の期限など「2027年から」の日付は、SAP の発表です。契約ごとの扱いは、契約と SAP の資料で確かめてください。</li><li>スキル診断の問いと職種ごとの大事さは、作成者が作った目安です。結果は、このブラウザの中だけに残ります。「公式の学び」の講座・資格・試用の環境の名前と無料かどうかは、2026年12月に SAP のページで確かめたものです。変わることがあるので、リンク先で確かめてください。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>カード・お困りごと・またがる課題・変化の記録の「SAP for Me で確かめる」には、SAP Note と KBA の番号と、作成者がつけた短い題名だけを載せています。SAP Note と、新しく足した KBA の番号は、2026年12月26日に SAP for Me で開けることを確かめました。お困りごとの出典の KBA は、作成者が前に全文か公開のプレビューで確かめたものです（同じ日に14件を開きなおし、すべて開けました）。全文は S-ユーザーでログインして読んでください。同じ日に、作成者が保守の期限・互換性パック・インボイスの SAP Note を読み、このツールのまちがいと確度だけを直しました（Note の中身はのせていません）。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。Private と Public は、カードの「提供形態のちがい」と、はじめの一歩の比べる表で扱います。</li><li>機能のカードの「設定と導入」は、設定が要るところ・実務でのメリット・導入時の注意です。設定の名前は SAP の公式資料で確かめたものだけをのせ、版や提供形態で変わるところは「標準設定の場合」にしています。</li><li>図解の「周辺」と周辺ソリューションのカードは、SAP Learning などの公式の資料にある標準のつなぎ方の例です。製品の名前・機能・つなぎ方は変わることがあるので、使う前に SAP の資料で確かめてください。</li><li>図解の「会社の例」は、業態の特徴をつかむために作成者がつくった架空の5社（PC・家具・缶詰・自動車部品・産業機械）です。実在の会社とは関係ありません。SAP の機能と法令は出典にもとづきます。</li><li>実機の研修シナリオ（学習 → 研修シナリオ）は、標準の流れの一般的な例です。「きっかけ」の会社・品目・数量・金額は架空です。研修の環境の値は、講師の指示にしたがってください。</li><li>保守の期限など「2027年から」の日付は、SAP の発表です。契約ごとの扱いは、契約と SAP の資料で確かめてください。</li><li>スキル診断の問いと職種ごとの大事さは、作成者が作った目安です。結果は、このブラウザの中だけに残ります。「公式の学び」の講座・資格・試用の環境の名前と無料かどうかは、2026年12月に SAP のページで確かめたものです。変わることがあるので、リンク先で確かめてください。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>カード・お困りごと・またがる課題・変化の記録の「SAP for Me で確かめる」には、SAP Note と KBA の番号と、作成者がつけた短い題名だけを載せています。SAP Note と、新しく足した KBA の番号は、2026年12月26日に SAP for Me で開けることを確かめました。お困りごとの出典の KBA は、作成者が前に全文か公開のプレビューで確かめたものです（同じ日に14件を開きなおし、すべて開けました）。全文は S-ユーザーでログインして読んでください。同じ日に、作成者が保守の期限・互換性パック・インボイスの SAP Note を読み、このツールのまちがいと確度だけを直しました（Note の中身はのせていません）。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
