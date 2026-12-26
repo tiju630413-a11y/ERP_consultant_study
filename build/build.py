@@ -72,10 +72,12 @@ from sources18 import S18
 from cards18 import NEW18, UPD18, COURSE18
 from quiz18 import MCQ18, WHY18, CASES18
 from skill18 import DROLES, SKNOTE, SKILLS, LKIND, LEARN, LNOTE, LPATH, CHG, CHGNOTE, CHGCHK
+from sources19 import S19
+from notes19 import NTNOTE, NT, NTSRC, NREF, NGROUPS, UPD19
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -104,6 +106,13 @@ for _c in CARDS:
     _k3 = [k for k in _c['ks'] if k[0] == 'k3']
     _c['ks'] = [k for k in _c['ks'] if k[0] != 'k3'] + _u['ks'] + _k3
 assert set(UPD18) <= {c['id'] for c in CARDS}, set(UPD18) - {c['id'] for c in CARDS}
+# 第18段：SAP for Me で確かめたこと
+for _c in CARDS:
+    _u = UPD19.get(_c['id'])
+    if not _u: continue
+    _k3 = [k for k in _c['ks'] if k[0] == 'k3']
+    _c['ks'] = [k for k in _c['ks'] if k[0] != 'k3'] + _u + _k3
+assert set(UPD19) <= {c['id'] for c in CARDS}, set(UPD19) - {c['id'] for c in CARDS}
 CASES = CASES + CASES7 + CASES8 + CASES9 + CASES10 + CASES11 + CASES12 + CASES13 + CASES14 + CASES15 + CASES17 + CASES18
 COURSE = COURSE + [dict(t='業務の用語と現場', goal='締め日・掛け・検収・棚卸・月次決算など、現場でよく聞く業務の用語を知る。「現場」で帳票とお困りごとも見る。', fig=['field', 'terms'],
   cards=[c['id'] for c in NEW4]), dict(t='業務の用語（2）と担当者の流れ', goal='承認・内示・引当・前受金・督促・発注点などの用語を知り、「流れ」の担当者の図で、だれが何をきっかけに動くかを見る。', fig=['flow', 'o2c', 'n'],
@@ -543,6 +552,17 @@ if [c['d'] for c in CHG] != sorted(c['d'] for c in CHG) or len({c['id'] for c in
 for c in CHG:
     if not _re.fullmatch(r'\d{4}-\d{2}-\d{2}', c['d']) or c['kind'] not in ('sap', 'jp') or c['k'] not in KSET or not (c['t'] and c['what'] and c['dl'] and c['ro']): err.append(('chg', c['id']))
     err += [('chgro', c['id'], r[0]) for r in c['ro'] if r[0] not in DRK | {'all'}] + [('chgcard', c['id'], x) for x in c['cards'] if x not in ids] + [('chgsrc', c['id'], x) for x in c['src'] if x not in S]
+# ---- SAP for Me で確かめる ----
+_XIDS = {x['id'] for x in XISSUES}; _CHIDS = {c['id'] for c in CHG}
+for n_, v_ in NT.items():
+    if not (n_.isdigit() and v_[0] in ('note', 'kba') and v_[1] and len(v_) == 3): err.append(('nt', n_))
+for t_, ns_ in NREF.items():
+    if t_ not in ids | TIDS | _XIDS | _CHIDS: err.append(('nref target', t_))
+    err += [('nref', t_, n_) for n_ in ns_ if n_ not in NT] + ([('nref dup', t_)] if len(set(ns_)) != len(ns_) else [])
+_ng = [n_ for g_ in NGROUPS for n_ in g_[1]]
+if sorted(_ng) != sorted(NT): err.append(('ngroups', set(NT) ^ set(_ng)))
+err += [('nt unused', n_) for n_ in NT if not any(n_ in v_ for v_ in NREF.values())]
+err += [('ntsrc', n_, s_) for n_, s_ in NTSRC.items() if n_ not in NT or s_ not in S]
 # ---- 決算の流れ ----
 GT0c = {g[0] for g in GLOSS}
 for mk in ('m', 'y'):
@@ -555,8 +575,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) if '"' + k + '"' not in used]
+used = json.dumps([CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -607,7 +627,7 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
             ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, ron=RON, rok=RO_KEYS, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, note=NTNOTE, src=NTSRC), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()

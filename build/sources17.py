@@ -9,7 +9,7 @@ S17 = {
   'a17_pomig': ('learn', 'SAP Architecture Center（PI/PO からの移行：Migration Assessment は Integration Suite の機能、Edge Integration Cell）', 'https://architecture.learning.sap.com/docs/ref-arch/9a5f7b59dc/1', 'SAP の参照アーキテクチャ'),
   'n17_cp': ('legal', 'SAP News「SAP Announced Final Transition Period for Compatibility Packs for SAP S/4HANA On Premise」（多くの互換性パックの使う権利は2025年12月31日まで。オンプレミスは最後の移行の期間として2026年5月末まで）', 'https://news.sap.com/2025/12/sap-announced-final-transition-period-for-compatibility-packs-for-sap-s-4hana-on-premise/', 'SAP のニュース（2025年12月）'),
   'c17_cp': ('com', 'SAP の社員のブログ「Compatibility Scope: What happens after 2025/2030」（使う権利が終わると、パッチや法改正をふくむサポートも終わる。CS・LE-TRA・PP-PI は2030年末まで）', 'https://blogs.sap.com/2022/08/09/compatibility-scope-what-happens-after-2025-2030/', ''),
-  'c17_cpcio': ('com', 'CIO「Upgrade or else, SAP warns as end of S/4HANA Compatibility Pack licensing nears」（RISE のお客さまの互換性パックの使う権利は2030年まで）', 'https://www.cio.com/article/4001658/upgrade-or-else-sap-warns-as-end-of-s-4hana-compatibility-pack-licensing-nears.html', ''),
+  'c17_cpcio': ('com', 'CIO「Upgrade or else, SAP warns as end of S/4HANA Compatibility Pack licensing nears」（互換性パックの使う権利の終わりが近いという報道）', 'https://www.cio.com/article/4001658/upgrade-or-else-sap-warns-as-end-of-s-4hana-compatibility-pack-licensing-nears.html', '報道の時点の内容。今の期限は SAP Note 2269324 で確かめる'),
   # ---- SAP Business Suite・RISE ----
   'g17_bsuite': ('legal', 'SAP「SAP Business Suite packages and applications」（SAP Business Suite は、クラウド ERP・業務のアプリ・Business Data Cloud・Business AI を BTP の上で合わせたもの）', 'https://www.sap.com/events/sapphire/innovation-guide/erp.html', 'SAP Sapphire 2025 の資料'),
   'n17_bsuite': ('legal', 'SAP News「SAP Business Suite Unites AI, Data and Applications...」（Joule の役割ごとのアシスタント。SAP BDC Connect）', 'https://news.sap.com/2025/10/sap-connect-business-suite-unites-ai-data-applications/', 'SAP のニュース（2025年10月）'),
@@ -54,7 +54,7 @@ S17.update({
   'l17_migc': ('learn', 'Introducing the SAP S/4HANA Migration Cockpit（「Migrate Your Data」のアプリで使う。オンプレミス・Private・Public のどれでも使えるが、使える移行オブジェクトは環境でちがう）', L17 + 'exploring-core-sap-cloud-implementation-tasks/introducing-the-sap-s-4hana-migration-cockpit_cf8a8d2a-9c1c-4053-9727-01159c09b702', ''),
 })
 S17.update({
-  'c17_cp2': ('com', 'SAP の社員のブログ「Compatibility Scope: What happens after expiry of use rights」（使う権利が終わると、サポートも止まる。SAP ERP のお客さまには関係せず、SAP ERP の保守の終わりまで使える）', 'https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/compatibility-scope-what-happens-after-expiry-of-use-rights/ba-p/13536333', ''),
+  'c17_cp2': ('com', 'SAP の社員のブログ「Compatibility Scope: What happens after expiry of use rights」（使う権利が終わると、サポートも止まる。SAP ERP のお客さまには関係せず、SAP ERP の保守の終わりまで使える。RISE with SAP など Private の契約では、使う権利の期間がオンプレミスとちがう）', 'https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/compatibility-scope-what-happens-after-expiry-of-use-rights/ba-p/13536333', ''),
   'l17_brole3': ('learn', 'Maintaining Business Roles in SAP S/4HANA, Public Cloud（アプリがどのビジネスロールとカタログに入っているかは、SAP Fiori Apps Reference Library で調べられる）', L17 + 'exploring-the-fundamentals-of-sap-system-security/maintaining-business-roles-in-sap-s-4hana-public-cloud_cd2ea2d7-7891-4ab6-998a-cdc1140ba162', ''),
   'l17_cis2': ('learn', 'Exploring Hybrid Landscape Scenarios（IAS と IPS：Identity Authentication と Identity Provisioning は、SAP Cloud Identity Services にまとめられている）', L17 + 'sap-cloud-identity-access-governance-implementation-and-configuration/exploring-hybrid-landscape-scenarios', ''),
   's17_cisproxy': ('legal', 'SAP Community「SAP Cloud Identity Services」（Identity Authentication は、会社の ID プロバイダに認証を任せるプロキシとして動ける）', 'https://www.sap.com/westbalkans/community/topics/cloud-platform-identity-authentication.html', 'SAP のコミュニティのページ'),
@@ -65,5 +65,5 @@ S17.update({
   'l17_migpub': ('learn', 'Migrating Data to SAP S/4HANA Cloud Public Edition with Local Templates（テンプレートに入れて取りこみ、ステージングテーブルを準備する）', L17 + 'implementing-sap-s-4hana-cloud-public-edition/migrating-data-to-sap-s-4hana-cloud-public-edition-with-local-templates', 'Cloud Public Edition の講座'),
 })
 S17.update({
-  'g17_cpext': ('legal', 'SAP User Groups の資料「Compatibility Packs Extension」（2026年2月。クラウドの契約で動く S/4HANA は、互換性パックの使う権利が2030年12月まで。CS・LE-TRA・PP-PI も2030年）', 'https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260204_compatibility_packs_extension.pdf', 'SAP とユーザー会の資料'),
+  'g17_cpext': ('legal', 'SAP User Groups の資料「Compatibility Packs Extension」（2026年2月。オンプレミスの最後の移行の期間と、CS・LE-TRA・PP-PI の2030年）', 'https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260204_compatibility_packs_extension.pdf', 'SAP とユーザー会の資料（2026年2月の時点）。今の期限は SAP Note 2269324 で確かめる'),
 })
