@@ -13,3 +13,10 @@ S19 = {
   'l19_credit': ('learn', 'SAP Learning「Functions & Innovations in SAP S/4HANA Sales」の参考の一覧（与信管理の Note 2270544 など）', 'https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/learning-more_b3d31da9-cb0b-4f25-a361-8085f3c5693f', ''),
   'k19_crchk': ('kba', 'KBA 2788718（SAP Credit Management の設定のチェックリスト）', K + '2788718', 'KBA の公開のプレビュー'),
 }
+# 第19段：お困りごとに足した KBA（公開のプレビュー）
+S19.update({
+  'k19_su53none': ('kba', 'KBA 3575431（SU53 に、失敗した権限チェックが出ない）', K + '3575431', 'KBA の公開のプレビュー'),
+  'k19_su53srv': ('kba', 'KBA 1974803（ほかのアプリケーションサーバで失敗した権限チェックを SU53 で見る）', K + '1974803', 'KBA の公開のプレビュー'),
+  'k19_jobproc': ('kba', 'KBA 3192698（プロセスが終わったためにキャンセルになったジョブの調べ方）', K + '3192698', 'KBA の公開のプレビュー'),
+  'k19_jobuser': ('kba', 'KBA 3439077（SM21 に「ジョブのステップのユーザーのログオンに失敗」と出る）', K + '3439077', 'KBA の公開のプレビュー'),
+})

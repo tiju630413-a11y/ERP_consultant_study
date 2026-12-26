@@ -74,6 +74,9 @@ from quiz18 import MCQ18, WHY18, CASES18
 from skill18 import DROLES, SKNOTE, SKILLS, LKIND, LEARN, LNOTE, LPATH, CHG, CHGNOTE, CHGCHK
 from sources19 import S19
 from notes19 import NTNOTE, NT, NTSRC, NREF, NGROUPS, UPD19
+from notes20 import NT2, NTSRC2, NREF2, TGROUPS
+assert not set(NT2) & set(NT) and not set(NREF2) & set(NREF)
+NT.update(NT2); NTSRC.update(NTSRC2); NREF.update(NREF2)
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
@@ -559,7 +562,7 @@ for n_, v_ in NT.items():
 for t_, ns_ in NREF.items():
     if t_ not in ids | TIDS | _XIDS | _CHIDS: err.append(('nref target', t_))
     err += [('nref', t_, n_) for n_ in ns_ if n_ not in NT] + ([('nref dup', t_)] if len(set(ns_)) != len(ns_) else [])
-_ng = [n_ for g_ in NGROUPS for n_ in g_[1]]
+_ng = [n_ for g_ in NGROUPS + TGROUPS for n_ in g_[1]]
 if sorted(_ng) != sorted(NT): err.append(('ngroups', set(NT) ^ set(_ng)))
 err += [('nt unused', n_) for n_ in NT if not any(n_ in v_ for v_ in NREF.values())]
 err += [('ntsrc', n_, s_) for n_, s_ in NTSRC.items() if n_ not in NT or s_ not in S]
@@ -627,7 +630,7 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
             ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, ron=RON, rok=RO_KEYS, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, note=NTNOTE, src=NTSRC), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, tgroups=TGROUPS, note=NTNOTE, src=NTSRC), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
