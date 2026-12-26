@@ -20,7 +20,7 @@ html,body{margin:0;height:100%}
 body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);font-size:calc(16px*var(--z));line-height:1.65;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
 a{color:var(--data)}
-#top{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px 14px;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px 14px;display:grid;grid-template-columns:1fr auto auto;column-gap:6px;align-items:center}
 #top h1{margin:0;font-size:calc(15.5px*var(--z));line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #top .sub{grid-column:1 / -1;font-size:calc(10.5px*var(--z));opacity:.8;line-height:1.35;margin-top:1px}
 .sw{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 6px 3px 9px;font-size:calc(12px*var(--z));white-space:nowrap;cursor:pointer;color:#fff}
@@ -654,6 +654,25 @@ html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{gr
 .xa{align-self:center;color:var(--acc);font-weight:700;font-size:calc(16px*var(--z))}
 .rok{align-items:center}.rok .lbl{font-size:calc(12px*var(--z));color:var(--mut);margin-right:2px}
 .chip.ro{background:#f4f1fa;border-color:#e0d8ef}span.chip.ro{cursor:default}
+#top .ts{display:none}@media (max-width:400px){#top .tl{display:none}#top .ts{display:inline}}
+.hs{background:none;border:0;color:#fff;width:36px;height:32px;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:8px}.hs:active{background:rgba(255,255,255,.15)}.hs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cats.hsc{flex-wrap:nowrap;overflow-x:auto;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}.cats.hsc::-webkit-scrollbar{display:none}.cats.hsc button{flex:0 0 auto}
+.cats.srt button{font-size:calc(12.5px*var(--z));padding:4px 10px}
+.more{display:block;width:100%;margin:4px 0 10px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px;color:var(--acc);font-weight:700;cursor:pointer;font-size:calc(13px*var(--z))}
+mark{background:#fff1b8;color:inherit;padding:0 1px;border-radius:2px}
+.sugg{margin:8px 0 4px}.sugg small{display:block;color:var(--mut);font-size:calc(12px*var(--z));margin-bottom:4px}
+.purp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}.purp button{background:var(--acc2);border:1px solid #cfe5e1;border-radius:12px;padding:10px 10px;text-align:left;cursor:pointer;color:var(--ink)}.purp b{display:block;font-size:calc(14.5px*var(--z))}.purp small{display:block;color:var(--ink2);font-size:calc(11.5px*var(--z));margin-top:2px}
+details.hsec>summary{list-style:none;display:flex;align-items:baseline;gap:6px;cursor:pointer}details.hsec>summary::-webkit-details-marker{display:none}details.hsec>summary h3{margin:16px 0 6px}details.hsec>summary small{color:var(--mut);font-size:calc(12px*var(--z))}details.hsec>summary::after{content:'▾';margin-left:auto;color:var(--mut);font-size:calc(12px*var(--z))}details.hsec:not([open])>summary::after{content:'▸'}
+.toc{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}.toc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:calc(12px*var(--z));color:var(--ink2);cursor:pointer}
+.sec.ed .edl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:start;margin:5px 0}.sec.ed .edl p{margin:0}
+.edt{display:inline-block;border-radius:6px;padding:1px 6px;font-size:calc(11.5px*var(--z));font-weight:700;white-space:nowrap}.edt.op{background:#eef3fb;color:#24456e}.edt.pc{background:#f4f1fa;color:#4b3a78}.edt.pub{background:#e8f5ee;color:#1f5e3c}
+.edb{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.edb h4{margin:0 0 6px;font-size:calc(14px*var(--z));display:flex;gap:6px;align-items:center;flex-wrap:wrap}.edb .edl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin:4px 0;align-items:start}.edb .edl p{margin:0;font-size:calc(13.5px*var(--z))}
+.trs>summary{display:flex;align-items:center;gap:8px}.trs>summary b{flex:1;min-width:0}.trs>summary small{color:var(--mut);font-family:ui-monospace,monospace;font-size:calc(12px*var(--z))}.tsn{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:calc(12px*var(--z));font-weight:700}
+.trck{display:flex;align-items:center;gap:8px;margin-bottom:4px}.trck span{font-size:calc(13px*var(--z));color:var(--ink2)}
+.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font:inherit;cursor:pointer;text-align:left}
+.trt td small{display:block;color:var(--mut);font-family:ui-monospace,monospace}.trt td{word-break:break-word}
+ul.pre{margin:4px 0;padding-left:20px}
+#totop{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
 .chip.mod{cursor:default;background:#eef3fb;border-color:#d3dfee}.chip.mod b{font-weight:700;color:var(--ink)}
 .rcl{display:grid;gap:4px;margin:8px 0 4px;font-size:calc(13px*var(--z))}.rcl span{display:flex;gap:6px;align-items:center}
 .rc{font-style:normal;display:inline-block;min-width:1.7em;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:calc(12px*var(--z));line-height:1.7}
@@ -666,11 +685,13 @@ html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{gr
 </head>
 <body>
 <header id="top">
-  <h1><button class="hbtn" data-t="home" aria-label="ホームへ">ERPコンサルタント学習ツール</button></h1>
+  <h1><button class="hbtn" data-t="home" aria-label="ホームへ"><span class="tl">ERPコンサルタント学習ツール</span><span class="ts">ERPコンサル学習ツール</span></button></h1>
+  <button class="hs" data-hsearch aria-label="ぜんぶからさがす"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg></button>
   <button class="sw" id="easy" aria-pressed="false" aria-label="やさしい版">やさしい版<i></i></button>
   <div class="sub">SAP S/4HANA® 2025（オンプレミス）向け・非公式</div>
 </header>
 <main id="app"></main>
+<button id="totop" aria-label="いちばん上へ" hidden>↑</button>
 <nav id="nav">
   <button data-t="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>ホーム</button>
   <button data-t="flow"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M8 6l8 5M8 18l8-5"/></svg>図解</button>
@@ -705,7 +726,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null};
+const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null};
 const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -902,13 +923,14 @@ function viewCards() {
   if (V.cv === 'gloss') return viewGloss();
   if (V.cv === 'bm') return viewBm();
   return `<div class="wrap">${cvSeg()}<input class="search" id="q" type="search" placeholder="ぜんぶからさがす（例：入庫、MIGO、請求書）" value="${esc(V.q)}" aria-label="カード・帳票・お困りごと・コードをさがす">
-  <div class="cats">${[['all', 'すべて']].concat(D.cats).map(([k, n]) => `<button data-cat="${k}" aria-pressed="${V.cat === k}">${esc(n)}</button>`).join('')}</div>
+  <div class="cats hsc">${[['all', 'すべて']].concat(D.cats).map(([k, n]) => `<button data-cat="${k}" aria-pressed="${V.cat === k}">${esc(n)}</button>`).join('')}</div>
   <div id="clist">${cardList()}</div></div>`;
 }
 function cardList() {
   const q = norm(V.q);
   const co = D.cats.map(x => x[0]);
-  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || norm([c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')].join(' ')).includes(q))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
+  QT = {k:q, t:qTerms(V.q)}; HLQ = V.q;
+  const list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || has(q, [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')]))).sort((a, b) => co.indexOf(a.cat) - co.indexOf(b.cat));
   V.lastList = list.map(c => c.id);
   const more = searchMore(q);
   return (q ? `<div class="srh">用語カード（${list.length}）${V.cat !== 'all' ? '・' + esc(CATN[V.cat]) + 'だけ' : ''}</div>` : '') + (list.length ? `<div class="list">${list.map(cardItem).join('')}</div>` : more ? '' : '<p class="empty">見つかりませんでした。</p>') + more;
@@ -925,11 +947,12 @@ function viewCard(c) {
   let h = `<div class="wrap dt"><button class="back" data-back>‹ もどる</button>
   <div class="dh"><span class="qk">${esc(CATN[c.cat])}</span>${bmBtn(c.id)}</div><h2>${esc(c.name)}</h2><div class="en">${esc(c.en)}</div>
   <div class="jp">日本語：${JPN[c.jp] || JPN.A}</div>
-  <div class="one">${esc(c.one)}</div><div class="badges">${c.ks.map(k => kbadge(k[0])).join('')}</div>`;
+  <div class="one">${esc(c.one)}</div><div class="badges">${c.ks.map(k => kbadge(k[0])).join('')}</div><!--TOC-->`;
   if (c.ipa) h += `<div class="sec ipa"><h4>ITパスポートでは ${kbadge('k3', true)}</h4><p>${esc(c.text)}</p><p class="kn">${esc(c.ipa)}</p></div>`;
   h += `<div class="sec"><h4>${showDef ? (c.cat === 'it' ? 'SAP では（公式資料の要約）' : '公式資料の要約') : 'やさしく言うと'}</h4><p>${lk(showDef ? c.df : c.easy, c.id)}</p><button class="sw2" data-alt>${showDef ? 'やさしい説明を見る' : 'くわしい説明を見る'}</button></div>`;
   h += sec('日常のたとえ', c.ana) + sec('現場では', c.field) + sec('なぜそうするか', c.why);
   { const ws = FD.whys.filter(w => w.cards.includes(c.id)).map(w => w.id); if (ws.length) h += `<div class="sec"><h4>なぜ？をくわしく</h4>${whyBtns(ws)}</div>`; }
+  if (D.ed[c.id]) h += edSec(c.id);
   if (c.rev) h += sec('取消・返品のとき', c.rev, 'rv');
   if (c.pair && C[c.pair]) h += `<div class="sec"><h4>まちがえやすい相手</h4><div class="chips">${cardChip(c.pair)}</div><p class="kn">${lk(c.pn || '', c.id)}</p></div>`;
   else if (c.pn) h += sec('まちがえやすいところ', c.pn);
@@ -943,11 +966,14 @@ function viewCard(c) {
   const LL = V.lastList || [], li = LL.indexOf(c.id);
   if (li >= 0 && LL.length > 1) h += `<div class="pn">${li > 0 ? `<button class="btn ghost" data-card="${LL[li - 1]}">‹ ${esc(C[LL[li - 1]].name)}</button>` : '<span style="flex:1"></span>'}${li < LL.length - 1 ? `<button class="btn ghost" data-card="${LL[li + 1]}">${esc(C[LL[li + 1]].name)} ›</button>` : '<span style="flex:1"></span>'}</div>`;
   h += `<div class="btns"><button class="btn ghost" data-cmark="0">もう一度</button><button class="btn pri" data-cmark="1">覚えた</button></div>${doneMark(c.id) ? `<p class="note" style="text-align:center;margin-top:6px">${doneMark(c.id)}</p>` : ''}</div>`;
+  { let n = 0; const toc = [];
+    h = h.replace(/<div class="sec([^"]*)"><h4>(.*?)<\/h4>/g, (m, cl, t) => { const id = 'cs' + (n++); toc.push([id, t.replace(/<[^>]+>/g, '').replace(/（.*$/, '').trim()]); return `<div id="${id}" class="sec${cl}"><h4>${t}</h4>`; });
+    h = h.replace('<!--TOC-->', toc.length >= 6 ? `<nav class="toc" aria-label="このカードの中">${toc.map(([id, t]) => `<button data-jump="${id}">${esc(t)}</button>`).join('')}</nav>` : ''); }
   return h;
 }
 // ---------- はじめの一歩 ----------
-const SV = [['roles', '役割から'], ['sap', 'SAPとは'], ['ops', 'SAPの操作'], ['book', '簿記'], ['it', 'ITの基礎'], ['tech', '技術のしくみ'], ['ecc', 'ECCとS/4'], ['area', '4つの領域'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
-const SVN = {roles:'役割から選ぶ道すじ', sap:'SAP とは', ops:'SAP の操作', book:'簿記の超入門', it:'IT の基礎', tech:'技術のしくみ', ecc:'ECC と S/4HANA', area:'4つの領域', prj:'プロジェクトの仕事', career:'キャリア'};
+const SV = [['roles', '役割から'], ['sap', 'SAPとは'], ['ops', 'SAPの操作'], ['book', '簿記'], ['it', 'ITの基礎'], ['tech', '技術のしくみ'], ['ecc', 'ECCとS/4'], ['edition', '提供形態'], ['area', '4つの領域'], ['prj', 'プロジェクト'], ['career', 'キャリア']];
+const SVN = {roles:'役割から選ぶ道すじ', sap:'SAP とは', ops:'SAP の操作', book:'簿記の超入門', it:'IT の基礎', tech:'技術のしくみ', ecc:'ECC と S/4HANA', edition:'オンプレミス・Private・Public のちがい', area:'4つの領域', prj:'プロジェクトの仕事', career:'キャリア'};
 const yen = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP');
 const mn = n => `<i class="mn">${n}</i>`;
 const icSearch = '<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
@@ -973,7 +999,7 @@ const MOCK = {
     <div class="g-status"><span class="g-s">✓</span><span>購買発注 4500000101 を保存しました</span>${mn(3)}</div></div>`,
 };
 function viewStart() {
-  const body = V.sv === 'roles' ? rolesPage() : V.sv === 'sap' ? sapPage() : V.sv === 'it' ? itPage() : V.sv === 'ecc' ? eccPage() : V.sv === 'book' ? bookPage() : V.sv === 'tech' ? techPage() : V.sv === 'area' ? areaPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
+  const body = V.sv === 'roles' ? rolesPage() : V.sv === 'sap' ? sapPage() : V.sv === 'it' ? itPage() : V.sv === 'ecc' ? eccPage() : V.sv === 'edition' ? editionPage() : V.sv === 'book' ? bookPage() : V.sv === 'tech' ? techPage() : V.sv === 'area' ? areaPage() : V.sv === 'prj' ? prjPage() : V.sv === 'career' ? careerPage() : opsPage();
   return `<div class="wrap"><h2>はじめの一歩</h2><div class="seg f6 sv6">${SV.map(([k, n]) => `<button data-sv="${k}" aria-pressed="${V.sv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
 const chipsOf = a => `<div class="chips">${a.map(cardChip).join('')}</div>`;
@@ -1442,12 +1468,12 @@ function stateName(s) {
 }
 const tiles = () => [
   ['役割から選ぶ', D.start.roles.map(r => [r.t, 'start|sv=roles|rl=' + r.id, r.id === 'new' ? '基本と仕事の進め方' : r.id === 'young' ? '現場の手順' : '提案・見積・契約'])],
-  ['はじめの一歩', [['SAP とは', 'start|sv=sap', '会社・ERP・S/4HANA'], ['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['IT の基礎', 'start|sv=it', '基本情報と SAP'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['ECC と S/4', 'start|sv=ecc', '変化と移行'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方']]],
+  ['はじめの一歩', [['SAP とは', 'start|sv=sap', '会社・ERP・S/4HANA'], ['SAP の操作', 'start|sv=ops', '画面と基本操作'], ['簿記の超入門', 'start|sv=book', '仕訳の読み方'], ['IT の基礎', 'start|sv=it', '基本情報と SAP'], ['技術のしくみ', 'start|sv=tech', 'テーブル・CDS・OData'], ['ECC と S/4', 'start|sv=ecc', '変化と移行'], ['4つの領域', 'start|sv=area', 'アプリ・開発・Basis・インフラ'], ['プロジェクト', 'start|sv=prj', '導入の進め方'], ['キャリア', 'start|sv=career', '資格と学び方'], ['クラウドのちがい', 'start|sv=edition', 'オンプレ・Private・Public']]],
   ['流れを見る', [['購買〜支払', 'flow|fig=flow|flow=p2p|mode=n', '担当者の図'], ['受注〜入金', 'flow|fig=flow|flow=o2c|mode=n', '担当者の図'], ['計画〜生産', 'flow|fig=flow|flow=p2m|mode=n', '担当者の図'], ['月次決算', 'flow|fig=close|clm=m', '締めの順番'], ['年次決算', 'flow|fig=close|clm=y', '年度末の作業'],
     ['1件を追う', 'flow|fig=trace', '伝票とテーブル'], ['業種', 'flow|fig=ind', '業種ごとの商流'], ['組織', 'flow|fig=org', '組織の割当'], ['つながり', 'flow|fig=map', 'マスタと仕訳'], ['法令', 'flow|fig=law', '法令・会計の境界'], ['取消・返品', 'flow|fig=flow|flow=p2p|mode=r', '反対の記録']]],
   ['現場', [['ヒアリング', 'field|fv=hear', '業務ごとの質問'], ['実務の手引き', 'field|fv=guide', '手順とチェック'], ['またがる課題', 'field|fv=cross', 'モジュール・部署をまたぐ'], ['帳票', 'field|fv=forms', '見本つき'], ['業務の用語', 'field|fv=terms|tv=biz', '言い回し'], ['お困りごと', 'field|fv=trouble', 'エラーと直し方'], ['なぜ？', 'field|fv=why', '機能の目的と背景'], ['ERP の効果', 'field|fv=erp', '入れる前と後'], ['マスタの項目', 'field|fv=master', 'ビューと項目'], ['設定', 'field|fv=config', 'よく出る設定']]],
   ['調べる', [['用語カード', 'cards|cv=cards', D.cards.length + '語'], ['略語・コード', 'cards|cv=gloss', 'トランザクション・アプリ'], ['英語と日本語', 'field|fv=terms|tv=enjp', '対照表'], ['しおり', 'cards|cv=bm', ST.bm.length + '件']]],
-  ['学ぶ', [['学習コース', 'review', D.course.length + '日'], ['クイズ', 'quiz', 'ケースもある'], ['出典', 'about', 'このツールについて']]],
+  ['学ぶ', [['学習コース', 'review', D.course.length + '日'], ['研修シナリオ', 'review|rv=train', '実機で1件を通す'], ['クイズ', 'quiz', 'ケースもある'], ['出典', 'about', 'このツールについて']]],
 ];
 const FZS = [['0.9', '小'], ['1', '中'], ['1.12', '大'], ['1.25', '特大']];
 function viewHome() {
@@ -1455,13 +1481,8 @@ function viewHome() {
 }
 function homeList() {
   const q = norm(V.hq);
-  if (q) {
-    const list = D.cards.filter(c => norm([c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' ')].join(' ')).includes(q));
-    V.lastList = list.map(c => c.id);
-    const more = searchMore(q);
-    return (list.length ? `<div class="srh">用語カード（${list.length}）</div><div class="list">${list.map(cardItem).join('')}</div>` : '') + more || '<p class="empty">見つかりませんでした。</p>';
-  }
-  let h = '';
+  if (q) return searchView(q);
+  let h = `<div class="sugg">${(ST.sh || []).length ? `<small>さがした言葉</small><div class="chips">${ST.sh.map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : `<small>さがし方の例（空白で区切ると、すべてをふくむものだけ）</small><div class="chips">${['入庫 取消', 'GR/IR', 'M7 053', '与信', '移送', '締め請求', 'Public', 'Joule'].map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}</div>`;
   if (!ST.gd) h += `<div class="guide"><b>はじめての人へ</b><p>この順に進むと、全体がつかみやすくなります。説明の中の点線の用語は、タップすると意味のカードが開きます。</p>
     <button class="gstep" data-go="start|sv=sap"><i>1</i><span><b>SAP とは</b><small>会社・ERP・S/4HANA のちがいを図で知る</small></span></button>
     <button class="gstep" data-go="start|sv=ops"><i>2</i><span><b>SAP の画面と基本操作</b><small>見本の画面で、名前と使い方を知る</small></span></button>
@@ -1471,17 +1492,18 @@ function homeList() {
   const nL = D.cards.filter(c => learned(c.id)).length, nD = D.course.filter(d => { const [a, b] = dayProg(d); return a === b; }).length, nC = D.start.career.check.filter(c => ST.ck[c[0]]).length;
   h += `<div class="prog"><div><b>${nL}</b><span>/ ${D.cards.length} 覚えたカード</span></div><div><b>${nD}</b><span>/ ${D.course.length} 日のコース</span></div><div><b>${nC}</b><span>/ ${D.start.career.check.length} チェックリスト</span></div></div><div class="pb" style="margin-bottom:6px"><i style="width:${nL / D.cards.length * 100}%"></i></div>`;
   if (ST.last && ST.last.tab && ST.last.tab !== 'home') h += `<button class="resume" data-resume><span>つづきから</span><b>${esc(stateName(ST.last))}</b><i>›</i></button>`;
+  h += `<div class="purp"><button data-go="start|sv=sap"><b>はじめて学ぶ</b><small>SAP とは・操作・簿記</small></button><button data-hsearch><b>さがす</b><small>用語・コード・エラー</small></button><button data-go="field|fv=trouble"><b>現場で使う</b><small>お困りごと・ヒアリング</small></button><button data-go="review|rv=train"><b>研修で使う</b><small>実機で1件を通す</small></button></div>`;
   const rc = (ST.rc || []).filter(x => { const [t, id] = x.split(':'); return t === 'c' ? C[id] : t === 'f' ? FM[id] : t === 't' ? TR[id] : t === 'w' ? WYM[id] : false; });
   if (rc.length) h += `<h3>最近見たもの</h3><div class="chips">${rc.map(x => { const [t, id] = x.split(':'); return t === 'c' ? cardChip(id) : t === 'f' ? `<button class="chip" data-fm="${id}">帳票：${esc(FM[id].name)}</button>` : t === 'w' ? `<button class="chip" data-wgo="${id}">なぜ？${esc(WYM[id].q.replace(/^なぜ/, '').slice(0, 14))}…</button>` : `<button class="chip" data-tgo="${id}">${esc(TR[id].title.slice(0, 16))}…</button>`; }).join('')}</div>`;
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
-  h += tiles().map(([g, ts]) => `<h3>${esc(g)}</h3><div class="tiles${ts.length === 4 && g === 'はじめの一歩' ? ' t2' : ''}">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div>`).join('');
+  h += tiles().map(([g, ts]) => `<details class="hsec" data-hsec="${esc(g)}"${(ST.hc || []).includes(g) ? '' : ' open'}><summary><h3>${esc(g)}</h3><small>${ts.length}</small></summary><div class="tiles${ts.length === 4 && g === 'はじめの一歩' ? ' t2' : ''}">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div></details>`).join('');
   h += `<h3>文字の大きさ</h3><div class="seg">${FZS.map(([v, n]) => `<button data-fz="${v}" aria-pressed="${String(ST.fz || 1) === v}">${n}</button>`).join('')}</div>`;
   h += `<h3>説明の中の用語のリンク</h3><div class="seg"><button data-nl="0" aria-pressed="${!ST.nl}">表示する</button><button data-nl="1" aria-pressed="${!!ST.nl}">表示しない</button></div>`;
   return h;
 }
 function goTo(spec) {
   const [tab, ...kv] = spec.split('|');
-  V.card = null; V.cardFrom = null; V.fm = null; V.fmFrom = null; V.day = null; V.fc = null; V.gc = null;
+  V.card = null; V.cardFrom = null; V.fm = null; V.fmFrom = null; V.day = null; V.fc = null; V.gc = null; V.trn = null; V.ht = 'all';
   V.gq = ''; V.q = ''; V.tab = tab; kv.forEach(p => { const [k, v] = p.split('='); V[k] = k === 'day' ? +v : v; });
   if (tab === 'quiz') V.quiz = null;
   render();
@@ -1489,7 +1511,7 @@ function goTo(spec) {
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
 const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
 // ---------- 戻る（ブラウザの履歴） ----------
-const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xr', 'xv', 'xi'];
+const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xr', 'xv', 'xi', 'rv', 'trn'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
 let navKey = '', restoring = false;
 function pushNav(prevY) {
@@ -1600,7 +1622,7 @@ function viewField() {
   const body = V.fv === 'hear' ? viewHear() : V.fv === 'guide' ? viewGuide() : V.fv === 'cross' ? viewCross() : V.fv === 'terms' ? viewTerms() : V.fv === 'trouble' ? viewTrouble() : V.fv === 'why' ? viewWhy() : V.fv === 'erp' ? viewErp() : V.fv === 'master' ? viewMaster() : V.fv === 'config' ? viewConfig() : viewForms();
   return `<div class="wrap"><div class="seg f6">${FV.map(([k, n]) => `<button data-fv="${k}" aria-pressed="${V.fv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
-const fgChips = (list, cur, key) => `<div class="cats">${['all'].concat(list).map(g => `<button data-${key}="${esc(g)}" aria-pressed="${cur === g}">${esc(g === 'all' ? 'すべて' : g)}</button>`).join('')}</div>`;
+const fgChips = (list, cur, key) => `<div class="cats${list.length > 8 ? ' hsc' : ''}">${['all'].concat(list).map(g => `<button data-${key}="${esc(g)}" aria-pressed="${cur === g}">${esc(g === 'all' ? 'すべて' : g)}</button>`).join('')}</div>`;
 const formItem = f => `<button class="li" data-fm="${f.id}"><div class="n"><b>${esc(f.name)}</b><span>${esc(f.en)}</span></div><p>どの伝票から：${esc(f.frm)}</p><div class="meta"><span class="ct">${esc(f.g)}</span>${kbadge(f.law[1], true)}${isBm(f.id) ? '<span class="star">★ しおり</span>' : ''}</div></button>`;
 function viewForms() {
   const l = FD.forms.filter(f => V.fg === 'all' || f.g === V.fg);
@@ -1747,36 +1769,102 @@ function viewBm() {
   const items = ST.bm.slice().reverse().map(id => C[id] ? cardItem(C[id]) : FM[id] ? formItem(FM[id]) : TR[id] ? `<button class="li" data-tgo="${id}"><div class="n"><b>${esc(TR[id].title)}</b></div><div class="meta"><span class="ct">お困りごと・${esc(TR[id].g)}</span><span class="star">★ しおり</span></div></button>` : WYM[id] ? `<button class="li" data-wgo="${id}"><div class="n"><b>${esc(WYM[id].q)}</b></div><div class="meta"><span class="ct">なぜ？・${esc(WYM[id].g)}</span><span class="star">★ しおり</span></div></button>` : XIM[id] ? `<button class="li" data-xgo="${id}"><div class="n"><b>${esc(XIM[id].t)}</b></div><div class="meta"><span class="ct">またがる課題・${esc(XIM[id].g)}</span><span class="star">★ しおり</span></div></button>` : '').join('');
   return `<div class="wrap">${cvSeg()}<p class="lead">カード・帳票・お困りごと・なぜ？・またがる課題の「☆ しおり」をタップすると、ここに入ります（新しい順）。</p><div class="list">${items || '<p class="empty">しおりはまだありません。</p>'}</div></div>`;
 }
-const has = (q, a) => norm(a.join(' ')).includes(q);
-function searchMore(q) {
-  if (!q) return '';
-  const fs = FD.forms.filter(f => has(q, [f.name, f.en, f.frm, f.items.join(' '), f.law[0], f.sap[0], f.codes.join(' ')]));
-  const ts = FD.troubles.filter(t => has(q, [t.title, t.msg, t.en || '', t.g, t.cause.join(' '), t.check.join(' '), t.fix.join(' ')]));
-  const wys = FD.whys.filter(w => has(q, [w.q, w.a, w.sec.map(sc => sc[2].join(' ')).join(' '), (w.codes || []).join(' ')]));
-  const js = FD.jargon.filter(j => has(q, j));
-  const gs = D.gloss.filter(g => has(q, [g[0], g[2], g[6]])).slice(0, 8);
-  const es = D.enjp.filter(r => has(q, [r[0], r[1]])).slice(0, 8);
-  const ws = D.start.proj.words.filter(w => has(q, [w[0], w[1]]));
-  const cls = ['m', 'y'].flatMap(m => D.close[m].steps.map((st, i) => ({m, i, st}))).filter(x => has(q, [x.st.t, x.st.what, x.st.why, x.st.codes.join(' ')]));
-  const hqs = FD.hear.flatMap(hh => hh.qs.map(qq => ({hh, qq}))).filter(x => has(q, [x.qq.q, x.qq.why, x.qq.sap]));
-  const gcs = FD.guide.filter(g => has(q, [g.t, g.lead, g.sec.map(sc => sc[0] + ' ' + sc[2].join(' ')).join(' '), g.steps.join(' '), g.ck.join(' '), g.tbl ? g.tbl.flat().join(' ') : '']));
-  const xis = FD.xi.filter(x => has(q, [x.t, x.lead, x.g, x.frm.join(' '), x.to.join(' '), x.sec.map(sc => sc[2].join(' ')).join(' '), x.codes.join(' ')]));
-  const rcs = FD.raci.groups.flatMap(g => g.rows).filter(r => has(q, [r.t, r.a, r.r, r.c, r.i]));
-  let h = '';
-  if (xis.length) h += `<div class="srh">またがる課題（${xis.length}）</div><div class="list">${xis.map(x => `<button class="li" data-xgo="${x.id}"><div class="n"><b>${esc(x.t)}</b></div><div class="meta"><span class="ct">またがる課題・${esc(x.g)}</span></div></button>`).join('')}</div>`;
-  if (rcs.length) h += `<div class="srh">責任分担表（${rcs.length}）</div><div class="list">${rcs.map(r => `<button class="li" data-go="field|fv=cross|xv=raci"><div class="n"><b>${esc(r.t)}</b></div><div class="meta"><span class="ct">決める：${esc(r.a)}</span></div></button>`).join('')}</div>`;
-  if (gcs.length) h += `<div class="srh">実務の手引き（${gcs.length}）</div><div class="list">${gcs.map(g => `<button class="li" data-go="field|fv=guide|gc=${g.id}"><div class="n"><b>${esc(g.t)}</b></div><div class="meta"><span class="ct">${esc(g.g)}</span></div></button>`).join('')}</div>`;
-  if (hqs.length) h += `<div class="srh">ヒアリングの質問（${hqs.length}）</div><div class="list">${hqs.slice(0, 12).map(x => `<button class="li" data-go="field|fv=hear|hg=${esc(x.hh.g)}"><div class="n"><b>${esc(x.qq.q)}</b></div><div class="meta"><span class="ct">ヒアリング・${esc(x.hh.g)}</span></div></button>`).join('')}</div>`;
-  if (cls.length) h += `<div class="srh">決算の流れ（${cls.length}）</div><div class="list">${cls.map(x => `<button class="li" data-csgo="${x.m}:${x.i}"><div class="n"><b>${esc(x.st.t)}</b></div><div class="meta"><span class="ct">${esc(D.close[x.m].t)}・${x.i + 1}</span></div></button>`).join('')}</div>`;
-  if (ws.length) h += `<div class="srh">プロジェクトの言葉（${ws.length}）</div><div class="gl">${ws.map(w => `<button class="gr" data-card="${w[2]}"><div class="gt"><b>${esc(w[0])}</b></div><p>${esc(w[1])}</p><small>カード：${esc(cname(w[2]))} ›</small></button>`).join('')}</div>`;
-  if (fs.length) h += `<div class="srh">帳票（${fs.length}）</div><div class="list">${fs.map(formItem).join('')}</div>`;
-  if (ts.length) h += `<div class="srh">お困りごと（${ts.length}）</div><div class="list">${ts.map(t => `<button class="li" data-tgo="${t.id}"><div class="n"><b>${esc(t.title)}</b>${t.msg ? `<span>${esc(t.msg)}</span>` : ''}</div><div class="meta"><span class="ct">${esc(t.g)}</span></div></button>`).join('')}</div>`;
-  if (wys.length) h += `<div class="srh">なぜ？（${wys.length}）</div><div class="list">${wys.map(w => `<button class="li" data-wgo="${w.id}"><div class="n"><b>${esc(w.q)}</b></div><div class="meta"><span class="ct">なぜ？・${esc(w.g)}</span></div></button>`).join('')}</div>`;
-  if (js.length) h += `<div class="srh">現場の言い回し（${js.length}）</div>` + js.map(j => `<button class="gr" data-card="${j[3]}"><div class="gt"><b>${esc(j[0])}</b></div><p>${esc(j[1])}</p><small>カード：${esc(cname(j[3]))} ›</small></button>`).join('');
-  if (gs.length) h += `<div class="srh">略語・コード</div><div class="gl">${gs.map(glossItem).join('')}</div>`;
-  if (es.length) h += `<div class="srh">英語と日本語</div><div class="gl">${es.map(ejItem).join('')}</div>`;
+// 検索：言葉を空白で分け（すべて含む）、言いかえ（同じ意味の言葉）でも見つける
+const SYN = [['請求書', 'インボイス', 'invoice', '請求'], ['発注', '購買発注', 'po', '注文書'], ['入庫', 'gr', '入荷'], ['出庫', 'gi', '出荷'], ['受注', 'so', '販売伝票'], ['得意先', '顧客', 'customer'], ['仕入先', 'サプライヤ', 'サプライヤー', 'ベンダ', 'ベンダー', 'vendor', 'supplier'], ['品目', 'マテリアル', 'material', '品番'], ['勘定', 'g/l', 'gl', '勘定科目'], ['取消', 'キャンセル', '取り消し', '取り消す', '取消し', '戻す'], ['権限', 'ロール', 'role', 'authorization'], ['移送', 'トランスポート', 'transport'], ['ジョブ', 'バッチ', 'job'], ['在庫', 'stock'], ['支払', '振込', 'payment'], ['入金', '回収'], ['見積', '見積書', 'quotation'], ['返品', 'return', 'returns'], ['アドオン', 'add-on', 'カスタム', 'カスタマイズ'], ['設定', 'カスタマイジング', 'spro', 'img', 'customizing'], ['クラウド', 'cloud', 'public', 'private', 'rise', 'grow'], ['ai', 'joule', '生成ai'], ['エラー', 'メッセージ', 'error'], ['連携', 'インタフェース', 'インターフェース', 'interface', 'idoc'], ['締め', '締め日', '月末', '月次'], ['帳票', '出力', '印刷', 'output'], ['ヒアリング', '聞き取り', '要件']].map(g => g.map(x => norm(x)));
+function qTerms(raw) {
+  return String(raw || '').split(/[\s\u3000,、]+/).map(norm).filter(Boolean).map(t => { const st = new Set([t]); SYN.forEach(g => { if (g.includes(t)) g.forEach(x => st.add(x)); }); return [...st]; });
+}
+let QT = {k:'', t:[]};
+const has = (q, a) => { const T = QT.k === q && QT.t.length ? QT.t : (q ? [[q]] : []); if (!T.length) return false; const s0 = norm(a.join(' ')); return T.every(al => al.some(x => s0.includes(x))); };
+let HLQ = '';
+const hlT = s0 => { const ws = String(HLQ || '').split(/[\s\u3000]+/).filter(w => w.length >= 2).map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); let h = esc(s0); if (ws.length) h = h.replace(new RegExp(ws.join('|'), 'gi'), m => `<mark>${m}</mark>`); return h; };
+const SRT = [['best', 'いちばん近いもの', 'list'], ['card', '用語カード', 'list'], ['code', '略語・コード', 'gl'], ['tr', 'お困りごと', 'list'], ['why', 'なぜ？', 'list'], ['train', '研修シナリオ', 'list'], ['hear', 'ヒアリングの質問', 'list'], ['xi', 'またがる課題', 'list'], ['guide', '実務の手引き', 'list'], ['form', '帳票', 'list'], ['close', '決算の流れ', 'list'], ['raci', '責任分担表', 'list'], ['word', 'プロジェクトの言葉', 'gl'], ['jar', '現場の言い回し', 'gl'], ['ej', '英語と日本語', 'gl']];
+const cardItemH = c => cardItem(c).replace(`<b>${esc(c.name)}</b>`, `<b>${hlT(c.name)}</b>`);
+const trItem = t => `<button class="li" data-tgo="${t.id}"><div class="n"><b>${hlT(t.title)}</b>${t.msg ? `<span>${esc(t.msg)}</span>` : ''}</div><div class="meta"><span class="ct">お困りごと・${esc(t.g)}</span></div></button>`;
+function searchSecs(q) {
+  const R = {}; SRT.forEach(([k]) => R[k] = []);
+  const sc = c => norm(c.name) === q || norm(c.en) === q || (c.codes || []).some(x => norm(x.split('（')[0]) === q) ? 0 : norm(c.name).includes(q) || norm(c.en).includes(q) ? 1 : 2;
+  const cards = D.cards.filter(c => has(q, [c.name, c.en, c.one, c.df, c.easy, (c.codes || []).join(' '), (c.tables || []).map(t => t.join(' ')).join(' ')])).map(c => [sc(c), c]).sort((a, b) => a[0] - b[0]);
+  V.lastList = cards.map(x => x[1].id);
+  R.card = cards.map(x => cardItemH(x[1]));
+  const gs = D.gloss.filter(g => has(q, [g[0], g[2], g[6]])).sort((a, b) => (norm(a[0]) === q ? 0 : 1) - (norm(b[0]) === q ? 0 : 1));
+  R.code = gs.map(glossItem);
+  const ts = FD.troubles.filter(t => has(q, [t.title, t.msg, t.en || '', t.g, t.cause.join(' '), t.check.join(' '), t.fix.join(' ')])).sort((a, b) => (norm(a.msg || '') === q ? 0 : 1) - (norm(b.msg || '') === q ? 0 : 1));
+  R.tr = ts.map(trItem);
+  R.best = cards.filter(x => x[0] === 0).slice(0, 3).map(x => cardItemH(x[1])).concat(ts.filter(t => t.msg && norm(t.msg).includes(q) && q.length >= 3).slice(0, 2).map(trItem));
+  R.why = FD.whys.filter(w => has(q, [w.q, w.a, w.sec.map(sc0 => sc0[2].join(' ')).join(' '), (w.codes || []).join(' ')])).map(w => `<button class="li" data-wgo="${w.id}"><div class="n"><b>${hlT(w.q)}</b></div><div class="meta"><span class="ct">なぜ？・${esc(w.g)}</span></div></button>`);
+  R.train = D.train.filter(t => has(q, [t.t, t.lead, t.pre.join(' '), t.steps.map(st => [st.c, st.t, st.do.join(' '), st.why, st.chk.join(' '), st.irr.join(' ')].join(' ')).join(' ')])).map(t => `<button class="li" data-trn="${t.id}"><div class="n"><b>${hlT(t.t)}</b></div><div class="meta"><span class="ct">研修シナリオ・${t.steps.length} 手順</span></div></button>`);
+  R.hear = FD.hear.flatMap(hh => hh.qs.map(qq => ({hh, qq}))).filter(x => has(q, [x.qq.q, x.qq.why, x.qq.sap])).map(x => `<button class="li" data-go="field|fv=hear|hg=${esc(x.hh.g)}"><div class="n"><b>${hlT(x.qq.q)}</b></div><div class="meta"><span class="ct">ヒアリング・${esc(x.hh.g)}</span></div></button>`);
+  R.xi = FD.xi.filter(x => has(q, [x.t, x.lead, x.g, x.frm.join(' '), x.to.join(' '), x.sec.map(sc0 => sc0[2].join(' ')).join(' '), x.codes.join(' '), x.ro.map(r => FD.ron[r][0]).join(' ')])).map(x => `<button class="li" data-xgo="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">またがる課題・${esc(x.g)}</span></div></button>`);
+  R.guide = FD.guide.filter(g => has(q, [g.t, g.lead, g.sec.map(sc0 => sc0[0] + ' ' + sc0[2].join(' ')).join(' '), g.steps.join(' '), g.ck.join(' '), g.tbl ? g.tbl.flat().join(' ') : ''])).map(g => `<button class="li" data-go="field|fv=guide|gc=${g.id}"><div class="n"><b>${hlT(g.t)}</b></div><div class="meta"><span class="ct">実務の手引き・${esc(g.g)}</span></div></button>`);
+  R.form = FD.forms.filter(f => has(q, [f.name, f.en, f.frm, f.items.join(' '), f.law[0], f.sap[0], f.codes.join(' ')])).map(formItem);
+  R.close = ['m', 'y'].flatMap(m => D.close[m].steps.map((st, i) => ({m, i, st}))).filter(x => has(q, [x.st.t, x.st.what, x.st.why, x.st.codes.join(' ')])).map(x => `<button class="li" data-csgo="${x.m}:${x.i}"><div class="n"><b>${hlT(x.st.t)}</b></div><div class="meta"><span class="ct">${esc(D.close[x.m].t)}・${x.i + 1}</span></div></button>`);
+  R.raci = FD.raci.groups.flatMap(g => g.rows).filter(r => has(q, [r.t, r.a, r.r, r.c, r.i])).map(r => `<button class="li" data-go="field|fv=cross|xv=raci"><div class="n"><b>${hlT(r.t)}</b></div><div class="meta"><span class="ct">責任分担表・決める：${esc(r.a)}</span></div></button>`);
+  R.word = D.start.proj.words.filter(w => has(q, [w[0], w[1]])).map(w => `<button class="gr" data-card="${w[2]}"><div class="gt"><b>${hlT(w[0])}</b></div><p>${esc(w[1])}</p><small>カード：${esc(cname(w[2]))} ›</small></button>`);
+  R.jar = FD.jargon.filter(j => has(q, j)).map(j => `<button class="gr" data-card="${j[3]}"><div class="gt"><b>${hlT(j[0])}</b></div><p>${esc(j[1])}</p><small>カード：${esc(cname(j[3]))} ›</small></button>`);
+  R.ej = D.enjp.filter(r => has(q, [r[0], r[1]])).map(ejItem);
+  return R;
+}
+function secsHtml(R, lim) {
+  return SRT.filter(([k]) => k !== 'best' && R[k].length).map(([k, n, cl]) => `<div class="srh">${n}（${R[k].length}）</div><div class="${cl}">${R[k].slice(0, lim).join('')}</div>` + (R[k].length > lim ? `<button class="more" data-ht="${k}">${n}をすべて見る（${R[k].length}）</button>` : '')).join('');
+}
+function searchView(q) {
+  QT = {k:q, t:qTerms(V.hq)}; HLQ = V.hq;
+  const R = searchSecs(q);
+  const kinds = SRT.filter(([k]) => k !== 'best' && R[k].length), tot = kinds.reduce((a, [k]) => a + R[k].length, 0);
+  if (!tot) return '<p class="empty">見つかりませんでした。言葉を短くするか、別の言い方（例：請求書 → インボイス、取消 → キャンセル）でさがしてください。</p>';
+  const ht = V.ht !== 'all' && R[V.ht] && R[V.ht].length ? V.ht : 'all';
+  let h = `<div class="cats hsc srt">${[['all', 'すべて', tot]].concat(kinds.map(([k, n]) => [k, n, R[k].length])).map(([k, n, c]) => `<button data-ht="${k}" aria-pressed="${ht === k}">${esc(n)} ${c}</button>`).join('')}</div>`;
+  if (ht === 'all') {
+    if (R.best.length) h += `<div class="srh">いちばん近いもの</div><div class="list">${R.best.join('')}</div>`;
+    h += secsHtml(R, 5);
+  } else {
+    const [, n, cl] = SRT.find(x => x[0] === ht);
+    h += `<div class="srh">${n}（${R[ht].length}）</div><div class="${cl}">${R[ht].join('')}</div><button class="more" data-ht="all">ほかの種類も見る</button>`;
+  }
   return h;
 }
+function searchMore(q) {
+  if (!q) return '';
+  const R = searchSecs(q); R.card = [];
+  return secsHtml(R, 1e9);
+}
+// ---------- 提供形態のちがい ----------
+const edRow = r => `<div class="edl"><span class="edt ${r[0]}">${esc(D.edn[r[0]])}</span><p>${lk(r[2])} ${kbadge(r[1], true)}</p></div>`;
+const edSec = id => { const e = D.ed[id]; return `<div class="sec ed"><h4>提供形態のちがい</h4>${e.rows.map(edRow).join('')}<p class="kn">${esc(D.ednote)}</p><div class="btns" style="margin-top:6px"><button class="btn ghost" data-go="start|sv=edition">3つを表で比べる</button></div>${srcDet(e.src)}</div>`; };
+function editionPage() {
+  return `<p class="lead">SAP S/4HANA には、オンプレミス・Private（SAP Cloud ERP Private）・Public（SAP Cloud ERP）の3つの提供形態があります。同じ「S/4HANA」でも、設定の道具・拡張のしかた・版の更新・運用の分担がちがいます。</p><p class="note">${esc(D.ednote)}</p>
+  ${D.edt.map(r => `<div class="edb"><h4>${esc(r[0])} ${kbadge(r[4], true)}</h4>${[['op', r[1]], ['pc', r[2]], ['pub', r[3]]].map(([k, t]) => `<div class="edl"><span class="edt ${k}">${esc(D.edn[k])}</span><p>${esc(t)}</p></div>`).join('')}</div>`).join('')}
+  <h3>カードで見る</h3><p class="note">カードの「提供形態のちがい」に、用語ごとのちがいがあります。</p>${chipsOf(Object.keys(D.ed).concat(['edition', 'cbc', 'riserr']).filter((x, i, a) => C[x] && a.indexOf(x) === i))}
+  <div class="btns"><button class="btn ghost" data-go="field|fv=cross|xg=クラウドとAI">クラウドと AI のまたがる課題を見る</button></div>${srcDet([...new Set(D.edt.flatMap(r => r[5]))])}`;
+}
+// ---------- 研修シナリオ ----------
+const rvSeg = () => `<div class="seg"><button data-rv="course" aria-pressed="${V.rv !== 'train'}">学習コースと復習</button><button data-rv="train" aria-pressed="${V.rv === 'train'}">研修シナリオ</button></div>`;
+const trCards = t => new Set(t.steps.flatMap(st => st.cards));
+function trainList() {
+  return `<p class="lead">実機（研修の環境）で、1件の取引を最初から最後まで通すための手順です。手順ごとに「なぜ」「確かめること」「試してみよう（わざとまちがえる練習）」と、関係するカード・お困りごと・クイズをまとめました。</p><p class="note">${esc(D.trainNote)}</p>
+  <div class="list">${D.train.map(t => { const n = t.steps.filter((x, i) => ST.ck['t:' + t.id + ':' + i]).length; return `<button class="li" data-trn="${t.id}"><div class="n"><b>${esc(t.t)}</b></div><p>${esc(t.lead)}</p><div class="meta"><span class="ct">${t.steps.length} 手順</span><span class="ct">できた ${n} / ${t.steps.length}</span></div></button>`; }).join('')}</div>`;
+}
+function trainPage() {
+  const t = D.train.find(x => x.id === V.trn); if (!t) return trainList();
+  const cs = trCards(t), nq = allQ().filter(x => cs.has(qcard(x))).length;
+  const li = a => `<ul>${a.map(x => `<li>${lk(x)}</li>`).join('')}</ul>`;
+  let h = `<button class="back" data-trnback>‹ シナリオの一覧にもどる</button><div class="qk">研修シナリオ</div><h2>${esc(t.t)}</h2><p class="lead">${lk(t.lead)}</p><p class="note">${esc(D.trainNote)}</p>
+  <h3>用意するもの</h3><ul class="pre">${t.pre.map(x => `<li>${lk(x)}</li>`).join('')}</ul><h3>手順</h3>`;
+  h += t.steps.map((st, i) => { const k = 't:' + t.id + ':' + i; return `<details class="wy trs" id="ts-${i}"><summary><span class="tsn">${i + 1}</span><b>${esc(st.t)}</b><small>${esc(st.c)}</small></summary><div class="wyb">
+    <div class="trck"><button class="ckb" data-ck="${k}" aria-pressed="${!!ST.ck[k]}" aria-label="できた">${ST.ck[k] ? '✓' : ''}</button><span>できた</span></div>
+    <h5>入れること ${kbadge(st.k, true)}</h5>${li(st.do)}<h5>なぜ ${kbadge('k3', true)}</h5><p>${lk(st.why)}</p><h5>確かめること</h5>${li(st.chk)}
+    ${st.irr.length ? `<h5>試してみよう ${kbadge('k3', true)}</h5>${li(st.irr)}` : ''}${st.tip ? `<h5>講師のメモ ${kbadge('k3', true)}</h5><p>${lk(st.tip)}</p>` : ''}
+    <div class="chips">${codeBtn(st.c)}${st.cards.map(cardChip).join('')}</div>
+    ${st.tr.length ? `<div class="wtr"><small>つまずいたら（お困りごと）</small>${st.tr.filter(x => TR[x]).map(x => `<button class="chip" data-tgo="${x}">${TR[x].msg ? esc(TR[x].msg) + '：' : ''}${esc(TR[x].title)}</button>`).join('')}</div>` : ''}</div></details>`; }).join('');
+  h += `<h3>カードとお困りごとの対応表</h3><p class="note">手順ごとに、先に読んでおくカードと、つまずいたときに見るお困りごとです。</p><table class="gtb trt"><thead><tr><th>手順</th><th>カード</th><th>お困りごと</th></tr></thead><tbody>${t.steps.map((st, i) => `<tr><td><button class="lnk" data-tsj="${i}">${i + 1}. ${esc(st.t)}</button><small>${esc(st.c)}</small></td><td>${st.cards.filter(c => C[c]).map(c => `<button class="lnk" data-card="${c}">${esc(C[c].name)}</button>`).join('、')}</td><td>${st.tr.filter(x => TR[x]).map(x => `<button class="lnk" data-tgo="${x}">${esc(TR[x].msg || TR[x].title)}</button>`).join('、') || '—'}</td></tr>`).join('')}</tbody></table>`;
+  h += `<h3>ふりかえりの問い ${kbadge('k3', true)}</h3><ol class="gsteps">${t.wrap.map(x => `<li>${lk(x)}</li>`).join('')}</ol>`;
+  h += `<div class="btns"><button class="btn pri" data-quiz="tr:${t.id}" ${nq ? '' : 'disabled'}>このシナリオのクイズ（${Math.min(10, nq)}問）</button></div>`;
+  if (t.cases.length) h += `<h3>つづけて考えるケース</h3><div class="list">${t.cases.map(id => { const c = D.cases.find(x => x.id === id); return c ? `<button class="li" data-quiz="case:${id}"><div class="n"><b>${esc(c.title)}</b></div><div class="meta"><span class="ct">ケース・${c.steps.length}問</span></div></button>` : ''; }).join('')}</div>`;
+  h += `<div class="btns"><button class="btn ghost" data-trcopy="${t.id}">手順の一覧をコピーする（研修の資料に）</button></div>${srcDet(t.src)}`;
+  return h;
+}
+const trText = t => [t.t, '', '用意するもの：', ...t.pre.map(x => '・' + x), '', ...t.steps.flatMap((st, i) => [`${i + 1}. ${st.t}（${st.c}）`, ...st.do.map(x => '　入れること：' + x), '　なぜ：' + st.why, ...st.chk.map(x => '　確かめること：' + x), ...st.irr.map(x => '　試してみよう：' + x)]), '', 'ふりかえりの問い：', ...t.wrap.map((x, i) => `${i + 1}. ${x}`)].join('\n');
 // ---------- クイズ ----------
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pairLabel = (p, s) => p['l' + s] || (C[p[s]] ? C[p[s]].name : p[s]);
@@ -1793,7 +1881,7 @@ function allQ() {
 }
 const QKIND = {order:'ならべかえ', mcq:'伝票と取消', pair:'どっち？', word:'ことば', why:'なぜ？', case:'ケース'};
 const qcard = x => x.t === 'case' ? x.st.card : x.t === 'why' ? (x.m ? x.m.card : x.c.id) : x.t === 'mcq' ? x.m.card : x.t === 'pair' ? (x.p.card || (x.s[1] === 'a' ? x.p.a : x.p.b)) : x.t === 'word' ? x.c.id : x.o.card;
-const qName = k => k.startsWith('cat:') ? CATN[k.slice(4)] : k.startsWith('day:') ? `${+k.slice(4) + 1}日目` : '';
+const qName = k => k.startsWith('cat:') ? CATN[k.slice(4)] : k.startsWith('day:') ? `${+k.slice(4) + 1}日目` : k.startsWith('tr:') ? (D.train.find(x => x.id === k.slice(3)) || {t:''}).t : '';
 const csName = k => { const c = k.startsWith('case:') && D.cases.find(x => x.id === k.slice(5)); return c ? c.title : ''; };
 const caseDone = cs => cs.steps.every((st, i) => ST.q['c:' + cs.id + ':' + i]);
 function startQuiz(kind) {
@@ -1806,6 +1894,7 @@ function startQuiz(kind) {
   if (kind === 'due') pool = pool.filter(x => isDue(ST.q[x.id]));
   if (kind.startsWith('cat:')) pool = pool.filter(x => C[qcard(x)] && C[qcard(x)].cat === kind.slice(4));
   if (kind.startsWith('day:')) { const set = new Set(D.course[+kind.slice(4)].cards); pool = pool.filter(x => set.has(qcard(x))); }
+  if (kind.startsWith('tr:')) { const tt = D.train.find(x => x.id === kind.slice(3)); const set = tt ? trCards(tt) : new Set(); pool = pool.filter(x => set.has(qcard(x))); }
   // 復習の日が来たもの → まだ出していないもの → その他
   const w = x => { const r = ST.q[x.id]; return !r ? 1 : isDue(r) ? 0 : 2; };
   pool = shuffle(pool).sort((a, b) => w(a) - w(b));
@@ -1915,12 +2004,13 @@ function viewScores() {
 function viewReview() {
   if (V.fc) return viewFC();
   if (V.day != null) return viewDay(V.day);
+  if (V.rv === 'train') return `<div class="wrap"><h2>学習</h2>${rvSeg()}${V.trn ? trainPage() : trainList()}</div>`;
   const all = allQ(), due = all.filter(x => isDue(ST.q[x.id])).length;
   const box = [0, 0, 0, 0, 0]; all.forEach(x => { const r = ST.q[x.id]; if (r && r.b) box[r.b - 1]++; });
   const seen = box.reduce((a, b) => a + b, 0);
   const cdone = D.cards.filter(c => ST.c[c.id] && ST.c[c.id].b >= 3).length;
   const cdue = D.cards.filter(c => isDue(ST.c[c.id])).length;
-  return `<div class="wrap"><h2>学習</h2><div class="big"><b>${due}</b><span>今日の復習の問題</span></div>
+  return `<div class="wrap"><h2>学習</h2>${rvSeg()}<div class="big"><b>${due}</b><span>今日の復習の問題</span></div>
   <div class="btns"><button class="btn pri" data-quiz="due" ${due ? '' : 'disabled'}>復習の問題をとく</button></div>
   ${viewCourse()}${viewScores()}<h3>復習のしくみ</h3>
   <p class="lead">正解すると次の箱へ進み、出る間隔が長くなります（箱1：その日、箱2：1日後、箱3：3日後、箱4：7日後、箱5：14日後）。まちがえると箱1にもどります。</p>
@@ -1949,7 +2039,7 @@ function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
   <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、保全・プロジェクト・倉庫・分類とバッチ・資金・債権・税・連結、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学び、さらに SAP の導入と保守の仕事（ヒアリング・設計書・テスト・変更管理・拡張と開発・アップグレード・障害とサポートへの問い合わせ・日本の商習慣・契約と働き方）の進め方と、モジュールや部署にまたがる課題・マスタと設定の責任分担を、新人・若手・営業や PM の役割から引ける、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。Private と Public は、カードの「提供形態のちがい」と、はじめの一歩の比べる表で扱います。</li><li>実機の研修シナリオ（学習 → 研修シナリオ）は、標準の流れの一般的な例です。研修の環境の値は、講師の指示にしたがってください。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
@@ -1975,6 +2065,8 @@ function render(keepScroll) {
   if (due) { if (!dt) { dt = document.createElement('span'); dt.className = 'dot'; rb.appendChild(dt); } dt.textContent = due > 99 ? '99+' : due; } else if (dt) dt.remove();
   app.innerHTML = V.tab === 'home' ? viewHome() : V.tab === 'start' ? viewStart() : V.tab === 'flow' ? viewFig() : V.tab === 'cards' ? viewCards() : V.tab === 'field' ? viewField() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
   app.scrollTop = keepScroll ? y : 0;
+  document.querySelectorAll('#app .cats.hsc').forEach(p0 => { const b = p0.querySelector('[aria-pressed="true"]'); if (b && b.offsetLeft + b.offsetWidth > p0.clientWidth) p0.scrollLeft = b.offsetLeft - 16; });
+  const tb = $('#totop'); if (tb) tb.hidden = app.scrollTop < 900;
   if (!restoring) pushNav(y);
 }
 function openCard(id) {
@@ -1992,6 +2084,18 @@ document.addEventListener('click', e => {
   if (!t) return;
   const d = t.dataset;
   if (t.tagName === 'A' && t.getAttribute('href') === '#') e.preventDefault();
+  if (t.closest('#hlist') && V.hq && V.hq.trim() && !('ht' in d) && !('hqset' in d)) { const w = V.hq.trim(); ST.sh = [w].concat((ST.sh || []).filter(x => x !== w)).slice(0, 8); save(); }
+  if (t.id === 'totop') { $('#app').scrollTop = 0; return; }
+  if ('hsearch' in d) { V.card = null; V.fm = null; V.day = null; V.fc = null; V.gc = null; V.trn = null; V.tab = 'home'; render(); const i = $('#hq'); if (i) { $('#app').scrollTop = 0; i.focus(); } return; }
+  if ('hqset' in d) { V.hq = d.hqset; V.ht = 'all'; render(); return; }
+  if (d.ht && $('#hlist')) { V.ht = d.ht; $('#hlist').innerHTML = homeList(); const a = $('#hlist'); if (a) $('#app').scrollTop = Math.max(0, a.offsetTop - 70); return; }
+  if (d.rv) { V.rv = d.rv; V.trn = null; render(); return; }
+  if (d.trn) { V.card = null; V.tab = 'review'; V.rv = 'train'; V.trn = d.trn; V.day = null; V.fc = null; render(); return; }
+  if ('trnback' in d) { V.trn = null; render(); return; }
+  if ('tsj' in d) { const el = document.getElementById('ts-' + d.tsj); if (el) { el.open = true; el.scrollIntoView({block:'start'}); } return; }
+  if (d.jump) { const el = document.getElementById(d.jump); if (el) el.scrollIntoView({block:'start'}); return; }
+  if (d.trcopy) { const tt = D.train.find(x => x.id === d.trcopy); if (!tt) return; const ok = () => { t.textContent = 'コピーしました'; }; try { navigator.clipboard.writeText(trText(tt)).then(ok, () => { t.textContent = 'コピーできませんでした'; }); } catch (er) { t.textContent = 'コピーできませんでした'; } return; }
+  if (d.ck && t.closest('.trs')) { if (ST.ck[d.ck]) delete ST.ck[d.ck]; else ST.ck[d.ck] = 1; save(); t.setAttribute('aria-pressed', !!ST.ck[d.ck]); t.textContent = ST.ck[d.ck] ? '✓' : ''; return; }
   if (t.id === 'easy') { ST.easy = !ST.easy; save(); if (V.quiz && V.quiz.i < V.quiz.list.length && !V.quiz.ans) V.quiz = null; render(true); return; }
   if (d.go) { goTo(d.go); return; }
   if (d.clm) { V.clm = d.clm; render(); return; }
@@ -2065,7 +2169,9 @@ document.addEventListener('click', e => {
   if ('fcend' in d) { V.fc = null; render(); return; }
   if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; $('#hlist').innerHTML = homeList(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } });
+document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
+$('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
 (function init() { applyFz(); const m = location.hash.match(/^#c=(\w+)/); if (m && C[m[1]]) { V.tab = 'cards'; V.card = m[1]; } render(); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
