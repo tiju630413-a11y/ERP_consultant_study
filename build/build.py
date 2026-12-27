@@ -139,6 +139,17 @@ for k_, v_ in AUTH34ADD.items():
         _L34.insert(_ii[-1] + 1 if _ii else len(_L34), x_)
 AUTH.extend(AUTH34NEW)
 AUTHNOTE = AUTHNOTE34
+from sources35 import S35
+from dev35 import DEVNOTE35, CDSIN35, APIENT35, MAP35, FLOWS35, STEP35, CARE35, CARESRC35, CAREDROP35, TROUBLES35, MCQ35, APPNAME35, APPJP35
+_cdsn = {x_['n'] for g_ in DEVC for x_ in g_['items']}
+assert set(CDSIN35) <= _cdsn and set(CARE35) <= _cdsn and set(APIENT35) <= {x_['n'] for g_ in DEVAPI for x_ in g_['items']}
+for g_ in DEVC:
+    for x_ in g_['items']:
+        if x_['n'] in CDSIN35: x_['in'] = CDSIN35[x_['n']]
+        if x_['n'] in CARE35: _c0 = len(x_.get('care', [])); x_['care'] = [r_ for r_ in x_.get('care', []) if not r_[0].startswith(CAREDROP35.get(x_['n'], '@@none@@'))] + CARE35[x_['n']]; assert _c0 - len(x_['care']) + len(CARE35[x_['n']]) == (1 if x_['n'] in CAREDROP35 else 0); x_['src'] = x_.get('src', []) + [c_ for c_ in CARESRC35[x_['n']] if c_ not in x_.get('src', [])]
+for g_ in DEVAPI:
+    for x_ in g_['items']:
+        if x_['n'] in APIENT35: x_['ent'] = APIENT35[x_['n']]
 from dev33 import DEVNOTE33, DEVHOW, DEVI, DEVA, TG33, TROUBLES33, MCQ33, NT33, NTSRC33, NREF33, TGROUPS33
 from eng27 import ENG, WORDS, ENGNOTE
 MCQ27 = [dict(id='m27_' + x_['id'], q=x_['mcq']['q'], a=x_['mcq']['a'], exp=x_['mcq']['exp'], card=x_['cards'][0], src=x_['src']) for x_ in CALC]
@@ -148,7 +159,7 @@ assert not set(NT33) & set(NT); NT.update(NT33); NTSRC.update(NTSRC33); NREF.upd
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -162,8 +173,12 @@ TG = TG + TG9 + TG10 + TG11 + TG33
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
-TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34
+TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34 + TROUBLES35
 CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14
+_cn35 = {r_[0]: r_ for r_ in CODES}
+assert set(APPNAME35) <= set(_cn35) and set(APPJP35) <= set(_cn35)
+for k_, v_ in APPNAME35.items(): _cn35[k_][2] = v_
+for k_, v_ in APPJP35.items(): _cn35[k_][3] = v_
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]] + CATS15 + CATS23 + CATS25
@@ -257,7 +272,7 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34 + MCQ35; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
 WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21 + WHY22
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
@@ -346,6 +361,18 @@ for t in [t for t, g in GL.items() if g[1] == 'アプリ' and t in APPN]: del GL
 for r in CODES:
     GL[r[0]] = [r[0], r[1], r[3], r[4], r[5], r[7], r[2], r[6]]
 for g in GL.values(): g.append(JANAME.get(g[0], ''))
+# Fiori アプリ参照ライブラリの技術データ（S/4HANA Cloud Private Edition 2025）
+APPOD35 = {}
+for l_ in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fioriapps35.tsv'), encoding='utf-8'):
+    if l_.startswith('#') or not l_.strip(): continue
+    p_ = l_.rstrip('\n').split('\t')
+    APPOD35[p_[0]] = dict(n=p_[1].strip(), ty=p_[2], c=p_[3], v2=[x_ for x_ in p_[4].split(',') if x_], v4=[x_ for x_ in p_[5].split(',') if x_])
+_appc = {r[0] for r in CODES if r[1] == 'アプリ'}
+assert set(APPOD35) == _appc, (set(APPOD35) ^ _appc)
+for k_, a_ in APPOD35.items():
+    assert ' '.join(a_['n'].replace('( ', '(').replace(' )', ')').split()) == GL[k_][6], (k_, a_['n'], GL[k_][6])
+    assert a_['v2'] or a_['v4'], k_
+    GL[k_].append(dict(v2=a_['v2'], v4=a_['v4'], c=a_['c'], ty=a_['ty']))
 for g in GL.values():
     if not g[4]: g[4] = '在庫' if g[1] == '移動タイプ' else CAT_AREA.get(CC[g[3]]['cat'], 'その他') if g[3] in CC else 'その他'
 GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '出力タイプ', '区分・カテゴリ', '設定', 'ABAP の命令', 'コマンド', '転記キー', 'メッセージの種類'].index(g[1]), g[0]))
@@ -764,8 +791,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, DEVHOW, DEVI, DEVA, DEVAPICARE, DEVAPI, DEVAUTH, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, MIGO, AUTH, SOD, STDSRC, SIMPL, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) if '"' + k + '"' not in used]
+used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, DEVHOW, DEVI, DEVA, DEVAPICARE, DEVAPI, DEVAUTH, MAP35, STEP35, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, MIGO, AUTH, SOD, STDSRC, SIMPL, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) + list(S35) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -852,7 +879,7 @@ for _sk, _L, _ty in _SEC:
                 _pr = sorted(_pred.get(_ix, []), key=lambda q: (0 if _T[_o[q][1]] == 'TABL' else 1 if _o[q][0].startswith('BAPI_') else 2, _o[q][0]))
                 _f = _r[7] if len(_r) > 7 else (0 if any(c in _r[3] for c in 'rdns') else -1)
                 _y = dict(n=_x['n'], k=_kd(_r), s=_r[3], lv=_lv(_r[3]), su=_su, pred=[[_o[q][0], _lv(_o[q][3]), _kd(_o[q])] for q in _pr[:12]], cn=_r[5] if len(_r) > 5 else '', lb=_r[6] if len(_r) > 6 else 0, f=_f, c=_C[_r[2]], fg=_r[8] if len(_r) > 8 else '')
-            for k_ in ('jp', 'what', 'care', 'cards', 'src'):
+            for k_ in ('jp', 'what', 'care', 'cards', 'src', 'in'):
                 if k_ in _x: _y[k_] = _x[k_]
             if _sk == 'tbl' and not _x.get('jp'): _err.append(('devjp', _x['n']))
             if _sk != 'tbl' and not _x.get('what'): _err.append(('devwhat', _x['n']))
@@ -860,7 +887,35 @@ for _sk, _L, _ty in _SEC:
             _its.append(_y)
         _gs.append(dict(g=_g['g'], items=_its))
     _out[_sk] = _gs
-if set(DEVNOTE) != {k for k, _, _ in _SEC} or set(DEVNOTE33) != {'how', 'idoc', 'atc'} or set(DEVNOTE34) != {'api', 'auth'}: _err.append(('devnote',))
+if set(DEVNOTE) != {k for k, _, _ in _SEC} or set(DEVNOTE33) != {'how', 'idoc', 'atc'} or set(DEVNOTE34) != {'api', 'auth'} or set(DEVNOTE35) != {'map', 'step'}: _err.append(('devnote',))
+# 第35段：中身・地図・手順の確かめ
+_aobj35 = {x_['obj'] for g_ in AUTH for x_ in g_['items']}
+_nm = lambda L: {x_['n'] for g_ in L for x_ in g_['items']}
+_N35 = dict(tbl=_nm(DEVT), cds=_nm(DEVC), rap=_nm(DEVR), api=_nm(DEVAPI), bapi=_nm(DEVB), badi=_nm(DEVD))
+_tcs = {r[0] for r in CODES}
+for n_, I_ in CDSIN35.items():
+    if not (I_['nm'].upper() == n_ and I_['src'] and I_['fk'] in KSET): _err.append(('cdsin', n_))
+    _err += [('cdsinsrc', n_, c) for c in I_['src'] if c not in S] + [('cdsinrel', n_, r_) for r_ in I_['rel'] if r_ not in _N35['cds']] + [('cdsink', n_) for r_ in I_['care'] if r_[1] not in KSET]
+    _err += [('cdsintb', n_, t_) for t_ in I_['tb'] if (('TABL', t_) not in _by)] + [('cdsinf', n_, r_[0]) for r_ in I_['f'] if len(r_) != 3 or not r_[1]]
+for n_, E_ in APIENT35.items():
+    if not (E_['e'] and E_['src']): _err.append(('apient', n_))
+    _err += [('apientsrc', n_, c) for c in E_['src'] if c not in S] + [('apientcds', n_, c) for c in E_['cds'] if c not in _N35['cds']]
+_mid = [m_['id'] for m_ in MAP35]
+if len(set(_mid)) != len(_mid): _err.append(('mapdup',))
+for m_ in MAP35:
+    for k_ in ('tbl', 'cds', 'rap', 'api', 'bapi', 'badi'):
+        _err += [('map', m_['id'], k_, v_) for v_ in m_[k_] if v_ not in _N35[k_]]
+    _err += [('mapidoc', m_['id'], v_) for v_ in m_['idoc'] if not any(gg['g'].startswith(v_[1]) and any(xx['n'] == v_[0] for xx in gg['items']) for gg in DEVI)]
+    _err += [('mapau', m_['id'], v_) for v_ in m_['au'] if v_ not in _aobj35] + [('maptc', m_['id'], v_) for v_ in m_['tc'] if v_ not in _tcs] + [('mapcard', m_['id'], c) for c in m_['cards'] if c not in _ids]
+    _err += [('mapnx', m_['id'], v_) for v_ in m_['nx'] if v_ not in _mid] + [('mapsrc', m_['id'], c) for c in m_['src'] if c not in S] + [('mapk', m_['id']) for r_ in m_['how'] if r_[1] not in KSET]
+    if m_['how'] and not m_['src']: _err.append(('mapnosrc', m_['id']))
+_err += [('flow', i_) for f_ in FLOWS35 for i_ in f_[1] if i_ not in _mid]
+for g_ in STEP35:
+    for x_ in g_['steps']:
+        if not (x_['t'] and x_['d'] and x_['src']) or x_['k'] not in KSET: _err.append(('step', x_['t']))
+        _err += [('stepsrc', x_['t'], c) for c in x_['src'] if c not in S] + [('stepcard', x_['t'], c) for c in x_['cards'] if c not in _ids]
+    _err += [('stepk', g_['id']) for r_ in g_['care'] if r_[1] not in KSET] + [('stepsrc', g_['id'], c) for c in g_['src'] if c not in S]
+    if g_['care'] and not g_['src']: _err.append(('stepnosrc', g_['id']))
 _aobj = {x_['obj'] for g_ in AUTH for x_ in g_['items']}
 _seenapi = set()
 _err += [('devapicare', r_[0][:20]) for r_ in DEVAPICARE['care'] if r_[1] not in KSET] + [('devapisrc', c) for c in DEVAPICARE['src'] if c not in S]
@@ -895,7 +950,7 @@ for _sk, _L in (('idoc', DEVI), ('atc', DEVA)):
             _err += [('devxcard', _x['n'], c) for c in _x['cards'] if c not in _ids] + [('devxsrc', _x['n'], c) for c in _x['src'] if c not in S] + [('devxk', _x['n'], r_[1]) for r_ in _x['care'] if r_[1] not in KSET]
     _out[_sk] = _L
 if _err: print('ERRORS', _err); sys.exit(1)
-data['devc'] = _out; data['devnote'] = dict(DEVNOTE, **DEVNOTE33, **DEVNOTE34); data['devhow'] = DEVHOW; data['devapicare'] = DEVAPICARE; data['devauth'] = DEVAUTH
+data['devc'] = _out; data['devnote'] = dict(DEVNOTE, **DEVNOTE33, **DEVNOTE34, **DEVNOTE35); data['devmap'] = MAP35; data['devflow'] = FLOWS35; data['devstep'] = STEP35; data['devhow'] = DEVHOW; data['devapicare'] = DEVAPICARE; data['devauth'] = DEVAUTH
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()

@@ -1,0 +1,42 @@
+# SAP Fiori アプリ参照ライブラリ（既定の版 S33PCE＝S/4HANA Cloud Private Edition 2025）の技術データ。appId	AppName	type	ACH	OData V2	OData V4 グループ
+F1048A	Process Purchase Requisitions ( Version 2 )	Transactional	MM-FIO-PUR-REQ-SOC		MM_PUR_PROCESS_PR_V4,MM_PUR_PR_PROCESS_V4
+F0842A	Manage Purchase Orders (Version 2)	Transactional	MM-FIO-PUR-PO	MM_PUR_PO_MAINT_V2_SRV	
+F1982	Manage Purchasing Info Records	Transactional	MM-FIO-PUR-IR	MM_PUR_INFO_RECORDS_MANAGE_SRV	
+F0843	Post Goods Receipt for Purchasing Document	Transactional	MM-FIO-IM-SGM	MMIM_GR4PO_DL_SRV,UI_SERIALNUMBER_REUSE_V2,MMIM_MATERIAL_DATA_SRV,MMIM_BARCODE_SCAN_V2	
+F1062	Manage Stock	Transactional	MM-FIO-IM-SGM	MMIM_MATERIAL_DATA_SRV,MMIM_MATDOC_SRV,MMIM_BARCODE_SCAN_V2	
+F1061	Transfer Stock - In Plant	Transactional	MM-FIO-IM-SGM	MMIM_MATERIAL_DATA_SRV,MMIM_MATDOC_SRV	
+F1957	Transfer Stock - Cross-Plant	Transactional	MM-FIO-IM-SGM	UI_SERIALNUMBER_REUSE_V2,MMIM_MATERIAL_DATA_SRV,MMIM_MATDOC_SRV,MMIM_STO_SRV,MMIM_MULTIPLE_MATERIAL_SRV	
+F1076	Stock - Single Material	Analytical	MM-FIO-IM-SGM	MMIM_MATERIAL_DATA_SRV,MMIM_BARCODE_SCAN_V2	
+F1595	Stock - Multiple Materials	Analytical	MM-FIO-IM-SGM	MMIM_MULTIPLE_MATERIAL_SRV	
+F1077	Material Documents Overview	Analytical	MM-FIO-IM-SGM	MMIM_MATDOC_OV_SRV,MMIM_GR_CANCELLATION_SRV,MMIM_MATDOC_SRV	
+F1873	Manage Sales Orders	Transactional	SD-SLS	SD_F1873_SO_WL_SRV,SD_SO_PROCFLOW_SRV	
+F0859	Manage Supplier Invoices	Transactional	MM-FIO-IV	MM_SUPPLIER_INVOICE_MANAGE	
+F1060A	Supplier Invoices List (Version 2)	Transactional	MM-FIO-IV	MM_SUPPLIER_INVOICE_LIST_ENH_SRV	
+F0770	Manage Automatic Payments	Transactional	FI-FIO-AP-PAY	FAP_SCHEDULE_PAYMENT_PROPOSAL	
+F1612	Post Outgoing Payments	Transactional	FI-FIO-AP-TRA	FAP_PAYMENT_POST_SRV	
+F1367	Clear Outgoing Payments	Transactional	FI-FIO-AP-TRA	FAC_FINANCIALS_POSTING_SRV,FAC_FINANCIAL_DOCUMENT_SRV_01,CV_ATTACHMENT_SRV,FAP_MANUAL_CLEARING_SRV	
+F0712	Manage Supplier Line Items	Transactional	FI-FIO-AP-IS	APL_LOG_MANAGEMENT_SRV,FAP_VENDOR_LINE_ITEMS_SRV,FARP_VALUE_HELPS_SRV	
+F0701A	Display Supplier Balances (Version 2)	Analytical	FI-FIO-AP-IS	FAP_BALANCES_V2_SRV	
+F3893	Manage Sales Orders - Version 2	Transactional	SD-FIO-SLS	CV_ATTACHMENT_SRV,APS_CHANGE_DOCUMENTS_SRV,SD_SO_PROCFLOW_SRV	C_SALESORDERMANAGE_SRV
+F1852	Manage Sales Quotations	Transactional	SD-SLS	SD_QTAN_PROCFLOW_SRV,SD_F1852_QUOT_WL_SRV	
+F1708	Manage Customer Returns	Transactional	SD-SLS-RE	SD_F1708_CRT_WL_SRV	
+F4111	Manage Prices - Sales	Transactional	SD-MD-CM	SD_PRICING_CONDITIONRECORD_SRV,SWF_FLEX_DEF_SRV	
+F0867A	Manage Outbound Deliveries	Transactional	LE-SHP-FIO	LE_SHP_OD_LIST_SRV	
+F0798	Create Billing Documents	Transactional	SD-FIO-BIL	SD_CUSTOMER_INVOICES_CREATE	
+F1345	Post Incoming Payments	Transactional	FI-FIO-AR-TRA	FAR_PAYMENT_POST_SRV	
+F0773	Clear Incoming Payments	Transactional	FI-FIO-AR-TRA	FAC_FINANCIALS_POSTING_SRV,FAC_FINANCIAL_DOCUMENT_SRV_01,CV_ATTACHMENT_SRV,FAR_MANUAL_CLEARING_SRV	
+F0711	Manage Customer Line Items	Transactional	FI-FIO-AR-IS	FAR_CUSTOMER_LINE_ITEMS,FARP_VALUE_HELPS_SRV,APL_LOG_MANAGEMENT_SRV	
+F0718	Post General Journal Entries	Transactional	FI-FIO-GL-TRA	FAC_GL_DOCUMENT_POST_SRV,FAC_FINANCIALS_POSTING_SRV,CV_ATTACHMENT_SRV	
+F0717	Manage Journal Entries	Transactional	FI-FIO-GL-TRA	CA_OC_OUTPUT_REQUEST_SRV,FAC_FINANCIAL_DOCUMENT_SRV_01	
+F2217	Display Line Items in General Ledger	Analytical	FI-FIO-GL-IS	FAC_GLV_GL_ACCOUNT_LINE_ITEMS_SRV	
+F2547	Verify General Journal Entries	Transactional	FI-FIO-GL-TRA	FAC_GL_JOURNALENTRY_VER_SRV	
+F1339	Schedule MRP Runs	Transactional	PP-FIO-MRP	APJ_JOB_MANAGEMENT_SRV	
+F0247	Monitor Material Coverage - Net Segments	Transactional	PP-FIO-MRP	PP_MRP_COCKPIT_SRV	
+F0251	Manage Material Coverage	Transactional	PP-FIO-MRP	C_SITNINSTANCETP_CDS,PP_MRP_COCKPIT_SRV	
+F1386	Maintain MRP Controllers	Transactional	PP-FIO-MRP	PPH_MRP_CTRLR_SRV	
+F0273	Manage Production Orders or Process Orders	Transactional	PP-FIO-MRP	PP_MRP_COCKPIT_SRV	
+F0266	Monitor Production Orders or Process Orders	Transactional	PP-FIO-MRP	PP_MRP_COCKPIT_SRV	
+F1602	Manage Product Master	Transactional	LO-MD-MM	MD_C_PRODUCT_MAINTAIN_SRV,LO_VCHCLF	
+F3163	Manage Business Partner Master Data	Transactional	LO-MD-BP	MD_BUSINESSPARTNER_SRV	
+F0850A	Manage Customer Master Data	Transactional	LO-MD-FIO-CM	MD_CUSTOMER_MASTER_SRV_01	
+F1053A	Manage Supplier Master Data	Transactional	LO-MD-FIO-VM	MD_SUPPLIER_MASTER_SRV	

@@ -1,0 +1,241 @@
+# 第35段：CDS・OData の中身とつながり、探し方・有効化・実装の手順
+DEVNOTE35 = {
+ 'map': '業務の対象（購買発注・受注・仕訳など）ごとに、テーブル・CDS ビュー・RAP BO・API・BAPI・BAdI・IDoc・権限オブジェクト・トランザクション・Fiori アプリ（とその裏の OData サービス）を1か所にまとめました。名前を押すと、それぞれの説明に進みます。テーブルと CDS ビューの組は、SAP の Cloudification Repository の「後継」のデータと SAP ヘルプにもとづきます。',
+ 'step': 'CDS ビュー・OData・BAdI・BAPI・RAP BO を、SAP の上でどうさがし、どう中身を見て、どう有効にし、どう使うか（実装するか）の手順です。トランザクションの名前は、オンプレミスと Private の S/4HANA のものです。Public では、使えるアプリとツールがちがいます。',
+}
+
+# CDS ビューの中身（項目・権限・つながり）。f：[項目, 意味, テーブルの項目]。fk：項目の名前の確度
+F = lambda *r: [list(x) for x in r]
+CDSIN35 = {
+ 'I_PURCHASEORDERAPI01': dict(nm='I_PurchaseOrderAPI01', tb=['EKKO'], key=['PurchaseOrder'], au=['M_BEST_BSA', 'M_BEST_EKO', 'M_BEST_EKG'],
+   f=F(('PurchaseOrder', '購買発注の番号', 'EBELN'), ('PurchaseOrderType', '購買伝票タイプ', 'BSART'), ('PurchaseOrderSubtype', '購買伝票のサブタイプ', 'BSAKZ'), ('PurchasingDocumentOrigin', '発注のでどころ', 'STATU'), ('CreatedByUser', '登録したユーザー', 'ERNAM'), ('CreationDate', '登録日', 'AEDAT'),
+       ('PurchaseOrderDate', '発注日', ''), ('CompanyCode', '会社コード', ''), ('PurchasingOrganization', '購買組織', ''), ('PurchasingGroup', '購買グループ', ''), ('Supplier', '仕入先', ''), ('InvoicingParty', '請求元', ''), ('SupplyingPlant', '供給プラント（在庫転送の出す側）', ''), ('PaymentTerms', '支払条件', ''), ('DocumentCurrency', '伝票の通貨', ''), ('ReleaseIsNotCompleted', '承認が終わっていない', '')), fk='k1',
+   rel=['I_PURCHASEORDERITEMAPI01', 'I_PURCHASEORDERPARTNERAPI01', 'I_PURORDSCHEDULELINEAPI01', 'I_PURCHASEORDERHISTORYAPI01'],
+   care=[['データの保護（アクセス制御）は、同じ名前の DCL で決まっている。権限のないデータは、エラーにならずに外される。', 'k1']], src=['h35_poapi', 'h35_poh', 'h34_nodata']),
+ 'I_PURCHASEORDERITEMAPI01': dict(nm='I_PurchaseOrderItemAPI01', tb=['EKPO'], key=['PurchaseOrder', 'PurchaseOrderItem'],
+   f=F(('PurchaseOrder', '購買発注の番号', 'EBELN'), ('PurchaseOrderItem', '明細の番号', 'EBELP'), ('Material', '品目', 'MATNR'), ('MaterialGroup', '品目グループ', 'MATKL'), ('PurchaseOrderItemText', '明細のテキスト', 'TXZ01'), ('CompanyCode', '会社コード', 'BUKRS'), ('Plant', 'プラント', 'WERKS'), ('StorageLocation', '保管場所', 'LGORT'),
+       ('OrderQuantity', '発注の数量', 'MENGE'), ('PurchaseOrderQuantityUnit', '発注の単位', 'MEINS'), ('NetPriceAmount', '正味の価格', 'NETPR'), ('NetPriceQuantity', '価格の単位の数', 'PEINH'), ('NetAmount', '正味の金額', 'NETWR'), ('DocumentCurrency', '通貨', 'WAERS'),
+       ('PurchaseOrderItemCategory', '明細カテゴリ', 'PSTYP'), ('AccountAssignmentCategory', '勘定設定カテゴリ', 'KNTTP'), ('PurchaseRequisition', '購買依頼の番号', 'BANFN'), ('PurchaseRequisitionItem', '購買依頼の明細', 'BNFPO'), ('PurchaseContract', '契約', 'KONNR'), ('PurchasingInfoRecord', '購買情報', 'INFNR'), ('TaxCode', '税コード', 'MWSKZ'),
+       ('GoodsReceiptIsExpected', '入庫する', 'WEPOS'), ('InvoiceIsExpected', '請求書を受ける', 'REPOS'), ('InvoiceIsGoodsReceiptBased', '入庫にもとづく請求書照合', 'WEBRE'), ('IsCompletelyDelivered', '納入完了', 'ELIKZ'), ('IsFinallyInvoiced', '最終請求', 'EREKZ'), ('PurchasingDocumentDeletionCode', '削除の印', 'LOEKZ'), ('IsReturnsItem', '返品の明細', 'RETPO')), fk='k1',
+   rel=['I_PURCHASEORDERAPI01', 'I_PURORDSCHEDULELINEAPI01', 'I_PURORDACCOUNTASSIGNMENTAPI01', 'I_PURCHASEORDERHISTORYAPI01', 'I_PURCHASEREQUISITIONITEMAPI01'],
+   care=[['購買依頼とは、明細の PurchaseRequisition・PurchaseRequisitionItem（EKPO の BANFN・BNFPO）でつながる。', 'k1']], src=['h35_poapi']),
+ 'I_PURCHASEORDERHISTORYAPI01': dict(nm='I_PurchaseOrderHistoryAPI01', tb=['EKBE'], key=[], f=[], fk='k1',
+   rel=['I_PURCHASEORDERITEMAPI01', 'I_MATERIALDOCUMENTITEM_2', 'I_SUPPLIERINVOICEAPI01'],
+   care=[['発注の明細を参照した取引（入庫・請求書照合など）の履歴。資料では、EKBE と EKBEH（古い履歴）をもとにしている。', 'k1']], src=['h35_poapi', 'h35_pohist']),
+ 'I_PURCHASEREQUISITIONITEMAPI01': dict(nm='I_PurchaseRequisitionItemAPI01', vt='Basic', st='Released', tb=['EBAN'], key=[], f=[], fk='k1', role='SAP_BR_PURCHASER',
+   rel=['I_PURCHASEORDERITEMAPI01'],
+   care=[['前の I_PurchaseRequisition_Api01 は非推奨。後継は I_PurchaseRequisitionAPI01（ヘッダ）と I_PurchaseRequisitionItemAPI01（明細）。', 'k1']], src=['h35_pri', 'h35_prdep']),
+ 'I_SUPPLIERINVOICEAPI01': dict(nm='I_SupplierInvoiceAPI01', tb=['RBKP'], key=[], f=[], fk='k1', role='SAP_BR_AP_ACCOUNTANT_PROCUREMT（カタログ SAP_PRC_BC_INVOICER）',
+   rel=['I_SUPLRINVCITEMPURORDREFAPI01', 'I_JOURNALENTRY'],
+   care=[['資料には、I_JournalEntry と結合して、請求書と会計伝票をつなげる例がある。', 'k1']], src=['h35_sinv']),
+ 'I_SALESORDER': dict(nm='I_SalesOrder', vt='Basic', st='Released', tb=[], key=['SalesOrder'],
+   f=F(('SalesOrder', '受注の番号', ''), ('SalesOrderType', '受注タイプ', ''), ('SalesOrganization', '販売組織', ''), ('SoldToParty', '受注先', ''), ('SalesOrderDate', '受注日', '')), fk='k1',
+   rel=['I_SALESORDERITEM', 'I_SALESDOCUMENT'],
+   care=[['VBAK の後継として示されているのは I_SalesDocument（見積・受注・契約など全部の販売伝票）。受注だけを見るなら I_SalesOrder。', 'k1']], src=['h35_so', 'h31_cr']),
+ 'I_SALESORDERITEM': dict(nm='I_SalesOrderItem', vt='Basic', st='Released', tb=[], key=['SalesOrder', 'SalesOrderItem'], aut='受注と販売組織への権限',
+   f=F(('RequestedQuantity', '依頼の数量', ''), ('SalesOrderItemCategory', '明細カテゴリ', ''), ('Product', '品目（前は Material）', ''), ('ProductGroup', '品目グループ（前は MaterialGroup）', ''), ('Division', '製品部門', ''), ('Plant', 'プラント', ''), ('ShippingPoint', '出荷ポイント', ''), ('BusinessArea', '事業領域', ''), ('DeliveryConfirmationStatus', '出荷の確認の状況', '')), fk='k1',
+   dep=[['Material', 'Product', '2021'], ['MaterialGroup', 'ProductGroup', '2021'], ['WBSElement', 'WBSElementInternalID', '2022'], ['_Material', '_Product', '2021'], ['_BillingPlan', '_ItemBillingPlan', ''], ['ProfitabilitySegment', 'ProfitabilitySegment_2', '2023・使えなくなった']],
+   rel=['I_SALESORDER', 'I_SALESDOCUMENTITEM', 'I_SALESDOCUMENTSCHEDULELINE'], care=[], src=['h35_soi']),
+ 'I_DELIVERYDOCUMENT': dict(nm='I_DeliveryDocument', vt='Interface・Dimension', st='Released', tb=['LIKP'], key=[], f=[], fk='k1', ext='Full（もとのテーブルで物理的な削除がありうる）',
+   rel=['I_DELIVERYDOCUMENTITEM'],
+   care=[['出荷・入荷・返品の出荷の、基本のインタフェースビュー。上に自分の消費ビューを作れる。', 'k1']], src=['h35_dlv']),
+ 'I_BILLINGDOCUMENT': dict(nm='I_BillingDocument', vt='Dimension', tb=[], key=['BillingDocument'], f=[], fk='k1', rel=['I_BILLINGDOCUMENTITEM'], care=[], src=['h35_bd']),
+ 'I_BILLINGDOCUMENTITEM': dict(nm='I_BillingDocumentItem', vt='Dimension', tb=[], key=['BillingDocument', 'BillingDocumentItem'], au=['V_VBRK_FKA', 'V_VBRK_VKO'], ext='Full と Delta（change data capture）',
+   f=F(('Product', '品目', ''), ('SalesDocumentItemType', '明細の種類', ''), ('BillingDocumentItemText', '明細のテキスト', ''), ('BillingQuantity', '請求の数量', ''), ('BillingQuantityUnit', '請求の単位', ''), ('ItemGrossWeight', '総重量', ''), ('NetAmount', '正味の金額', ''), ('TaxAmount', '税額', ''), ('PriceDetnExchangeRate', '価格決定の為替レート', ''), ('StatisticsExchangeRate', '統計の為替レート', '')), fk='k1',
+   cat=[['M', '請求書'], ['N', '請求書の取消'], ['O', 'クレジットメモ'], ['P', 'デビットメモ'], ['S', 'クレジットメモの取消'], ['U', 'プロフォーマ請求書'], ['5', '会社間の請求書'], ['6', '会社間のクレジットメモ']],
+   dep=[['Material', 'Product', '2021'], ['MaterialGroup', 'ProductGroup', '2021'], ['ExternalReferenceDocumentItem', 'BillingDocExtReferenceDocItem', '2021'], ['WBSElement', 'WBSElementInternalID', '2021'], ['_CostCenter', '_CostCenter_2', '2022'], ['ProfitabilitySegment', 'ProfitabilitySegment_2', '2023・使えなくなった']],
+   rel=['I_BILLINGDOCUMENT', 'I_BILLINGDOCUMENTITEMDEX'],
+   care=[['請求の CDS ビューには、請求伝票を作るときにできる一時の請求伝票も出る。ヘッダの BillingDocumentIsTemporary が空（\'\'）のものにしぼる。', 'k1'],
+         ['仮の請求伝票・請求伝票の依頼・請求リストは、名前に Basic がつく版（I_BillingDocumentItemBasic）で読む。', 'k1'],
+         ['為替レートの項目は、マイナスの値が間接表示（もとの通貨1単位あたりの、先の通貨の額）。', 'k1']], src=['h35_bdi']),
+ 'I_MATERIALDOCUMENTHEADER_2': dict(nm='I_MaterialDocumentHeader_2', vt='Dimension', st='Released', tb=['MATDOC', 'MKPF'], key=[], f=[], fk='k1', rel=['I_MATERIALDOCUMENTITEM_2'],
+   care=[['I_MaterialDocumentHeader の後継。', 'k1']], src=['h35_mdh', 'h31_cr']),
+ 'I_MATERIALDOCUMENTITEM_2': dict(nm='I_MaterialDocumentItem_2', vt='Dimension', st='Released', tb=['MSEG'], key=[], f=[], fk='k1', au=['M_MSEG_WMB', 'M_MSEG_BMB', 'M_MSEG_LGO'], aut='入出庫伝票の表示の権限。仕入先や得意先のデータには F_LFA1_BEK・V_KNA1_BRG の表示も',
+   rel=['I_MATERIALDOCUMENTHEADER_2', 'I_MATERIALSTOCK_2', 'I_PURCHASEORDERHISTORYAPI01'],
+   care=[['I_MaterialDocumentItem の後継。入力パラメータはない。', 'k1']], src=['h35_mdi', 'h31_cr']),
+ 'I_MATERIALSTOCK_2': dict(nm='I_MaterialStock_2', vt='Interface・Cube', tb=[], key=[], f=[], fk='k1', rel=['I_MATERIALDOCUMENTITEM_2'],
+   care=[['上に自分の消費ビュー（consumption view）を作るためのビュー。', 'k1']], src=['h35_stk']),
+ 'I_JOURNALENTRYITEM': dict(nm='I_JournalEntryItem', vt='Cube', tb=['ACDOCA'], key=[], aut='元帳・会社コード・勘定タイプ・セグメントへの権限',
+   f=F(('CompanyCode', '会社コード', ''), ('GLAccount', 'G/L 勘定', ''), ('ProfitCenter', '利益センタ', ''), ('CostCenter', '原価センタ', ''), ('FunctionalArea', '機能領域', ''), ('BusinessArea', '事業領域', ''), ('Segment', 'セグメント', ''), ('DebitCreditCode', '借方・貸方', ''), ('AccountingDocumentType', '伝票タイプ', ''), ('TransactionTypeDetermination', '取引タイプ', ''), ('FinancialAccountType', '勘定タイプ', ''),
+       ('AmountInCompanyCodeCurrency', '会社コード通貨の金額', ''), ('AmountInTransactionCurrency', '取引通貨の金額', ''), ('AmountInGlobalCurrency', 'グローバル通貨の金額（多くはグループ通貨）', '')), fk='k2',
+   dep=[['SalesOrder', 'SalesDocument', '2020'], ['SalesOrderItem', 'SalesDocumentItem', '2020'], ['Material', 'Product', '2020'], ['WBSElement', 'WBSElementInternalID', '2020'], ['Project', 'ProjectInternalID', '2020'], ['SoldMaterial', 'SoldProduct', '2020'], ['MaterialGroup', 'SoldProductGroup', '2020']],
+   rel=['I_JOURNALENTRY', 'I_GLACCOUNTLINEITEM', 'I_OPERATIONALACCTGDOCITEM'],
+   care=[['Custom Fields・Custom Logic のアプリで会計の明細に項目を足すときは、このビューを使う。', 'k1'], ['期間 000 の技術的な残高繰越の明細は出さない。', 'k1'], ['資料に書かれているのは項目の意味（英語）。技術名は View Browser の View Definition で確かめる。', 'k3']], src=['h35_jei']),
+ 'I_BUSINESSPARTNER': dict(nm='I_BusinessPartner', vt='Dimension', st='Released', tb=['BUT000'], key=[], role='SAP_BR_BUPA_MASTER_SPECIALIST', ext='Full（エクストラクタ IBUSINESSPARTNER）',
+   f=F(('BusinessPartner', 'BP の番号', ''), ('BusinessPartnerCategory', 'BP のカテゴリ（人・組織・グループ）', ''), ('AuthorizationGroup', '権限グループ', ''), ('BusinessPartnerUUID', 'BP の UUID', ''), ('PersonNumber', '人の番号', '')), fk='k2',
+   rel=['I_CUSTOMER', 'I_SUPPLIER', 'I_ADDRESS_2'], care=[], src=['h35_bp', 'h31_cr']),
+}
+
+# API のエンティティ（OData のデータのまとまり）と操作
+APIENT35 = {
+ 'API_PURCHASEREQ_PROCESS_SRV': dict(e=[['A_PurchaseRequisitionHeader', '購買依頼のヘッダ'], ['A_PurchaseRequisitionItem', '購買依頼の明細'], ['A_PurReqAddDelivery', '納入先の住所']], ops=['関数 Validate（確かめる）・EnableForPurchasing（購買に使えるようにする）'], cds=['I_PURCHASEREQUISITIONITEMAPI01'], src=['h34_props']),
+ 'API_PURCHASEORDER_PROCESS_SRV': dict(e=[['A_PurchaseOrder', '発注のヘッダ'], ['A_PurchaseOrderNote', 'ヘッダのテキスト'], ['A_PurchaseOrderItem', '発注の明細'], ['A_PurchaseOrderItemNote', '明細のテキスト']], ops=['読む：GET …/A_PurchaseOrder（$expand=to_PurchaseOrderItem で明細も）', '作る：POST …/A_PurchaseOrder', '明細を変える：PATCH か MERGE …/A_PurchaseOrderItem(PurchaseOrder=\'…\',PurchaseOrderItem=\'10\')'], cds=['I_PURCHASEORDERAPI01', 'I_PURCHASEORDERITEMAPI01'], src=['h35_poops', 'h34_podep']),
+ 'API_PURCHASEORDER_2': dict(e=[['PurchaseOrder', '発注のヘッダ'], ['PurchaseOrderNote', 'ヘッダのテキスト'], ['PurchaseOrderItem', '発注の明細']], ops=[], cds=['I_PURCHASEORDERAPI01', 'I_PURCHASEORDERITEMAPI01'], src=['h34_pov4']),
+ 'API_MATERIAL_STOCK_SRV': dict(e=[['A_MaterialStock', '品目ごとの在庫']], ops=['読むだけ（在庫の数量）'], cds=['I_MATERIALSTOCK_2'], src=['h34_stock']),
+ 'API_RESERVATION_DOCUMENT_SRV': dict(e=[['A_ReservationDocumentHeader', '予約のヘッダ'], ['明細', 'キーは Reservation・ReservationItem・RecordType']], ops=[], cds=['I_RESERVATIONDOCUMENTITEM'], src=['h34_resv']),
+ 'API_PHYSICAL_INVENTORY_DOC_SRV': dict(e=[['A_PhysInventoryDocHeader', '実地棚卸伝票のヘッダ（キー PhysicalInventoryDocument・FiscalYear）'], ['A_PhysInventoryDocItem', '実地棚卸伝票の明細（＋PhysicalInventoryDocumentItem）']], ops=['PostDifferences（差異を転記）・InitiateRecountOnItem（数えなおし）'], cds=[], src=['h34_pidoc']),
+ 'API_BILL_OF_MATERIAL_SRV': dict(e=[['MaterialBOM', '品目の BOM のヘッダ'], ['MaterialBOMItem', 'BOM の明細'], ['A_BillOfMaterialUsage', 'BOM の用途'], ['A_BOMItemCategoryText', '明細カテゴリのテキスト']], ops=['ConvertItem・$batch で登録'], cds=[], src=['h34_bom']),
+ 'API_SALES_ORDER_SIMULATION_SRV': dict(e=[['A_SalesOrderSimulation', '受注のシミュレーションのヘッダ'], ['A_SalesOrderItemSimulation', 'シミュレーションの明細']], ops=['POST で送る（保存はされない）'], cds=[], src=['h34_sosim']),
+ 'API_SALES_INQUIRY_SRV': dict(e=[['A_SalesInquiry', '引合のヘッダ']], ops=['読むだけ'], cds=['I_SALESDOCUMENT'], src=['h34_inq']),
+ 'API_BILLING_DOCUMENT_SRV': dict(e=[['A_BillingDocument', '請求伝票のヘッダ'], ['A_BillingDocumentItem', '請求伝票の明細']], ops=[], cds=['I_BILLINGDOCUMENT', 'I_BILLINGDOCUMENTITEM'], src=['a25_bill', 'k25_billread']),
+ 'API_PRODUCT_SRV': dict(e=[['A_Product', '品目の一般データ']], ops=[], cds=['I_PRODUCT'], src=['k25_prodpg', 'h34_prodapi']),
+ 'API_BUSINESS_PARTNER': dict(e=[['A_BusinessPartner', 'BP の一般データ（to_Customer・to_Supplier で得意先・仕入先のデータ）']], ops=[], cds=['I_BUSINESSPARTNER', 'I_CUSTOMER', 'I_SUPPLIER'], src=['h35_bpapi']),
+ 'API_JOURNALENTRYITEMBASIC_SRV': dict(e=[['A_JournalEntryItemBasic', '仕訳の明細'], ['A_CostCenter', '原価センタ'], ['A_CompanyCode', '会社コード']], ops=['読むだけ'], cds=['I_JOURNALENTRYITEM'], src=['h34_jeitem']),
+ 'API_PRODUCTION_ORDER_2_SRV': dict(e=[['A_ProductionOrder_2', '製造指図のヘッダ'], ['A_ProductionOrderItem_2', '製造指図の明細']], ops=['ConvertPlannedOrder（計画手配から作る）・ReleaseOrder（リリース）'], cds=['I_MANUFACTURINGORDER', 'I_MANUFACTURINGORDERITEM'], src=['h34_prodord']),
+}
+
+# 業務の対象ごとのつながりの地図。名前は、この画面の厳選・索引・コードの一覧にあるもの
+M = dict
+MAP35 = [
+ M(id='pr', t='購買依頼', cards=['pr'], nx=['po'], tbl=['EBAN'], cds=['I_PURCHASEREQUISITIONITEMAPI01'], rap=['I_PURCHASEREQUISITIONTP'], api=['API_PURCHASEREQ_PROCESS_SRV'], bapi=['BAPI_PR_CREATE', 'BAPI_PR_CHANGE'], badi=['MM_PUR_S4_PR_CHECK', 'MM_PUR_S4_PR_MODIFY_ITEM'], idoc=[], au=['M_BANF_BSA', 'M_BANF_WRK', 'M_BANF_EKO', 'M_BANF_EKG'], tc=['ME51N', 'ME52N', 'ME53N', 'F1048A'],
+   how=[['購買発注の明細の PurchaseRequisition・PurchaseRequisitionItem（EKPO の BANFN・BNFPO）で、購買依頼とつながる。', 'k1']], src=['h35_poapi', 'h31_cr']),
+ M(id='po', t='購買発注', cards=['po'], nx=['gr', 'iv'], tbl=['EKKO', 'EKPO', 'EKET', 'EKKN', 'EKBE', 'EKPA'], cds=['I_PURCHASEORDERAPI01', 'I_PURCHASEORDERITEMAPI01', 'I_PURORDSCHEDULELINEAPI01', 'I_PURORDACCOUNTASSIGNMENTAPI01', 'I_PURCHASEORDERPARTNERAPI01', 'I_PURCHASEORDERHISTORYAPI01'], rap=['I_PURCHASEORDERTP_2'], api=['API_PURCHASEORDER_2', 'API_PURCHASEORDER_PROCESS_SRV'], bapi=['BAPI_PO_CREATE1', 'BAPI_PO_CHANGE', 'BAPI_PO_GETDETAIL1', 'BAPI_PO_RELEASE'], badi=['MM_PUR_S4_PO_MODIFY_HEADER', 'MM_PUR_S4_PO_MODIFY_ITEM', 'BD_MMPUR_FINAL_CHECK_PO', 'ME_PROCESS_PO_CUST'], idoc=[['ORDERS', '購買'], ['ORDRSP', '購買']], au=['M_BEST_BSA', 'M_BEST_EKO', 'M_BEST_EKG', 'M_BEST_WRK'], tc=['ME21N', 'ME22N', 'ME23N', 'F0842A'],
+   how=[['テーブルと CDS ビューは、EKKO＝I_PurchaseOrderAPI01、EKPO＝I_PurchaseOrderItemAPI01、EKET＝日程行、EKPA＝取引先、EKBE＝履歴。', 'k1'], ['入庫と請求書照合の履歴は、I_PurchaseOrderHistoryAPI01（EKBE）で見る。', 'k1']], src=['h35_poapi', 'h35_pohist']),
+ M(id='gr', t='入出庫と在庫', cards=['gr', 'matdoc'], nx=['iv'], tbl=['MATDOC', 'MKPF', 'MSEG'], cds=['I_MATERIALDOCUMENTHEADER_2', 'I_MATERIALDOCUMENTITEM_2', 'I_MATERIALSTOCK_2', 'I_STOCKQUANTITYCURRENTVALUE_2'], rap=['I_MATERIALDOCUMENTTP'], api=['API_MATERIAL_DOCUMENT_SRV', 'API_MATERIAL_STOCK_SRV'], bapi=['BAPI_GOODSMVT_CREATE', 'BAPI_GOODSMVT_CANCEL'], badi=['BADI_MMIM_CHECK_MATDOC_ITEM', 'MB_MIGO_BADI'], idoc=[], au=['M_MSEG_BWA', 'M_MSEG_WWA', 'M_MSEG_LGO'], tc=['MIGO', 'MMBE', 'F0843', 'F1062', 'F1061', 'F1077', 'F1076'],
+   how=[['入出庫伝票は MATDOC に入る。MKPF と MATDOC の後継はヘッダの I_MaterialDocumentHeader_2、MSEG の後継は明細の I_MaterialDocumentItem_2。', 'k1'], ['在庫の数量は I_MaterialStock_2（入出庫伝票から集計）で見る。', 'k1']], src=['h31_cr', 'h35_mdi', 'h35_stk']),
+ M(id='iv', t='仕入先の請求書（請求書照合）', cards=['iv'], nx=['acdoc'], tbl=['RBKP', 'RSEG'], cds=['I_SUPPLIERINVOICEAPI01', 'I_SUPLRINVCITEMPURORDREFAPI01'], rap=[], api=['API_SUPPLIERINVOICE_PROCESS_SRV'], bapi=['BAPI_INCOMINGINVOICE_CREATE1', 'BAPI_INCOMINGINVOICE_PARK', 'BAPI_INCOMINGINVOICE_CANCEL'], badi=['MRM_CHECK_INVOICE_CLOUD', 'MRM_WORKFLOW_AGENTS', 'LOG_EDI_MM_INVOICE_CE_MAP'], idoc=[['INVOIC', '購買']], au=[], tc=['MIRO', 'F0859', 'F1060A'],
+   how=[['RBKP の後継は I_SupplierInvoiceAPI01、RSEG は I_SuplrInvcItemPurOrdRefAPI01。', 'k1'], ['会計伝票とは、I_JournalEntry と結合してつなげる例が資料にある。', 'k1']], src=['h31_cr', 'h35_sinv']),
+ M(id='so', t='受注', cards=['so'], nx=['dlv'], tbl=['VBAK', 'VBAP', 'VBEP', 'VBKD', 'VBFA', 'PRCD_ELEMENTS'], cds=['I_SALESORDER', 'I_SALESORDERITEM', 'I_SALESDOCUMENT', 'I_SALESDOCUMENTITEM', 'I_SALESDOCUMENTSCHEDULELINE', 'I_SDDOCUMENTMULTILEVELPROCFLOW'], rap=['I_SALESORDERTP'], api=['API_SALES_ORDER_SRV', 'API_SALES_ORDER_SIMULATION_SRV'], bapi=['BAPI_SALESORDER_CREATEFROMDAT2', 'BAPI_SALESORDER_CHANGE'], badi=['SD_SLS_CHECK_BEFORE_SAVE', 'SD_SLS_MODIFY_HEAD', 'SD_SLS_MODIFY_ITEM', 'MV45AFZZ'], idoc=[['ORDERS', '販売'], ['ORDRSP', '販売']], au=['V_VBAK_VKO', 'V_VBAK_AAT'], tc=['VA01', 'VA02', 'VA03', 'F1873', 'F3893'],
+   how=[['VBAK・VBAP の後継は、販売伝票の全部をふくむ I_SalesDocument・I_SalesDocumentItem。受注だけなら I_SalesOrder・I_SalesOrderItem。', 'k1'], ['受注・出荷・請求の前後のつながりは VBFA、CDS では I_SDDocumentMultiLevelProcFlow で見る。', 'k1']], src=['h31_cr', 'h35_so', 'h35_soi']),
+ M(id='dlv', t='出荷', cards=['dlv'], nx=['bill'], tbl=['LIKP', 'LIPS'], cds=['I_DELIVERYDOCUMENT', 'I_DELIVERYDOCUMENTITEM'], rap=['I_OUTBOUNDDELIVERYTP'], api=['API_OUTBOUND_DELIVERY_SRV'], bapi=['BAPI_OUTB_DELIVERY_CREATE_SLS', 'BAPI_DELIVERYPROCESSING_EXEC'], badi=['LE_SHP_MODIFY_HEAD', 'LE_SHP_DELIVERY_PROC', 'LE_SHP_GOODSMOVEMENT'], idoc=[['DESADV', '販売']], au=['V_LIKP_VST'], tc=['VL01N', 'VL02N', 'F0867A'],
+   how=[['I_DeliveryDocument は LIKP をもとにした、出荷・入荷・返品の出荷の基本のビュー。明細（LIPS）は I_DeliveryDocumentItem。', 'k1']], src=['h35_dlv', 'h31_cr']),
+ M(id='bill', t='請求', cards=['bill'], nx=['acdoc'], tbl=['VBRK', 'VBRP'], cds=['I_BILLINGDOCUMENT', 'I_BILLINGDOCUMENTITEM', 'I_BILLINGDOCUMENTITEMDEX'], rap=['I_BILLINGDOCUMENTTP'], api=['API_BILLING_DOCUMENT_SRV'], bapi=['BAPI_BILLINGDOC_CREATEMULTIPLE', 'BAPI_BILLINGDOC_CANCEL1'], badi=['SD_BIL_PRINT_STANDARD_HEAD', 'SD_BIL_FLEX_NUMBERING'], idoc=[['INVOIC', '販売']], au=['V_VBRK_FKA', 'V_VBRK_VKO'], tc=['VF01', 'VF03', 'F0798'],
+   how=[['VBRK・VBRP の後継として示されているのは I_BillingDocumentBasic・I_BillingDocumentItemBasic（仮の請求伝票や請求リストもふくむ版）。ふつうの請求伝票は I_BillingDocument・I_BillingDocumentItem。', 'k1'], ['一時の請求伝票を除くため、BillingDocumentIsTemporary が空のものにしぼる。', 'k1']], src=['h31_cr', 'h35_bdi']),
+ M(id='acdoc', t='仕訳（会計伝票）', cards=['acdoc', 'it_acdoca'], nx=[], tbl=['ACDOCA', 'BKPF', 'BSEG'], cds=['I_JOURNALENTRY', 'I_JOURNALENTRYITEM', 'I_GLACCOUNTLINEITEM', 'I_OPERATIONALACCTGDOCITEM'], rap=['I_JOURNALENTRYTP'], api=['API_JOURNALENTRYITEMBASIC_SRV', 'JournalEntryCreateRequestConfirmation_In'], bapi=['BAPI_ACC_DOCUMENT_POST', 'BAPI_ACC_DOCUMENT_CHECK', 'BAPI_ACC_DOCUMENT_REV_POST'], badi=['FIN_ACDOC_SUBSTITUTION', 'FIN_ACDOC_VALIDATION'], idoc=[], au=['F_BKPF_BUK', 'F_BKPF_KOA', 'F_BKPF_BLA', 'F_BKPF_GSB'], tc=['FB03', 'F0718', 'F0717', 'F2217'],
+   how=[['ACDOCA の後継は I_JournalEntryItem と I_GLAccountLineItem、BKPF は I_JournalEntry、BSEG は I_OperationalAcctgDocItem。', 'k1'], ['自社の項目を会計の明細に足すときは、I_JournalEntryItem を使う。', 'k1']], src=['h31_cr', 'h35_jei']),
+ M(id='mat', t='品目マスタ', cards=['mat'], nx=[], tbl=['MARA', 'MARC', 'MARD'], cds=['I_PRODUCT', 'I_PRODUCTDESCRIPTION', 'I_PRODUCTPLANTBASIC', 'I_PRODUCTSTORAGELOCATIONBASIC', 'I_PRODUCTVALUATIONBASIC'], rap=['I_PRODUCTTP_2'], api=['API_PRODUCT_SRV'], bapi=['BAPI_MATERIAL_SAVEDATA', 'BAPI_MATERIAL_GET_DETAIL'], badi=[], idoc=[['MATMAS', 'マスタ']], au=[], tc=['MM01', 'MM02', 'MM03', 'F1602'],
+   how=[['MARA の後継は I_Product のほか、購買・品質・販売・保管の I_Product… のビュー。MARC は I_ProductPlantBasic など、MARD は I_ProductStorageLocationBasic。', 'k1'], ['CDS ビューでは、品目（Material）を Product と呼ぶ。前の項目 Material は、受注の明細・請求の明細・仕訳の明細などのビューで非推奨になった。', 'k1']], src=['h31_cr', 'h35_soi', 'h35_bdi', 'h35_jei']),
+ M(id='bp', t='ビジネスパートナ（得意先・仕入先）', cards=['bp', 'cvi'], nx=[], tbl=['BUT000', 'KNA1', 'KNB1', 'KNVV', 'LFA1', 'LFB1', 'LFM1'], cds=['I_BUSINESSPARTNER', 'I_CUSTOMER', 'I_CUSTOMERCOMPANY', 'I_CUSTOMERSALESAREA', 'I_SUPPLIER', 'I_SUPPLIERCOMPANY', 'I_SUPPLIERPURCHASINGORG'], rap=['I_BUSINESSPARTNERTP_3'], api=['API_BUSINESS_PARTNER'], bapi=['BAPI_BUPA_CREATE_FROM_DATA', 'BAPI_BUPA_CENTRAL_CHANGE'], badi=[], idoc=[['DEBMAS', 'マスタ'], ['CREMAS', 'マスタ']], au=['B_BUPA_RLT', 'B_BUPA_GRP', 'F_KNA1_BUK', 'F_LFA1_BUK', 'V_KNA1_VKO'], tc=['BP', 'F3163', 'F0850A', 'F1053A'],
+   how=[['BUT000 の後継は I_BusinessPartner、KNA1 は I_Customer、LFA1 は I_Supplier。', 'k1']], src=['h31_cr', 'h35_bp']),
+ M(id='prodord', t='製造指図', cards=['prodord'], nx=['gr'], tbl=['AUFK', 'AFKO', 'AFPO', 'AFRU'], cds=['I_MANUFACTURINGORDER', 'I_MANUFACTURINGORDERITEM', 'I_MFGORDERCONFIRMATION', 'I_MFGORDERACTLPLANTGTLDGRCOST'], rap=['I_PRODUCTIONORDERTP', 'I_PRODUCTIONORDCONFIRMATIONTP'], api=['API_PRODUCTION_ORDER_2_SRV', 'API_PROD_ORDER_CONFIRMATION_2_SRV'], bapi=['BAPI_PRODORD_CREATE', 'BAPI_PRODORD_RELEASE', 'BAPI_PRODORDCONF_CREATE_TT'], badi=['BD_MFGORDER_CHECK_BEFORE_SAVE', 'WORKORDER_UPDATE'], idoc=[], au=['C_AFKO_AWK'], tc=['CO01', 'CO11N', 'F0273', 'F0266'],
+   how=[['AFKO の後継は I_ManufacturingOrder、AFPO は I_ManufacturingOrderItem、AFRU は I_MfgOrderConfirmation。AUFK は I_Order。', 'k1']], src=['h31_cr']),
+ M(id='mrp', t='計画手配と MRP', cards=['mrp'], nx=['prodord', 'pr'], tbl=[], cds=['I_PLANNEDORDER', 'I_RESERVATIONDOCUMENTITEM'], rap=['I_PLANNEDORDERTP', 'I_PLNDINDEPRQMTTP', 'I_SUPPLYDEMANDITEMTP'], api=['API_PLANNED_ORDERS'], bapi=[], badi=[], idoc=[], au=[], tc=['MD01N', 'MD04', 'F1339', 'F0247', 'F0251'],
+   how=[['予約（RESB）の後継は I_ReservationDocumentItem。', 'k1']], src=['h31_cr']),
+ M(id='insp', t='検査ロット', cards=['qminsp'], nx=[], tbl=['QALS'], cds=['I_INSPECTIONLOT'], rap=['I_INSPECTIONLOTTP_2'], api=['API_INSPECTIONLOT_SRV'], bapi=['BAPI_INSPLOT_SETUSAGEDECISION'], badi=[], idoc=[], au=[], tc=[],
+   how=[['QALS の後継は I_InspectionLot。', 'k1']], src=['h31_cr']),
+ M(id='pm', t='保全（指図・通知・設備）', cards=['pmorder', 'techobj'], nx=[], tbl=[], cds=['I_MAINTENANCEORDER', 'I_EQUIPMENT', 'I_FUNCTIONALLOCATION'], rap=['I_MAINTENANCEORDERTP', 'I_MAINTENANCENOTIFICATIONTP_3'], api=['API_MAINTENANCEORDER', 'API_MAINTNOTIFICATION', 'API_EQUIPMENT', 'API_FUNCTIONALLOCATION'], bapi=['BAPI_ALM_ORDER_MAINTAIN', 'BAPI_ALM_NOTIF_CREATE'], badi=[], idoc=[], au=[], tc=[],
+   how=[], src=[]),
+]
+FLOWS35 = [['購買から支払まで', ['pr', 'po', 'gr', 'iv', 'acdoc']], ['受注から入金まで', ['so', 'dlv', 'bill', 'acdoc']], ['計画から生産まで', ['mrp', 'prodord', 'gr']], ['マスタ', ['mat', 'bp']], ['品質と保全', ['insp', 'pm']]]
+
+# 手順：さがす・中身を見る・有効にする・実装する・試す
+S = lambda t, d, k, src, codes=(), cards=(): dict(t=t, d=d, k=k, src=list(src), codes=list(codes), cards=list(cards))
+STEP35 = [
+ dict(id='cds', t='CDS ビュー', steps=[
+  S('さがす：View Browser', 'キーユーザーは View Browser のアプリで、CDS ビューを説明・アプリケーションコンポーネント・もとのテーブル・列の名前・注釈・タグでさがす。バリアントの「Released Views for Key Users」「Released Views for Cloud Development」で、リリースされたものにしぼれる。', 'k1', ['h35_vb'], cards=['cds', 'vdm']),
+  S('さがす：注釈と使い方で', '検索に「@注釈:値」と入れると、注釈でさがせる（例：@VDM.VIEWTYPE:#BASIC）。CDS_Modeling_Data_Source のような使い方（supported capability）の値でもさがせる。', 'k1', ['h35_vb', 'h35_supcap']),
+  S('さがす：開発者', 'このツールの索引（SAP の Cloudification Repository）で、リリースの状態と後継を見る。ADT では API State のタブで状態を見る。リリースされた CDS ビューと BAdI は、Business Accelerator Hub の On stack extensibility のタブにもある。', 'k1', ['h31_cr', 'h31_adt', 'k28_find']),
+  S('中身を見る：View Browser のタブ', 'View Definition に列の名前とデータエレメント、Cross Reference にそのビューが使う CDS ビューとテーブル（関連だけのものは検索に出ない）、Annotations に注釈が出る。得意な使い方は、Annotations の supportedCapabilities で見る。', 'k1', ['h35_vb', 'h35_supcap']),
+  S('中身を見る：SAP ヘルプの VDM の資料', 'SAP ヘルプの「Virtual Data Model and CDS Views」に、多くのリリースされた CDS ビューのページがある（ページのないビューもある）。目的・要る権限・キー・大事な項目・非推奨の要素・データの取り出しの種類が書かれている。この画面の CDS ビューの「SAP ヘルプでさがす」からさがせる。', 'k2', ['h35_vdm', 'h35_soi', 'h35_bdi']),
+  S('ほかのアプリから開く', 'View Browser のビューのページは、ランチパッドの URL の後ろに #CDSView-browse?View=<CDS ビューの名前> をつけて開ける。', 'k1', ['h35_vb']),
+  S('データを見る：Show Content', 'View Browser の Show Content で、リリースされた分析クエリと自社の分析クエリのデータを見られる（多次元の分析で表示）。', 'k1', ['h35_vb']),
+  S('使う：自分のビューをのせる', 'SAP の CDS ビューは変えられない。リリースされた I のビュー（Basic・Composite など）の上に、自分の CDS ビュー（消費ビュー）を作る。キーユーザーは Custom CDS Views のアプリで作って公開し、Custom Analytical Queries のアプリで分析のクエリを作る。', 'k1', ['h35_vb', 'h35_supcap', 'h35_dlv'], cards=['cds', 'keyext']),
+  S('権限：アクセス制御（DCL）', '多くの CDS ビューは、アクセス制御（DCL）でデータを守る。権限のないデータは、エラーにならずに外れる。要る権限オブジェクトは、VDM のページの Prerequisites に書かれている（例：I_BillingDocumentItem は V_VBRK_FKA・V_VBRK_VKO）。', 'k1', ['h35_poapi', 'h34_nodata', 'h35_bdi'], cards=['it_acl']),
+  S('広げる：Custom Fields', 'Custom Fields（F1481）のアプリの Data Source Extensions で、SAP のデータソースに項目を足して公開する。I のビューを先に広げて公開し、次に C のビューを広げる。会計の明細に項目を足すときは I_JournalEntryItem。', 'k1', ['h35_dsext', 'h35_cf', 'h35_jei'], cards=['keyext']),
+  S('変わったとき：非推奨の要素', 'ビューの全体のほか、項目や関連だけが非推奨になることがある（例：Material → Product）。非推奨の要素で新しい内容は作れないが、今ある内容は直せる。キーユーザーの拡張のアプリにタスクが出る。SAP は、ふつうは非推奨から1年以上たってから使えなくする。', 'k1', ['h35_soi', 'h35_jei', 'h35_bdi']),
+ ], care=[
+  ['SAP が出す CDS ビューは、状態が Released のものを使う。Not Released と Deprecated は、変わったり消えたりすることがある。', 'k1'],
+  ['自社の CDS ビュー（キーユーザーが作ったもの）は、名前が YY1 で始まる。状態は Draft と Published。', 'k1'],
+ ], src=['h35_vb']),
+ dict(id='odata', t='OData（アプリの裏と API）', steps=[
+  S('さがす：アプリの OData', 'Fiori アプリ参照ライブラリで、アプリの OData サービス（V2 の技術名と版、V4 のサービスグループ）を見る。ライブラリは新しい場所（fal.cloud.sap。SAP のアカウントでサインインする）に移っている。このツールのコードの一覧のアプリにも、OData の名前を載せた。', 'k1', ['f35_lib', 'h35_appimpl', 'h35_matdocov'], cards=['flp', 'odata']),
+  S('さがす：API', 'SAP ヘルプの API の資料で、エンティティ・操作・例の URL を見る。SAP Business Accelerator Hub にも API の一覧がある。', 'k1', ['h34_apiroot', 'd25_hub'], cards=['it_api']),
+  S('有効にする：OData V2', '/IWFND/MAINT_SERVICE で Add Service → バックエンドのシステムエイリアスを入れる → External Service Name に技術名を版の番号なしで入れる → Activate and Maintain Services の画面でシステムエイリアスが正しいか確かめる（ちがえば消して足しなおす）→ サービスを一度呼ぶ。', 'k1', ['h35_actv2', 'h34_fioimpl'], codes=['/IWFND/MAINT_SERVICE'], cards=['odata']),
+  S('有効にする：OData V4', 'OData V4 は、サービスグループを /IWFND/V4_ADMIN で公開して使う。', 'k1', ['h34_v4grp'], codes=['/IWFND/V4_ADMIN']),
+  S('権限：S_SERVICE', 'アプリの OData サービスの権限は、バックエンドのサーバーとフロントエンドのサーバーの両方で、PFCG のロールに入れる。権限オブジェクトは S_SERVICE（SRV_NAME にサービスの名前、SRV_TYPE に種類）。', 'k1', ['h35_odauth', 'h34_srvsv'], codes=['PFCG'], cards=['it_acl']),
+  S('試す：SAP Gateway Client', '/IWFND/GW_CLIENT で、アプリや呼ぶ側のシステムがなくても、サービスを呼んで試せる。サービスの URL に $metadata をつけると、エンティティと項目の一覧（メタデータ）が返る。', 'k2', ['h35_gwerr'], codes=['/IWFND/GW_CLIENT']),
+  S('書きこむ：CSRF トークン', 'POST・PATCH・DELETE の前に、ヘッダに X-CSRF-Token: fetch をつけた GET（か HEAD）でトークンを取る。返ってきた x-csrf-token を、本当の要求のヘッダに入れる。', 'k1', ['h35_csrf', 'h35_csrf2']),
+  S('エラーを見る：ログとトレース', 'Gateway のハブでは /IWFND/ERROR_LOG、バックエンドでは /IWBEP/ERROR_LOG。送ったデータ（ペイロード）は /IWFND/TRACES で記録する。アプリのログは /IWFND/APPS_LOG。', 'k1', ['h35_gwerr', 'h35_gwtrace'], codes=['/IWFND/ERROR_LOG', '/IWBEP/ERROR_LOG', '/IWFND/TRACES']),
+  S('変えたあと：メタデータのキャッシュ', '項目を足したり、画面にかかわる BAdI の実装を有効にしたりしてメタデータが変わったら、/IWBEP/CACHE_CLEANUP と /IWFND/CACHE_CLEANUP でメタデータのキャッシュを消す。', 'k1', ['h35_cache'], codes=['/IWBEP/CACHE_CLEANUP', '/IWFND/CACHE_CLEANUP']),
+  S('アプリを使えるようにする', 'SAP ヘルプの「App Implementation」のページの順に進める：OData サービスの有効化 → SAPUI5 のアプリ（ICF のサービス）の有効化 → ランチパッドのカタログ（launchpad app manager で割り当てる）→ OData サービスの権限。', 'k1', ['h35_appimpl', 'h35_odauth'], cards=['flp']),
+ ], care=[
+  ['OData V2 の標準の API の URL は /sap/opu/odata/sap/サービス名/、V4 は /sap/opu/odata4/sap/… の形。', 'k1'],
+  ['アプリの技術データ（OData の版など）は、リリースで変わる。自分の版をライブラリで確かめる。', 'k2'],
+ ], src=['h34_pov4']),
+ dict(id='badi', t='BAdI', steps=[
+  S('さがす', 'SE18 で BAdI の定義と拡張スポットを見る。業務ごとの BAdI は、SAP ヘルプの App Extensibility のページ、このツールの BAdI の一覧と索引でさがす。リリースされた BAdI は、Business Accelerator Hub の On stack extensibility のタブにもある。', 'k1', ['h35_se19', 'k28_find'], codes=['SE18'], cards=['badi']),
+  S('キーユーザー：Custom Logic', 'キーユーザーは Custom Logic のアプリで、リリースされた BAdI を実装する（例：購買発注の BAdI。資料は Public のもの）。', 'k1', ['h32_pobadi'], cards=['keyext']),
+  S('従来の実装：SE19', 'SE19 → Create Implementation の欄で New BAdI を選び、拡張スポットを入れて Create。拡張の実装と BAdI の実装（実装クラス）を作り、メソッドを書いて有効にする。', 'k2', ['h35_se19', 'a35_getbadi'], codes=['SE19']),
+  S('呼ばれ方：GET BADI と CALL BADI', 'GET BADI は、有効（active）で、拡張のスイッチがオンで、フィルタの条件が合う実装を選ぶ。合うものがなければ「標準の実装」、それもなければ BAdI の fallback の実装クラスを使う。呼ぶのは CALL BADI。', 'k1', ['a35_getbadi']),
+  S('1つだけ使う BAdI', '1つだけ使う（single use）BAdI で実装が0件か2件以上だと、例外 CX_BADI_NOT_IMPLEMENTED か CX_BADI_MULTIPLY_IMPLEMENTED になる。fallback の実装クラスを決めておくのがおすすめ。', 'k1', ['a35_getbadi']),
+  S('画面にかかわる BAdI', 'OData のメタデータが変わる BAdI（項目の属性など）は、実装を有効にしたあと、メタデータのキャッシュを消す。', 'k1', ['h35_cache']),
+ ], care=[
+  ['実装の数は、クラス CL_BADI_QUERY のメソッド NUMBER_OF_IMPLEMENTATIONS で調べられる。', 'k1'],
+ ], src=['a35_getbadi']),
+ dict(id='bapi', t='BAPI', steps=[
+  S('さがす：BAPI Explorer', 'トランザクション BAPI（Tools → Business Framework → BAPI Explorer）で、業務オブジェクトごとに BAPI とパラメータを見る。', 'k1', ['h35_bapiexp', 'h35_bapiexp2'], codes=['BAPI'], cards=['rfc']),
+  S('状態を見る', 'ABAP Cloud で使えるか、Classic API か、後継（RAP BO など）があるかを、このツールの索引で見る。', 'k1', ['h31_cr', 'c31_classic']),
+  S('呼ぶ：RETURN を見る', '多くの BAPI は、エラーを RETURN（の表）に返す。TESTRUN があれば、データベースを変えずに試せる（あるかどうかは BAPI ごとにちがう）。', 'k2', ['h35_bapiret']),
+  S('確定する：BAPI_TRANSACTION_COMMIT', 'BAPI は自分で COMMIT WORK をしない。呼んだ側が、エラーがなければ BAPI_TRANSACTION_COMMIT（続けて使うなら WAIT をつける）、エラーなら BAPI_TRANSACTION_ROLLBACK を呼ぶ。', 'k1', ['h32_bapinocommit', 'c32_commitwait']),
+ ], care=[], src=[]),
+ dict(id='rap', t='RAP BO（EML）', steps=[
+  S('読む・変える：READ と MODIFY', 'READ ENTITIES で読み、MODIFY ENTITIES で作る・変える。変更は RAP BO のトランザクションバッファにたまる。受け渡しは、専用の内部テーブルで行う。', 'k1', ['a35_eml', 'a35_commit'], cards=['rap']),
+  S('保存する：COMMIT ENTITIES', 'COMMIT ENTITIES で保存の流れが始まる。全部か無しで、1件でもおかしければ何も保存しない。sy-subrc は、0 が成功、4 が保存の前の段階の失敗（failed に応答。変更はバッファに残る）、8 が後の段階の失敗（バッファが消える。続けるなら ROLLBACK ENTITIES）。', 'k1', ['a35_commit']),
+  S('書かないところ', '振る舞いの実装（behavior pool）の中と、Fiori アプリ（OData）では、COMMIT ENTITIES を書かない。OData では RAP のエンジンが自動で保存する。', 'k1', ['a35_commit']),
+  S('速さ', 'EML をループの中で使わない。まとめて読み、まとめて変える。', 'k1', ['a35_commit']),
+  S('状態を見る', 'RAP BO（I_…TP）がリリースされているかを、このツールの索引で見る。BAPI の後継として示されていることがある。', 'k1', ['h31_cr']),
+ ], care=[], src=[]),
+]
+
+# 今ある CDS ビューの注意の直し（版で食いちがうもの）
+CARE35 = {
+ 'I_BILLINGDOCUMENTITEM': [['KBA 3579686 では、表関数をふくむので差分の取りこみ（デルタ）に使えず、I_BillingDocumentItemDEX を使うとある。S/4HANA 2025 FPS02 の VDM の資料では、データの取り出しの種類に Full と Delta（change data capture）がある。版で変わるので、自分の版の資料と View Browser で確かめる。', 'k2']],
+}
+CARESRC35 = {'I_BILLINGDOCUMENTITEM': ['k28_billdex', 'h35_bdi']}
+CAREDROP35 = {'I_BILLINGDOCUMENTITEM': '表関数をふくむので'}  # 版で食いちがう前の注意は、上の注意に置きかえる
+
+TROUBLES35 = [
+ dict(id='t_odcsrf', g='開発・拡張', title='OData で POST・PATCH がはじかれる（GET は通る）', msg='', en='', type='動き', who=['dev'],
+  cause=['書きこむ要求の前に CSRF トークンを取っていない。または、取ったトークンをヘッダに入れていない。'],
+  check=['要求のヘッダに x-csrf-token があるか', 'トークンを取った GET（HEAD）と、書きこむ要求が同じセッション（クッキー）か'],
+  fix=['X-CSRF-Token: fetch をつけた GET（HEAD）でトークンを取り、本当の要求のヘッダに入れる。'], k='k2', cards=['odata'], why=[], src=['h35_csrf', 'h35_csrf2']),
+ dict(id='t_odcache', g='開発・拡張', title='項目を足した（BAdI を有効にした）のに、アプリや API の項目が変わらない', msg='', en='', type='動き', who=['dev', 'basis'],
+  cause=['OData サービスのメタデータのキャッシュに、前の形が残っている。'],
+  check=['拡張（項目・BAdI の実装）が有効・公開になっているか', 'メタデータのキャッシュを消したか（バックエンドとハブ）'],
+  fix=['/IWBEP/CACHE_CLEANUP と /IWFND/CACHE_CLEANUP で、メタデータのキャッシュを消す。'], k='k2', cards=['odata', 'keyext'], why=[], src=['h35_cache', 'h35_dsext']),
+ dict(id='t_odalias', g='開発・拡張', title='有効にした OData V2 のサービスが、バックエンドにつながらない', msg='', en='', type='動き', who=['basis'],
+  cause=['/IWFND/MAINT_SERVICE で、サービスのシステムエイリアスがまちがっている。'],
+  check=['Activate and Maintain Services の画面の、そのサービスのシステムエイリアス'],
+  fix=['まちがったエイリアスを消し、正しいエイリアスを足す。そのあと、サービスを一度呼ぶ。'], k='k2', cards=['odata'], why=[], src=['h35_actv2']),
+ dict(id='t_badinoimpl', g='開発・拡張', title='BAdI を呼ぶところで、例外 CX_BADI_NOT_IMPLEMENTED（または CX_BADI_MULTIPLY_IMPLEMENTED）', msg='CX_BADI_NOT_IMPLEMENTED', en='', type='実行時エラー', who=['dev'],
+  cause=['1つだけ使う BAdI なのに、選ばれる実装が0件（または2件以上）。', '実装が有効でない、拡張のスイッチがオフ、フィルタの条件が合わない。'],
+  check=['BAdI の実装が有効か', 'フィルタの値と、実装のフィルタの条件', 'fallback の実装クラスがあるか'],
+  fix=['正しい実装を1つだけ有効にする。実装がない場合に備えて、fallback の実装クラスを決める。'], k='k1', cards=['badi'], why=[], src=['a35_getbadi']),
+ dict(id='t_emlnosave', g='開発・拡張', title='RAP の MODIFY ENTITIES のあと、データが保存されない', msg='', en='', type='動き', who=['dev'],
+  cause=['COMMIT ENTITIES を書いていない（変更はトランザクションバッファにたまるだけ）。', 'COMMIT ENTITIES の sy-subrc が 4 か 8（保存の段階で失敗した）。'],
+  check=['COMMIT ENTITIES のあとの sy-subrc', '応答の failed と reported'],
+  fix=['RAP BO を使う側で COMMIT ENTITIES を書き、sy-subrc と failed を調べる。8 のあとに続けるなら ROLLBACK ENTITIES。'], k='k1', cards=['rap'], why=[], src=['a35_commit']),
+ dict(id='t_billtemp', g='開発・拡張', title='請求の CDS ビューで、見たことのない請求伝票が出る', msg='', en='', type='動き', who=['dev', 'app'],
+  cause=['請求伝票を作るときにできる、一時の請求伝票も出ている。'],
+  check=['ヘッダの BillingDocumentIsTemporary の値'],
+  fix=['WHERE BillingDocumentIsTemporary = \'\'（空）で、一時の請求伝票を除く。'], k='k1', cards=['bill', 'cds'], why=[], src=['h35_bdi']),
+ dict(id='t_cdsdepel', g='開発・拡張', title='自社の CDS ビューで使っている項目が「非推奨」と言われる', msg='', en='', type='動き', who=['dev', 'app'],
+  cause=['SAP が、CDS ビューの項目や関連を非推奨にした（例：Material → Product、MaterialGroup → ProductGroup）。'],
+  check=['VDM の資料にある、後継の項目（successor element）と非推奨にした版', 'キーユーザーの拡張のアプリに出ているタスク'],
+  fix=['後継の項目に切りかえる。非推奨の要素で新しい内容は作れない（今ある内容は直せる）。'], k='k1', cards=['cds', 'vdm'], why=[], src=['h35_soi', 'h35_jei']),
+]
+
+MCQ35 = [
+ dict(id='m35_vbanno', q='View Browser で、注釈（annotation）で CDS ビューをさがすときの書き方は？', a=['@VDM.VIEWTYPE:#BASIC', 'VDM.VIEWTYPE=BASIC', '#VDM:BASIC', 'SELECT * FROM VDM'], exp='検索に「@注釈:値」と入れる。例：@VDM.VIEWTYPE:#BASIC で Basic のビュー。', card='cds', src=['h35_vb']),
+ dict(id='m35_vbxref', q='View Browser で、そのビューが使っている CDS ビューとテーブルを見るタブは？', a=['Cross Reference', 'View Definition', 'Annotations', 'Show Content'], exp='Cross Reference に、使っている CDS ビューとテーブルが出る。View Definition は列とデータエレメント、Annotations は注釈。', card='cds', src=['h35_vb']),
+ dict(id='m35_poekpo', q='I_PurchaseOrderItemAPI01 の、もとのテーブルは？', a=['EKPO', 'EKKO', 'EBAN', 'EKBE'], exp='SAP ヘルプの表では、I_PurchaseOrderAPI01＝EKKO、I_PurchaseOrderItemAPI01＝EKPO。', card='po', src=['h35_poapi']),
+ dict(id='m35_pohist', q='購買発注の明細への入庫と請求書照合の履歴を見る CDS ビューは？', a=['I_PurchaseOrderHistoryAPI01', 'I_PurOrdScheduleLineAPI01', 'I_PurchaseOrderPartnerAPI01', 'I_PurchaseRequisitionItemAPI01'], exp='I_PurchaseOrderHistoryAPI01（EKBE と EKBEH）で、発注明細を参照した取引の履歴を見る。', card='po', src=['h35_poapi', 'h35_pohist']),
+ dict(id='m35_soikey', q='I_SalesOrderItem のキーの項目は？', a=['SalesOrder と SalesOrderItem', 'SalesDocument だけ', 'SalesOrder と Plant', 'SoldToParty と Material'], exp='資料では、キーは SalesOrder と SalesOrderItem。', card='so', src=['h35_soi']),
+ dict(id='m35_matprod', q='多くの CDS ビューで非推奨になった項目 Material の、後継の項目は？', a=['Product', 'ProductGroup', 'MaterialNumber', 'Article'], exp='S/4HANA 2021 で Material → Product、MaterialGroup → ProductGroup の後継が示された。', card='cds', src=['h35_soi', 'h35_bdi']),
+ dict(id='m35_billtemp', q='請求の CDS ビューで、一時の請求伝票を除く条件は？', a=['BillingDocumentIsTemporary が空', 'BillingDocumentIsCancelled が X', 'SDDocumentCategory が M', 'NetAmount が 0 より大きい'], exp='請求の CDS ビューには、作るときにできる一時の請求伝票も出る。BillingDocumentIsTemporary = \'\' でしぼる。', card='bill', src=['h35_bdi']),
+ dict(id='m35_jecf', q='Custom Fields で会計の明細（ACDOCA）に項目を足すときに使う CDS ビューは？', a=['I_JournalEntryItem', 'I_JournalEntry', 'I_OperationalAcctgDocItem', 'I_GLAcctBalanceCube'], exp='資料では、Custom Fields と Custom Logic で会計の明細の項目を広げるときは I_JournalEntryItem を使う。', card='it_acdoca', src=['h35_jei']),
+ dict(id='m35_v2name', q='/IWFND/MAINT_SERVICE で OData V2 のサービスを足すとき、External Service Name に入れるのは？', a=['サービスの技術名（版の番号なし）', 'サービスの技術名と版の番号', 'Fiori アプリの ID', 'ICF のパス'], exp='Add Service でシステムエイリアスを入れ、External Service Name には技術名を版の番号なしで入れる。', card='odata', src=['h35_actv2']),
+ dict(id='m35_odauth', q='Fiori アプリの OData サービスの権限は、どこのロールに入れる？', a=['バックエンドとフロントエンドの両方の PFCG ロール', 'バックエンドの PFCG ロールだけ', 'フロントエンドの PFCG ロールだけ', 'ロールには入れない（ユーザーに直接）'], exp='App Implementation の資料では、バックエンドでもフロントエンドでも、OData サービスの権限をロールに入れる。', card='odata', src=['h35_odauth']),
+ dict(id='m35_csrf', q='OData の API で POST の前に要るものは？', a=['X-CSRF-Token: fetch で取ったトークン', 'ユーザーのパスワードをヘッダに書く', 'サービスの版の番号を消す', '$metadata の XML を送る'], exp='GET（HEAD）に X-CSRF-Token: fetch をつけてトークンを取り、POST のヘッダに入れる。', card='odata', src=['h35_csrf', 'h35_csrf2']),
+ dict(id='m35_errlog', q='Gateway のハブで、OData のエラーログを見るトランザクションは？', a=['/IWFND/ERROR_LOG', '/IWFND/GW_CLIENT', '/IWFND/MAINT_SERVICE', '/IWFND/CACHE_CLEANUP'], exp='ハブは /IWFND/ERROR_LOG、バックエンドは /IWBEP/ERROR_LOG。/IWFND/GW_CLIENT はサービスを試すクライアント。', card='odata', src=['h35_gwerr']),
+ dict(id='m35_cache', q='画面にかかわる BAdI の実装を有効にしたあと、資料がすすめていることは？', a=['メタデータのキャッシュを消す', 'ユーザーのパスワードを変える', 'サービスを消して作りなおす', 'ジョブを止める'], exp='メタデータが変わるので、/IWBEP/CACHE_CLEANUP と /IWFND/CACHE_CLEANUP でキャッシュを消す。', card='badi', src=['h35_cache']),
+ dict(id='m35_fallback', q='GET BADI で、フィルタに合う実装がないときに使われるのは？', a=['標準の実装、それもなければ fallback の実装クラス', 'いちばん新しい実装', '例外になり、何も使われない（いつも）', 'すべての実装'], exp='合う実装がなければ、標準の実装（standard implementation）、それもなければ BAdI の fallback の実装クラス。', card='badi', src=['a35_getbadi']),
+ dict(id='m35_commit', q='RAP の MODIFY ENTITIES の変更を保存するために、使う側が書くのは？', a=['COMMIT ENTITIES', 'BAPI_TRANSACTION_COMMIT', 'SET LOCKS', 'READ ENTITIES'], exp='変更はトランザクションバッファにたまり、COMMIT ENTITIES で保存の流れが始まる。', card='rap', src=['a35_commit']),
+ dict(id='m35_commit8', q='COMMIT ENTITIES の sy-subrc が 8 だった。正しいのは？', a=['保存の後の段階で失敗し、バッファは消えた。続けるなら ROLLBACK ENTITIES', '保存は成功した', '保存の前の段階で失敗し、変更はバッファに残っている', 'ロックが取れなかっただけで、あとで自動で保存される'], exp='8 は、save などの後の段階の失敗。バッファが消え、内部で ROLLBACK WORK。続けるなら ROLLBACK ENTITIES が要る。', card='rap', src=['a35_commit']),
+ dict(id='m35_bapiexp', q='BAPI Explorer を開くトランザクションは？', a=['BAPI', 'SE18', 'SE19', '/IWFND/MAINT_SERVICE'], exp='トランザクション BAPI（Tools → Business Framework → BAPI Explorer）で、BAPI とパラメータを見る。', card='rfc', src=['h35_bapiexp']),
+ dict(id='m35_lib', q='Fiori アプリの裏の OData サービスの名前を、公式に調べられる場所は？', a=['SAP Fiori アプリ参照ライブラリ', 'SAP Community の質問', 'SE16N のテーブル', 'アプリの画面のタイトル'], exp='アプリごとの技術データ（OData サービス・コンポーネントなど）は、Fiori アプリ参照ライブラリで見る。', card='flp', src=['f35_lib', 'h35_appimpl']),
+]
+
+# Fiori アプリ参照ライブラリのデータで直すアプリの名前（S/4HANA Cloud Private Edition 2025）
+APPNAME35 = {'F1048A': 'Process Purchase Requisitions (Version 2)', 'F0842A': 'Manage Purchase Orders (Version 2)', 'F1061': 'Transfer Stock - In Plant', 'F0859': 'Manage Supplier Invoices', 'F1060A': 'Supplier Invoices List (Version 2)', 'F0701A': 'Display Supplier Balances (Version 2)', 'F2217': 'Display Line Items in General Ledger', 'F1602': 'Manage Product Master'}
+APPJP35 = {'F0859': '仕入先の請求書を入力・管理する（発注を参照）'}
