@@ -1865,7 +1865,7 @@ function viewEng() {
 function viewCalc() {
   const gs = [...new Set(D.calc.map(x => x.g))], cg = gs.includes(V.cg2) ? V.cg2 : 'all';
   const l = D.calc.filter(x => cg === 'all' || x.g === cg);
-  let h = `<p class="lead">在庫・原価・会計・業務の数字・給与の計算と仕訳の練習です。まず自分で考えてから「解き方と答え」を開いてください。数字は架空の例で、SAP の動きは出典にもとづきます。</p>
+  let h = `<p class="lead">在庫・原価・会計・税務・資金と為替・業務の数字・給与の計算と仕訳の練習です。まず自分で考えてから「解き方と答え」を開いてください。数字は架空の例で、SAP の動きは出典にもとづきます。</p>
   <div class="btns"><button class="btn pri" data-quiz="calc:all">4択でとく（全${D.calc.length}問・1回10問）</button></div>${fgChips(gs, cg, 'cg2')}`;
   h += l.map(x => `<details class="cfg cax" id="ca-${x.id}"><summary><b>${esc(x.t)}</b><span class="ct">${esc(x.g)}</span></summary>
     <dl class="cag">${x.given.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><p class="caq"><b>問い：</b>${esc(x.q)}</p>
@@ -2072,7 +2072,7 @@ function searchSecs(q) {
     .concat(STD.jobs.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => has(q, [x.t, x.app, x.tmpl, x.what, 'ジョブ'])).map(([x, k]) => stdItem('jb', k, x.t, '定期のジョブ・' + x.app)));
   R.best = R.best.concat(STD.scope.flatMap(g => g.items).filter(x => norm(x.id) === q).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en)), STD.api.filter(x => norm(x.id) === q).map(x => stdItem('ap', x.id, x.id, '標準の API・' + x.obj)), STD.cdsv.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => x.v.split('・').some(v => norm(v) === q)).map(([x, k]) => stdItem('cv', k, x.v, 'CDS ビュー')), STD.badis.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => x.b.split('・').some(v => norm(v.split('（')[0]) === q)).map(([x, k]) => stdItem('bd', k, x.b, STD.badiKind[x.kind])), STD.auth.flatMap(g => g.items).filter(x => norm(x.obj) === q).map(x => stdItem('au', x.obj, x.obj + '：' + x.name, '権限オブジェクト')));
   R.biz = D.biz.flatMap(g => g.items.map(x => [g, x])).filter(([g, x]) => has(q, [x.t, x.f || '', x.what, x.sap, x.care.map(r => r[0]).join(' '), g.g])).map(([g, x]) => `<button class="li" data-bizgo="${g.id}:${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">業務知識・${esc(g.g)}</span></div></button>`);
-  R.prac = D.calc.filter(x => has(q, [x.t, x.q, x.g, x.steps.join(' '), x.ans, x.sap])).map(x => `<button class="li" data-cago="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">計算と仕訳・${esc(x.g)}</span></div></button>`)
+  R.prac = D.calc.filter(x => has(q, [x.t, x.q, x.g, x.given.flat().join(' '), x.steps.join(' '), x.ans, x.sap])).map(x => `<button class="li" data-cago="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">計算と仕訳・${esc(x.g)}</span></div></button>`)
     .concat(D.docs.list.filter(x => has(q, [x.t, x.use, x.f.flat().join(' ')])).map(x => `<button class="li" data-dcgo="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">書き方の例</span></div></button>`))
     .concat(D.eng.groups.flatMap(g => g.items.map(r => [g, r])).filter(([g, r]) => has(q, r)).map(([g, r]) => `<button class="li" data-go="field|fv=eng"><div class="n"><b>${hlT(r[0])}</b></div><p>${esc(r[1])}</p><div class="meta"><span class="ct">英語の表現・${esc(g.g)}</span></div></button>`));
   R.guide = FD.guide.filter(g => has(q, [g.t, g.lead, g.sec.map(sc0 => sc0[0] + ' ' + sc0[2].join(' ')).join(' '), g.steps.join(' '), g.ck.join(' '), g.tbl ? g.tbl.flat().join(' ') : ''])).map(g => `<button class="li" data-go="field|fv=guide|gc=${g.id}"><div class="n"><b>${hlT(g.t)}</b></div><div class="meta"><span class="ct">実務の手引き・${esc(g.g)}</span></div></button>`);
@@ -2335,7 +2335,7 @@ function viewQuiz() {
     ${m('word', '語', 'ことば', `「ひとことで」から用語を当てる（${cnt('word')}問）`)}
     ${m('why', '何', 'なぜ？', `「なぜそうするか」を考える（${cnt('why')}問）`)}
     ${m('case', '場', 'ケース', `現場の場面で、順に考える（${D.cases.length}件・${cnt('case')}問）`)}
-    ${m('calc:all', '算', '計算と仕訳', `在庫・原価・会計・給与の計算（${D.calc.length}問）`)}
+    ${m('calc:all', '算', '計算と仕訳', `在庫・原価・会計・税務・資金・給与の計算（${D.calc.length}問）`)}
     ${due ? m('due', '復', '復習の問題', `今日の復習 ${due}問`) : ''}</div>
     <h3>ケースをえらぶ</h3><div class="qcases">${D.cases.map(c => `<button data-quiz="case:${c.id}">${caseDone(c) ? '✓ ' : ''}${esc(c.title)}</button>`).join('')}</div>
     <h3>分野をえらぶ</h3><div class="cats">${D.cats.map(([k, n]) => `<button data-quiz="cat:${k}">${esc(n)}</button>`).join('')}</div></div>`;
