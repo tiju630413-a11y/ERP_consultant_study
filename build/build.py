@@ -127,14 +127,17 @@ from sources30 import S30
 from sources31 import S31, DEVSRC, DEVREF
 from sources32 import S32
 from dev32 import DEVNOTE, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD
+from sources33 import S33
+from dev33 import DEVNOTE33, DEVHOW, DEVI, DEVA, TG33, TROUBLES33, MCQ33, NT33, NTSRC33, NREF33, TGROUPS33
 from eng27 import ENG, WORDS, ENGNOTE
 MCQ27 = [dict(id='m27_' + x_['id'], q=x_['mcq']['q'], a=x_['mcq']['a'], exp=x_['mcq']['exp'], card=x_['cards'][0], src=x_['src']) for x_ in CALC]
 assert not set(NT2) & set(NT) and not set(NREF2) & set(NREF)
 NT.update(NT2); NTSRC.update(NTSRC2); NREF.update(NREF2)
+assert not set(NT33) & set(NT); NT.update(NT33); NTSRC.update(NTSRC33); NREF.update(NREF33); TGROUPS = TGROUPS + TGROUPS33
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -144,11 +147,11 @@ XISSUES = XISSUES + XISSUES14 + XISSUES15 + XISSUES16; XG = XG + XG14 + XG15 + X
 RACI = RACI + RACI14 + RACI15 + RACI16; RACI_SRC = RACI_SRC + RACI14_SRC + RACI15_SRC + RACI16_SRC
 for _h in HEAR: _h['qs'] = _h['qs'] + HEAR14_ADD.get(_h['id'], []); _h['src'] = _h['src'] + [x for x in HEAR14_SRC.get(_h['id'], []) if x not in _h['src']]
 HEAR = HEAR + HEAR14 + HEAR17; HG = HG + HG14 + HG17
-TG = TG + TG9 + TG10 + TG11
+TG = TG + TG9 + TG10 + TG11 + TG33
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
-TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11
+TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33
 CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14
 GROUPS = GROUPS + GROUPS6
 import re
@@ -243,7 +246,7 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
 WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21 + WHY22
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
@@ -750,8 +753,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, APIS, MIGO, AUTH, SOD, STDSRC, SIMPL, CDSV, BADIS, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) if '"' + k + '"' not in used]
+used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, DEVHOW, DEVI, DEVA, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, APIS, MIGO, AUTH, SOD, STDSRC, SIMPL, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -802,7 +805,7 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
             ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, ron=RON, rok=RO_KEYS, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
-            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, tgroups=TGROUPS, note=NTNOTE, src=NTSRC), co=dict(list=CO, note=CONOTE, way=WAY, cmp=CMP), ext=dict(groups=EXT, base=EXTBASE, note=EXTNOTE), std=dict(scope=SCOPE, scopeNote=SCOPENOTE, api=APIS, apiNote=APINOTE, mig=MIGO, migNote=MIGNOTE, auth=AUTH, authNote=AUTHNOTE, sod=SOD, sodTerm=SODTERM, sodNote=SODNOTE, src=STDSRC, simpl=SIMPL, simplNote=SIMPLNOTE, cdsv=CDSV, cdsNote=CDSNOTE, badis=BADIS, badiNote=BADINOTE, badiKind=BADIKIND, jobs=JOBS, jobNote=JOBNOTE, src28=STDSRC28), biz=BIZ, calc=CALC, docs=dict(list=DOCS, note=DOCNOTE), eng=dict(groups=ENG, words=WORDS, note=ENGNOTE), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
+            start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, tgroups=TGROUPS, note=NTNOTE, src=NTSRC), co=dict(list=CO, note=CONOTE, way=WAY, cmp=CMP), ext=dict(groups=EXT, base=EXTBASE, note=EXTNOTE), std=dict(scope=SCOPE, scopeNote=SCOPENOTE, api=APIS, apiNote=APINOTE, mig=MIGO, migNote=MIGNOTE, auth=AUTH, authNote=AUTHNOTE, sod=SOD, sodTerm=SODTERM, sodNote=SODNOTE, src=STDSRC, simpl=SIMPL, simplNote=SIMPLNOTE, jobs=JOBS, jobNote=JOBNOTE, src28=STDSRC28), biz=BIZ, calc=CALC, docs=dict(list=DOCS, note=DOCNOTE), eng=dict(groups=ENG, words=WORDS, note=ENGNOTE), src=S, groups=GROUPS, checked=CHECKED, ver=ver)
 err_ = [('devsrc', k) for k in DEVSRC if k not in S] + [('devref', k) for k in DEVREF if k not in {c['id'] for c in CARDS}]
 if err_: print('ERRORS', err_); sys.exit(1)
 data['devsrc'] = DEVSRC; data['devref'] = DEVREF
@@ -846,9 +849,22 @@ for _sk, _L, _ty in _SEC:
             _its.append(_y)
         _gs.append(dict(g=_g['g'], items=_its))
     _out[_sk] = _gs
-if set(DEVNOTE) != {k for k, _, _ in _SEC}: _err.append(('devnote',))
+if set(DEVNOTE) != {k for k, _, _ in _SEC} or set(DEVNOTE33) != {'how', 'idoc', 'atc'}: _err.append(('devnote',))
+for _st in DEVHOW['steps']:
+    if _st['lv'] not in ('', 'A', 'B', 'C', 'D') or _st['k'] not in KSET or not (_st['t'] and _st['d']): _err.append(('devhow', _st['t']))
+    _err += [('devhowcard', _st['t'], c) for c in _st['cards'] if c not in _ids] + [('devhowsrc', _st['t'], c) for c in _st['src'] if c not in S]
+for _r in DEVHOW['rows']:
+    if not (_r['n'] and (_r['ku'] or _r['dev'] or _r['cl'] or _r['sb']) and _r['src']): _err.append(('devhowrow', _r['n']))
+    _err += [('devhowsrc', _r['n'], c) for c in _r['src'] if c not in S]
+_err += [('devhowk', r_[0][:20]) for r_ in DEVHOW['care'] if r_[1] not in KSET] + [('devhowsrc', c) for c in DEVHOW['src'] if c not in S]
+for _sk, _L in (('idoc', DEVI), ('atc', DEVA)):
+    for _g in _L:
+        for _x in _g['items']:
+            if not (_x['n'] and _x['t'] and _x['what'] and _x['src'] and _x['cards']): _err.append(('devx', _sk, _x['n']))
+            _err += [('devxcard', _x['n'], c) for c in _x['cards'] if c not in _ids] + [('devxsrc', _x['n'], c) for c in _x['src'] if c not in S] + [('devxk', _x['n'], r_[1]) for r_ in _x['care'] if r_[1] not in KSET]
+    _out[_sk] = _L
 if _err: print('ERRORS', _err); sys.exit(1)
-data['devc'] = _out; data['devnote'] = DEVNOTE
+data['devc'] = _out; data['devnote'] = dict(DEVNOTE, **DEVNOTE33); data['devhow'] = DEVHOW
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
