@@ -125,6 +125,8 @@ from docs30 import DOCS30, DOCORDER
 DOCS = sorted(DOCS + DOCS30, key=lambda x_: DOCORDER.index(x_['id']))
 from sources30 import S30
 from sources31 import S31, DEVSRC, DEVREF
+from sources32 import S32
+from dev32 import DEVNOTE, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD
 from eng27 import ENG, WORDS, ENGNOTE
 MCQ27 = [dict(id='m27_' + x_['id'], q=x_['mcq']['q'], a=x_['mcq']['a'], exp=x_['mcq']['exp'], card=x_['cards'][0], src=x_['src']) for x_ in CALC]
 assert not set(NT2) & set(NT) and not set(NREF2) & set(NREF)
@@ -132,7 +134,7 @@ NT.update(NT2); NTSRC.update(NTSRC2); NREF.update(NREF2)
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -748,8 +750,8 @@ for mk in ('m', 'y'):
         for r in CLOSE['rows']:
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
-used = json.dumps([DEVSRC, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, APIS, MIGO, AUTH, SOD, STDSRC, SIMPL, CDSV, BADIS, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) if '"' + k + '"' not in used]
+used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, APIS, MIGO, AUTH, SOD, STDSRC, SIMPL, CDSV, BADIS, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -804,6 +806,49 @@ data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDE
 err_ = [('devsrc', k) for k in DEVSRC if k not in S] + [('devref', k) for k in DEVREF if k not in {c['id'] for c in CARDS}]
 if err_: print('ERRORS', err_); sys.exit(1)
 data['devsrc'] = DEVSRC; data['devref'] = DEVREF
+# 開発の厳選に、索引（Cloudification Repository）から状態・レベル・後継・前の API を入れる
+_dx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'devidx.json'), encoding='utf-8'))
+_o, _T, _C = _dx['o'], _dx['t'], _dx['c']
+_by = {}
+for _i, _r in enumerate(_o): _by.setdefault((_T[_r[1]], _r[0]), _i)
+_lv = lambda st: 'A' if 'r' in st else 'B' if ('d' in st or 'b' in st) else 'D' if 'x' in st else 'C'
+_kd = lambda r: 'BAPI' if _T[r[1]] == 'FUNC' and r[0].startswith('BAPI_') else _T[r[1]]
+_pred = {}
+for _i, _r in enumerate(_o):
+    for _s in (_r[4] if len(_r) > 4 else []):
+        if isinstance(_s, int): _pred.setdefault(_s, []).append(_i)
+_ids = {c['id'] for c in CARDS}
+_SEC = [('tbl', DEVT, ['TABL']), ('cds', DEVC, ['CDS_STOB']), ('rap', DEVR, ['BDEF']), ('bapi', DEVB, ['FUNC']), ('fm', DEVF, ['FUNC']), ('cls', DEVL, ['CLAS', 'INTF']), ('badi', DEVD, ['BADI_DEF'])]
+_err, _out, _seen = [], {}, set()
+for _sk, _L, _ty in _SEC:
+    _gs = []
+    for _g in _L:
+        _its = []
+        for _x in _g['items']:
+            _ix = next((_by[(t_, _x['n'])] for t_ in _ty if (t_, _x['n']) in _by), None)
+            if (_sk, _x['n']) in _seen: _err.append(('devdup', _sk, _x['n']))
+            _seen.add((_sk, _x['n']))
+            if _x.get('miss'):
+                if _ix is not None: _err.append(('devmiss_but_found', _x['n']))
+                _y = dict(n=_x['n'], k=_x.get('t', _ty[0]), miss=True, s='', lv='', su=[], pred=[], cn='', lb=0, f=-1, c='', fg='')
+            else:
+                if _ix is None: _err.append(('devnotfound', _sk, _x['n'])); continue
+                _r = _o[_ix]
+                _su = [[_o[q][0], _lv(_o[q][3]), _kd(_o[q])] if isinstance(q, int) else [q[0], '', q[1]] for q in (_r[4] if len(_r) > 4 else [])]
+                _pr = sorted(_pred.get(_ix, []), key=lambda q: (0 if _T[_o[q][1]] == 'TABL' else 1 if _o[q][0].startswith('BAPI_') else 2, _o[q][0]))
+                _f = _r[7] if len(_r) > 7 else (0 if any(c in _r[3] for c in 'rdns') else -1)
+                _y = dict(n=_x['n'], k=_kd(_r), s=_r[3], lv=_lv(_r[3]), su=_su, pred=[[_o[q][0], _lv(_o[q][3]), _kd(_o[q])] for q in _pr[:12]], cn=_r[5] if len(_r) > 5 else '', lb=_r[6] if len(_r) > 6 else 0, f=_f, c=_C[_r[2]], fg=_r[8] if len(_r) > 8 else '')
+            for k_ in ('jp', 'what', 'care', 'cards', 'src'):
+                if k_ in _x: _y[k_] = _x[k_]
+            if _sk == 'tbl' and not _x.get('jp'): _err.append(('devjp', _x['n']))
+            if _sk != 'tbl' and not _x.get('what'): _err.append(('devwhat', _x['n']))
+            _err += [('devcard', _x['n'], c) for c in _x.get('cards', []) if c not in _ids] + [('devsrc', _x['n'], c) for c in _x.get('src', []) if c not in S] + [('devk', _x['n'], r_[1]) for r_ in _x.get('care', []) if r_[1] not in KSET]
+            _its.append(_y)
+        _gs.append(dict(g=_g['g'], items=_its))
+    _out[_sk] = _gs
+if set(DEVNOTE) != {k for k, _, _ in _SEC}: _err.append(('devnote',))
+if _err: print('ERRORS', _err); sys.exit(1)
+data['devc'] = _out; data['devnote'] = DEVNOTE
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
