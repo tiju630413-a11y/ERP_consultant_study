@@ -1,5 +1,5 @@
 // ERPコンサルタント学習ツール：一度ひらいたページをこのブラウザに残し、電波がなくても開けるようにする
-const V = 'erp-202612271248';
+const V = 'erp-202612271328';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -18,5 +18,6 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r)));
+  // 開発オブジェクトの索引などは、はじめて読んだときに残す
+  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok && u.pathname.includes('/api/')) { const c = res.clone(); caches.open(V).then(ca => ca.put(r, c)); } return res; })));
 });

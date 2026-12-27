@@ -18,5 +18,6 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r)));
+  // 開発オブジェクトの索引などは、はじめて読んだときに残す
+  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok && u.pathname.includes('/api/')) { const c = res.clone(); caches.open(V).then(ca => ca.put(r, c)); } return res; })));
 });

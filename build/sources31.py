@@ -1,0 +1,13 @@
+# 第30段：開発オブジェクトの索引の出典（2026-12-27 に確かめた）
+S31 = {
+  'h31_cr': ('help', 'SAP「SAP Cloud ERP - Released & Classic API list for ATC Cloud Readiness/Clean Core Check（Cloudification Repository）」（GitHub。リリース済みの API と、リリースしないオブジェクトの後継を JSON にまとめたもの。ATC のチェックの中身に使う。Private とオンプレミスは、名前に PCE が入った版のファイルを使う。Apache License 2.0）', 'https://github.com/SAP/abap-atc-cr-cv-s4hc', ''),
+  'h31_crv': ('help', 'Cloudification Repository のビューアのソース（状態ごとのレベル：Released＝A、Classic API・Deprecated＝B、Not To Be Released・Internal API＝C、No API・No Classic API＝D）', 'https://github.com/SAP/abap-atc-cr-cv-s4hc/blob/main/viewer/src/providers/DataProvider.tsx', ''),
+  'h31_adt': ('help', 'SAP ヘルプ「Releasing Development Objects」（ABAP Development Tools の API State のタブで状態を見る。Not to Be Released, Stable は、リリースしないが安定させておく必要があるときの状態）', 'https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/setting-api-release-state', ''),
+  'h31_abdoc': ('help', 'ABAP キーワードドキュメント「Consistency Checks for Released APIs」（Deprecated にするオブジェクトには、少なくとも1つの後継が要る）', 'https://help.sap.com/doc/abapdocu_816_index_htm/8.16/en-US/ABENRESTRICTED_APIS_ATC_CONSI.html', ''),
+  'c31_atc': ('com', 'SAP Community（SAP の記事）「ABAP test cockpit (ATC) recommendations for governance of clean core ABAP development」（Classic API の一覧は objectClassifications_SAP.json。transactional-consistent の Classic API は、RAP のアプリケーションの中で使える。SAP Note 3578329）', 'https://community.sap.com/t5/technology-blog-posts-by-sap/abap-test-cockpit-atc-recommendations-for-governance-of-clean-core-abap/ba-p/14186130', ''),
+  'c31_crvb': ('com', 'SAP Community（SAP の記事）「New Cloudification Repository Viewer for Clean Core Governance and Development」（Classic API は従来の ABAP の開発だけで使え、ABAP Cloud では使えない（レベル B）。transactional-consistent のラベルは、RAP のアプリケーションで使えるもの）', 'https://community.sap.com/t5/technology-blog-posts-by-sap/new-cloudification-repository-viewer-for-clean-core-governance-and/ba-p/14236110', ''),
+  'c31_classic': ('com', 'SAP Community（SAP の記事）「Classic APIs for ABAP Cloud Developments in SAP Cloud ERP Private」（足りないリリース済みの API は、transactional-consistent の Classic API を包むラッパーを作り、ABAP Cloud 向けにリリースして補う）', 'https://community.sap.com/t5/technology-blog-posts-by-sap/classic-apis-for-abap-cloud-developments-in-sap-cloud-erp-private/ba-p/13620329', ''),
+}
+DEVSRC = ['h31_cr', 'h31_crv', 'h31_adt', 'h31_abdoc', 'c31_atc', 'c31_crvb', 'c31_classic', 'x13_ccl']
+# カードから索引へ（種類の絞りこみ）
+DEVREF = {'cds': ['CDS_STOB', 'CDS ビュー'], 'badi': ['BADI_DEF', 'BAdI'], 'rfc': ['BAPI', 'BAPI'], 'rap': ['BDEF', 'RAP BO'], 'odata': ['IWSV', 'OData サービス'], 'ddic': ['TABL', 'テーブル・構造'], 'ccl': ['all', 'すべて'], 'keyext': ['all', 'すべて'], 'ext': ['all', 'すべて'], 'abapp': ['CLAS', 'クラス']}

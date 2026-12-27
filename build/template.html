@@ -133,6 +133,7 @@ details.sd summary{color:var(--data);cursor:pointer}
 .mje{margin-top:10px}.mjt{font-weight:700;font-size:calc(14px*var(--z));cursor:pointer}
 .tbls{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px}
 .tbls div{display:flex;gap:8px;align-items:baseline;font-size:calc(13px*var(--z))}
+.lv{display:inline-block;min-width:calc(20px*var(--z));text-align:center;border-radius:6px;font-weight:800;font-size:calc(12px*var(--z));line-height:1.6;padding:0 5px}.lvA{background:#d6efdc;color:#155a27}.lvB{background:#dce7fa;color:#1a4588}.lvC{background:#fbefc9;color:#6e4f00}.lvD{background:#f8d9d9;color:#8a1c1c}.dvsel{display:flex;align-items:center;gap:8px;margin:8px 0}.dvsel label{font-size:calc(13px*var(--z));color:var(--mut);font-weight:700}.dvsel select{flex:1;min-width:0;font:inherit;font-size:calc(14px*var(--z));padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff}.dvex{margin:4px 0 10px}.dvn{font-size:calc(13px*var(--z));color:var(--mut);margin:8px 0 6px}.dvlist{display:flex;flex-direction:column;gap:6px}details.dvr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0}details.dvr>summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}details.dvr>summary::-webkit-details-marker{display:none}details.dvr>summary code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(13px*var(--z));font-weight:700;word-break:break-all;flex:1 1 auto;min-width:0}.dvm2{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ct.dvs{background:#eef6f1;color:#155a27}.dvd{padding:0 12px 10px;border-top:1px solid var(--line)}.dvd p{margin:8px 0 0;font-size:calc(13.5px*var(--z))}.dvd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(12.5px*var(--z));word-break:break-all}.dvs2 b{display:block;font-size:calc(13px*var(--z))}.dvf2{color:var(--mut)}.dvl2{display:flex;flex-wrap:wrap;gap:4px}.dvsu{margin-top:8px}.dvsu small{display:block;color:var(--mut);font-weight:700;margin-bottom:4px}.dvsu .chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;text-align:left}.dvsu .chip i{font-style:normal;font-family:inherit;color:var(--mut);margin-left:6px;font-size:calc(11.5px*var(--z))}.dvdl dt.rt{white-space:normal;max-width:100%}.dvnote{margin-top:12px}.dvnote p{font-size:calc(13.5px*var(--z))}li.li .lv,button.li .lv{margin-right:6px}
 .tbls code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:calc(12.5px*var(--z));background:#eef1f4;border:1px solid #d8dde3;border-radius:6px;padding:0 6px;white-space:nowrap}
 .intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:0 0 12px}
 .intro p{font-size:calc(14px*var(--z));margin:3px 0 0}
@@ -780,7 +781,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'scope', auv:'obj', bzv:'kpi', dc:null, cg2:'all'};
+const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'forms', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'scope', auv:'obj', bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50};
 const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -1065,11 +1066,13 @@ function viewCard(c) {
   else if (c.pn) h += sec('まちがえやすいところ', c.pn);
   if (c.codes && c.codes.length) h += ST.easy ? `<div class="sec"><h4>コード</h4><button class="sw2" data-codes>コード（トランザクション・移動タイプ）を見る</button><div id="cdx" hidden><div class="chips">${c.codes.map(codeBtn).join('')}</div></div></div>` : `<div class="sec"><h4>コード（トランザクション・アプリ・移動タイプ）</h4><div class="chips">${c.codes.map(codeBtn).join('')}</div><p class="note">タップすると、略語・コードの一覧で意味と出典を見られます。</p></div>`;
   if (c.tables && c.tables.length) { const tb = `<div class="tbls">${c.tables.map(t => `<div><code>${esc(t[0])}</code><span>${esc(t[1])}</span></div>`).join('')}</div>`;
-    h += ST.easy ? `<div class="sec"><h4>テーブル</h4><button class="sw2" data-tbx>データが入るテーブルを見る</button><div id="tbx" hidden>${tb}</div></div>` : `<div class="sec"><h4>データが入るテーブル</h4>${tb}</div>`; }
+    const tg = `<div class="chips" style="margin-top:6px"><button class="chip" data-dvgo="${esc(c.tables.map(t => t[0]).join(' '))}">開発オブジェクトの索引で、後継の CDS ビューを見る</button></div>`;
+    h += ST.easy ? `<div class="sec"><h4>テーブル</h4><button class="sw2" data-tbx>データが入るテーブルを見る</button><div id="tbx" hidden>${tb}${tg}</div></div>` : `<div class="sec"><h4>データが入るテーブル</h4>${tb}${tg}</div>`; }
   if (fl) h += `<div class="btns"><button class="btn ghost" data-goflow="${fl[0]}" data-gomode="${fl[1]}" data-gocard="${c.id}">流れの図で見る（${esc(D.flows[fl[0]].name)}）</button></div>`;
   if (c.fresh) h += `<div class="sec"><h4>改正と鮮度</h4><dl class="frs">${c.fresh.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl></div>`;
   { const cs = D.co.list.filter(x => COS[x.id].has(c.id)); if (cs.length) h += `<div class="sec"><h4>この機能が出てくる会社の例</h4><div class="chips">${cs.map(x => `<button class="chip" data-go="flow|fig=co|co=${x.id}">${esc(x.name)}</button>`).join('')}</div></div>`; }
   if (STDREF[c.id]) h += `<div class="sec"><h4>SAP の標準で見る</h4><div class="chips">${STDREF[c.id].slice(0, 14).join('')}</div></div>`;
+  if (D.devref[c.id]) h += `<div class="sec"><h4>開発オブジェクトの索引で見る</h4><div class="chips"><button class="chip" data-dvgo="${D.devref[c.id][0]}|">${esc(D.devref[c.id][1] === 'すべて' ? 'CDS ビュー・BAdI・BAPI などの索引' : D.devref[c.id][1] + 'の一覧')}</button></div></div>`;
   h += ntBlock(c.id);
   h += `<div class="sec"><h4>確度</h4>${c.ks.map(k => `<p class="kn">${kbadge(k[0])} ${esc(k[1] || {k1:'公式の資料に書かれていることを、作成者が要約しました。',k2:'',k3:'',k4:'',k5:''}[k[0]])}</p>`).join('')}<p class="kn">「日常のたとえ」「現場では」「なぜそうするか」は作成者の説明です。</p></div>`;
   h += `<div class="sec"><h4>出典（確認日 ${esc(D.checked)}）</h4>${srcList(c.src)}</div>`;
@@ -1564,7 +1567,7 @@ function dgClose(m) {
 const WFIG = {mmpv: dgMmpv, recon: dgRecon, price: priceFig, fx: dgFx, carry: dgCarry, split: dgSplit};
 // ---------- ホーム ----------
 const FIGN = {flow:'流れ', close:'決算', ind:'業種', co:'会社の例', ext:'周辺ソリューション', org:'組織', map:'つながり', trace:'1件を追う', law:'法令'};
-const FVN = {hear:'ヒアリング', guide:'実務の手引き', cross:'またがる課題', forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定', std:'SAP の標準', auth:'権限と職務分掌', biz:'業務知識', doc:'書き方の例', eng:'英語の表現'};
+const FVN = {hear:'ヒアリング', guide:'実務の手引き', cross:'またがる課題', forms:'帳票', terms:'用語', trouble:'お困りごと', why:'なぜ？', erp:'ERPの効果', master:'マスタの項目', config:'設定', std:'SAP の標準', auth:'権限と職務分掌', biz:'業務知識', doc:'書き方の例', eng:'英語の表現', dev:'開発'};
 function stateName(s) {
   if (!s) return '';
   if (s.tab === 'flow') return '図解：' + (FIGN[s.fig] || '') + (s.fig === 'flow' && D.flows[s.flow] ? '（' + D.flows[s.flow].name + '）' : '') + (s.fig === 'close' ? (s.clm === 'y' ? '（年次）' : '（月次）') : '');
@@ -1622,7 +1625,7 @@ function goTo(spec) {
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
 const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
 // ---------- 戻る（ブラウザの履歴） ----------
-const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xr', 'xv', 'xi', 'rv', 'trn', 'yv', 'co', 'cfv', 'cfg2', 'sdv', 'auv', 'bzv', 'dc', 'cg2'];
+const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xr', 'xv', 'xi', 'rv', 'trn', 'yv', 'co', 'cfv', 'cfg2', 'sdv', 'auv', 'bzv', 'dc', 'cg2', 'dq', 'dk', 'dl', 'dm'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
 let navKey = '', restoring = false;
 function pushNav(prevY) {
@@ -1837,6 +1840,107 @@ const scopeLine = f => { const gi = STD.scope.findIndex(g => g.flow === f); if (
 // ---------- 業務知識 ----------
 const BZN = {kpi:'KPI', cost:'原価計算', trade:'貿易と物流', hr:'人事と給与', tax:'決算と税務', fund:'資金と債権', scm:'需給と物流'};
 D.biz.forEach(g => g.items.forEach(x => x.cards.forEach(c => addRef(c, `<button class="chip" data-bizgo="${g.id}:${x.id}">業務知識：${esc(x.t.split('（')[0])}</button>`))));
+// ---------- 開発オブジェクトの索引（SAP Cloudification Repository） ----------
+const DVK = [['all', 'すべて'], ['CDS_STOB', 'CDS ビュー'], ['BADI_DEF', 'BAdI'], ['BAPI', 'BAPI'], ['FUNC', '汎用モジュール'], ['BDEF', 'RAP BO'], ['CLAS', 'クラス'], ['INTF', 'インタフェース'], ['TABL', 'テーブル・構造'], ['SUSO', '権限オブジェクト'], ['IWSV', 'OData サービス']];
+const DVKN = Object.fromEntries(DVK);
+const DVST = {r:['リリース済み（Released）', 'ABAP Cloud の開発で使える（クリーンコアのレベル A）。'], d:['非推奨（Deprecated）', '前はリリースされていたが、後継がある。新しく作るときは後継を使う。'], n:['リリースしない（Not to be released）', 'ABAP Cloud の開発では使えない。後継があれば、それを使う。'], s:['リリースしないが安定（Not to be released, stable）', 'リリースはしないが、変わらないように保たれる。ABAP Cloud の開発では使えない。'], b:['Classic API', '従来の ABAP（言語のバージョン「Standard ABAP」）で使ってよいと SAP が示したもの（レベル B）。ABAP Cloud からは、ラッパーを作って使う。'], x:['API ではない（No API）', '使わないことがすすめられる（レベル D）。後継があれば、それを使う。'], i:['内部の API（Internal API）', 'つながる Classic API を使う。']};
+const DVLV = {A:'リリースされた API だけを使う（ABAP Cloud・キーユーザーの拡張）。バージョンアップでこわれにくい。', B:'Classic API を使う（従来の ABAP）。ふつうはバージョンアップでもこわれにくい。', C:'SAP の内部のオブジェクトを使う。予告なく変わることがあるので、変更の影響を確かめる。', D:'使わないことがすすめられるものを使う。後継に置きかえる。'};
+const DVG = [['pur', '購買', ['MM-PUR', 'MM-SRV', 'MM-FIO', 'SLC', 'SRM']], ['inv', '在庫・請求書照合', ['MM-IM', 'MM-IV', 'MM-CBP']], ['mm', '購買・在庫（共通）', ['MM']], ['sd', '販売・請求', ['SD', 'CRM', 'LO-AB']], ['le', '出荷・倉庫・輸送', ['LE', 'SCM-EWM', 'TM', 'LO-HU']], ['pp', '生産・計画', ['PP', 'SCM', 'CA-ATP', 'LO-VC', 'LO-VCH']], ['qm', '品質', ['QM']], ['pm', '保全', ['PM', 'CS']], ['ps', 'プロジェクト', ['PS', 'PPM', 'CA-CPD']],
+  ['co', '管理会計', ['CO', 'EC-PCA']], ['fi', '会計', ['FI', 'FIN', 'AC', 'EC', 'IM']], ['md', 'マスタ（品目・取引先・分類）', ['LO-MD', 'AP-MD', 'CA-MDG', 'CA-BP', 'CA-CL']], ['hr', '人事・給与', ['PA', 'PY', 'PT', 'PE']], ['ind', '業界・その他の業務', ['IS', 'FS', 'RE', 'PSM', 'EHS', 'SUS', 'CM', 'FT', 'ICM', 'LOD', 'PLM']], ['ca', '業務共通（文書・ワークフローなど）', ['CA', 'LO', 'AP', 'BNS']], ['bc', '基盤（ABAP・技術）', ['BC', 'OPU', 'BW', 'HAN', 'MOB', 'EP', 'XX']]];
+const DVGN = Object.fromEntries(DVG.map(g => [g[0], g[1]]));
+const DVGP = DVG.flatMap(g => g[2].map(p => [p, g[0]])).sort((a, b) => b[0].length - a[0].length);
+const dvGrp = c => { for (const [p, g] of DVGP) if (c === p || c.startsWith(p + '-')) return g; return 'etc'; };
+const dvLv = s => /r/.test(s) ? 'A' : /[db]/.test(s) ? 'B' : /x/.test(s) ? 'D' : 'C';
+let DEVX = null, DEVP = null, DEVE = '';
+function loadDev() {
+  if (DEVX || DEVP) return DEVP;
+  DEVE = '';
+  DEVP = fetch('api/objects.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { DEVX = prepDev(j); DEVP = null; devReady(); })
+    .catch(e => { DEVE = String((e && e.message) || e); DEVP = null; devReady(); });
+  return DEVP;
+}
+function prepDev(j) {
+  const o = j.o.map(r => { const s = r[3]; return {n:r[0], t:j.t[r[1]], c:j.c[r[2]], s, su:r[4] || [], cn:r[5] || '', lb:r[6] || 0, f:r.length > 7 ? r[7] : (/[rdns]/.test(s) ? 0 : -1), g:r[8] || ''}; });
+  const by = {};
+  o.forEach((x, i) => { x.i = i; x.k = x.t === 'FUNC' && x.n.startsWith('BAPI_') ? 'BAPI' : x.t; x.lv = dvLv(x.s); x.dg = dvGrp(x.c); (by[x.n] = by[x.n] || []).push(i); });
+  return {o, by, meta:j};
+}
+function devReady() {
+  if (V.tab === 'field' && V.fv === 'dev') { const l = $('#dlist'); if (l) { l.innerHTML = devList(); return; } render(true); }
+  else if (V.tab === 'home' && V.hq && $('#hlist')) $('#hlist').innerHTML = homeList();
+}
+const dvTerms = q => String(q || '').normalize('NFKC').toUpperCase().trim().split(/[\s　]+/).filter(Boolean);
+// 名前をすべて完全一致で並べたときは、その名前を並べる。ほかは、すべての言葉をふくむもの
+function devFind(q, kOnly) {
+  const X = DEVX, t = dvTerms(q);
+  if (!X) return [];
+  let L;
+  if (t.length > 1 && t.filter(w => X.by[w]).length * 2 >= t.length) L = t.filter(w => X.by[w]).flatMap(w => X.by[w].map(i => X.o[i]));
+  else if (t.length) {
+    const comp = t.length === 1 && /^[A-Z]{2,4}(-[A-Z0-9]+)+$/.test(t[0]) ? t[0] : '';
+    L = X.o.filter(x => comp ? (x.c === comp || x.c.startsWith(comp + '-')) : t.every(w => x.n.includes(w)));
+    const w0 = t[0];
+    L = L.map(x => [x.n === w0 ? 0 : x.n.startsWith(w0) ? 1 : 2, x]).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length || (a[1].n < b[1].n ? -1 : 1)).map(a => a[1]);
+  } else L = X.o;
+  return kOnly ? L.filter(x => x.k === kOnly) : L;
+}
+const dvLvB = l => `<span class="lv lv${l}" title="クリーンコアのレベル ${l}">${l}</span>`;
+const dvSu = x => x.su.map(s => typeof s === 'number' ? DEVX.o[s] : {n:s[0], t:s[1], k:s[1], lv:''});
+function dvRow(x) {
+  const fps = x.f > 0 ? `<p class="dvf2">この状態：S/4HANA 2025 FPS0${x.f} から</p>` : '';
+  const su = dvSu(x);
+  return `<details class="dvr" id="dv-${x.i}"><summary><code>${esc(x.n)}</code><span class="dvm2">${dvLvB(x.lv)}<span class="ct">${esc(DVKN[x.k] || x.k)}</span>${su.length ? '<span class="ct dvs">後継あり</span>' : ''}</span></summary><div class="dvd">
+  <p class="dvc">${esc(DVGN[x.dg] || 'その他')}・<code>${esc(x.c || '―')}</code>${x.g ? `・関数グループ <code>${esc(x.g)}</code>` : ''}</p>
+  ${[...new Set(x.s.split(''))].map(c => DVST[c] ? `<p class="dvs2"><b>${esc(DVST[c][0])}</b>${esc(DVST[c][1])}</p>` : '').join('')}${fps}
+  ${x.lb ? `<p class="dvl2">${x.lb & 1 ? '<span class="ct">RFC で呼べる（remote-enabled）</span>' : ''}${x.lb & 2 ? '<span class="ct">RAP の中で使える（transactional-consistent）</span>' : ''}</p>` : ''}
+  ${su.length ? `<div class="dvsu"><small>後継</small><div class="chips">${su.map(s => `<button class="chip" data-dvq="${esc(s.n)}">${s.lv ? dvLvB(s.lv) + ' ' : ''}${esc(s.n)}<i>${esc(DVKN[s.k] || s.k)}</i></button>`).join('')}</div></div>` : ''}
+  ${x.cn ? `<p class="dvs2"><b>後継の考え方</b>${esc(x.cn)}</p>` : ''}</div></details>`;
+}
+function devList() {
+  if (DEVE) return `<p class="empty">索引を読みこめませんでした（${esc(DEVE)}）。電波のよいところで開きなおしてください。</p><div class="btns"><button class="btn ghost" data-dvretry>もう一度読みこむ</button></div>`;
+  if (!DEVX) { loadDev(); return '<p class="empty">索引を読みこんでいます（はじめの1回だけ、少し時間がかかります）…</p>'; }
+  const base = devFind(V.dq);
+  const byM = V.dm === 'all' ? base : base.filter(x => x.dg === V.dm);
+  const cnt = {}; byM.forEach(x => cnt[x.k] = (cnt[x.k] || 0) + 1);
+  const byK = V.dk === 'all' ? byM : byM.filter(x => x.k === V.dk);
+  const lc = {}; byK.forEach(x => lc[x.lv] = (lc[x.lv] || 0) + 1);
+  const L = V.dl === 'all' ? byK : byK.filter(x => x.lv === V.dl);
+  const n = V.dn || 50;
+  return `<div class="cats hsc">${DVK.map(([k, nm]) => `<button data-dvk="${k}" aria-pressed="${V.dk === k}">${esc(nm)} ${k === 'all' ? byM.length : cnt[k] || 0}</button>`).join('')}</div>
+  <div class="cats">${['all', 'A', 'B', 'C', 'D'].map(l => `<button data-dvl="${l}" aria-pressed="${V.dl === l}">${l === 'all' ? 'レベル：すべて' : 'レベル ' + l} ${l === 'all' ? byK.length : lc[l] || 0}</button>`).join('')}</div>
+  <p class="dvn">${L.length.toLocaleString()}件${L.length > n ? `（${n}件まで表示）` : ''}</p>
+  <div class="dvlist">${L.slice(0, n).map(dvRow).join('')}</div>${L.length > n ? `<button class="more" data-dvmore>もっと見る（あと ${(L.length - n).toLocaleString()}件）</button>` : ''}
+  ${!L.length ? '<p class="empty">見つかりませんでした。名前の一部を短くするか、種類やレベルの絞りこみを「すべて」にしてください。この一覧にない SAP のオブジェクトは、リリースも Classic API の指定もされていないものです。</p>' : ''}`;
+}
+function devIndex() {
+  const M = DEVX ? DEVX.meta : null;
+  return `<p class="lead">S/4HANA 2025 の開発オブジェクトを、名前で引けます。CDS ビュー・BAdI・BAPI・汎用モジュール・RAP BO・クラス・インタフェース・テーブル・権限オブジェクト・OData サービスの、およそ27,000件です。それぞれに、クリーンコアのレベル（A〜D）・状態・後継・アプリケーションコンポーネントを出します。</p>
+  <input class="search" id="dq" type="search" placeholder="名前の一部（例：EKKO・BAPI_PO）" value="${esc(V.dq)}" aria-label="開発オブジェクトの名前" autocapitalize="characters" autocomplete="off" spellcheck="false">
+  <div class="dvsel"><label for="dvm">モジュール</label><select id="dvm">${[['all', 'すべて']].concat(DVG.map(g => [g[0], g[1]]), [['etc', 'その他']]).map(([k, n]) => `<option value="${k}"${V.dm === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+  <div class="chips dvex">${['EKKO EKPO', 'BSEG', 'BAPI_PO_CREATE1', 'BAPI_GOODSMVT_CREATE', 'NUMBER_GET_NEXT', 'I_PRODUCT', 'MM-PUR-PO'].map(w => `<button class="chip" data-dvq="${w}">${w}</button>`).join('')}</div>
+  <div id="dlist">${devList()}</div>
+  <details class="sd dvnote"><summary>レベルと状態の見かた</summary>
+  <dl class="rows sm3 dvdl">${['A', 'B', 'C', 'D'].map(l => `<div><dt class="rt">${dvLvB(l)} レベル ${l}</dt><dd>${esc(DVLV[l])}</dd></div>`).join('')}</dl>
+  <dl class="rows sm3 dvdl">${Object.keys(DVST).map(c => `<div><dt class="rt">${esc(DVST[c][0])}</dt><dd>${esc(DVST[c][1])}</dd></div>`).join('')}</dl>
+  <p>レベルは、状態から次のように決めています：リリース済み → A、Classic API・非推奨 → B、リリースしない・内部の API → C、API ではない → D（SAP の Cloudification Repository のビューアと同じ決め方）。Classic API でもあり、ABAP Cloud ではリリースしないものは、両方の状態を出しています。</p>
+  <p>この一覧にない SAP のオブジェクトは、リリースも Classic API の指定もされていないものです。使うと、ふつうはレベル C になります（作成者の説明）。</p>
+  <p>名前は、システムの中の名前（大文字）です。CDS ビューは、開発では I_PurchaseOrderAPI01 のように大文字と小文字をまぜて書くことが多いです。</p>
+  <p>「RAP の中で使える」は、Classic API のうち、RAP のアプリケーションの中で使ってよいもの（transactional-consistent）です。ABAP Cloud から使うラッパーの候補になります。</p>
+  <p>データは、S/4HANA 2025 FPS02（Private Edition とオンプレミス）のファイルと、Classic API の一覧です。FPS00・FPS01 では、まだリリースされていないものがあります（「この状態：FPS01 から」などの印）。Public（SAP Cloud ERP）では、状態がちがうことがあります。データエレメント・ドメイン・テーブル型などは入れていません。</p>
+  ${srcList(D.devsrc)}</details>
+  <details class="sd dvnote"><summary>データの出どころとライセンス</summary><p>SAP SE「SAP Cloud ERP - Released &amp; Classic API list for ATC Cloud Readiness/Clean Core Check（Cloudification Repository）」の JSON のファイル（${esc(M ? M.files.join('・') : 'objectReleaseInfo_PCE2025_0〜2.json・objectClassifications_SAP.json')}）から、名前・種類・状態・後継・アプリケーションコンポーネントを取り出し、このツールで引きやすい形に変えたものです${M ? `（コミット <code>${esc(M.commit.slice(0, 7))}</code>、${esc(M.date)}）` : ''}。データのライセンスは Apache License 2.0 で、Copyright は SAP SE or an SAP affiliate company and abap-atc-cr-cv-s4hc contributors です。</p>
+  <div class="btns"><a class="btn ghost" href="https://github.com/SAP/abap-atc-cr-cv-s4hc" target="_blank" rel="noopener">GitHub の元のデータ</a><a class="btn ghost" href="api/LICENSE.txt" target="_blank" rel="noopener">ライセンスの全文</a><a class="btn ghost" href="https://sap.github.io/abap-atc-cr-cv-s4hc/?version=objectReleaseInfo_PCELatest.json" target="_blank" rel="noopener">SAP のビューア</a></div></details>`;
+}
+function viewDev() { return devIndex(); }
+const dvSItem = x => `<button class="li" data-dvgo="${esc(x.n)}"><div class="n"><b><code>${esc(x.n)}</code></b></div><div class="meta">${dvLvB(x.lv)}<span class="ct">開発オブジェクト・${esc(DVKN[x.k] || x.k)}・${esc(x.c)}</span></div></button>`;
+function devSearch() {
+  const raw = String(V.hq || '').trim(), t = dvTerms(raw);
+  if (!t.length || !t.every(w => /^[A-Z0-9_\/\-]+$/.test(w)) || t.join('').length < 3) return [];
+  if (!DEVX) { if (!DEVE && !DEVP) loadDev(); return [`<button class="li" data-dvgo="${esc(raw)}"><div class="n"><b>開発オブジェクトの索引でさがす</b><span>${esc(raw)}</span></div><div class="meta"><span class="ct">${DEVE ? '索引を開いて読みこみなおす' : '索引を読みこんでいます…'}</span></div></button>`]; }
+  return devFind(raw).slice(0, 300).map(dvSItem);
+}
+const DEVREF = D.devref;
 function viewBiz() {
   const G = D.biz.find(g => g.id === V.bzv) || D.biz[0];
   let h = `<div class="seg sd4">${D.biz.map(g => `<button data-bzv="${g.id}" aria-pressed="${G.id === g.id}">${esc(BZN[g.id] || g.g)}</button>`).join('')}</div>
@@ -1875,11 +1979,11 @@ function viewCalc() {
 }
 const stdItem = (kd, id, t, m) => `<button class="li" data-stdgo="${kd}:${esc(String(id))}"><div class="n"><b>${hlT(t)}</b></div><div class="meta"><span class="ct">${esc(m)}</span></div></button>`;
 // ---------- 現場 ----------
-const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['cross', 'またがる課題'], ['forms', '帳票'], ['terms', '用語'], ['trouble', 'お困りごと'], ['why', 'なぜ？'], ['erp', 'ERPの効果'], ['master', 'マスタの項目'], ['config', '設定'], ['std', 'SAP の標準'], ['auth', '権限'], ['biz', '業務知識'], ['doc', '書き方の例'], ['eng', '英語の表現']];
+const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['cross', 'またがる課題'], ['forms', '帳票'], ['terms', '用語'], ['trouble', 'お困りごと'], ['why', 'なぜ？'], ['erp', 'ERPの効果'], ['master', 'マスタの項目'], ['config', '設定'], ['std', 'SAP の標準'], ['auth', '権限'], ['dev', '開発'], ['biz', '業務知識'], ['doc', '書き方の例'], ['eng', '英語の表現']];
 const isNum = x => /^[0-9,]+$/.test(x);
 function viewField() {
   if (V.fm && FM[V.fm]) return viewForm(FM[V.fm]);
-  const body = V.fv === 'hear' ? viewHear() : V.fv === 'guide' ? viewGuide() : V.fv === 'cross' ? viewCross() : V.fv === 'terms' ? viewTerms() : V.fv === 'trouble' ? viewTrouble() : V.fv === 'why' ? viewWhy() : V.fv === 'erp' ? viewErp() : V.fv === 'master' ? viewMaster() : V.fv === 'config' ? viewConfig() : V.fv === 'std' ? viewStd() : V.fv === 'auth' ? viewAuth() : V.fv === 'biz' ? viewBiz() : V.fv === 'doc' ? viewDocs() : V.fv === 'eng' ? viewEng() : viewForms();
+  const body = V.fv === 'hear' ? viewHear() : V.fv === 'guide' ? viewGuide() : V.fv === 'cross' ? viewCross() : V.fv === 'terms' ? viewTerms() : V.fv === 'trouble' ? viewTrouble() : V.fv === 'why' ? viewWhy() : V.fv === 'erp' ? viewErp() : V.fv === 'master' ? viewMaster() : V.fv === 'config' ? viewConfig() : V.fv === 'std' ? viewStd() : V.fv === 'auth' ? viewAuth() : V.fv === 'dev' ? viewDev() : V.fv === 'biz' ? viewBiz() : V.fv === 'doc' ? viewDocs() : V.fv === 'eng' ? viewEng() : viewForms();
   return `<div class="wrap"><div class="seg f6">${FV.map(([k, n]) => `<button data-fv="${k}" aria-pressed="${V.fv === k}">${n}</button>`).join('')}</div>${body}</div>`;
 }
 const fgChips = (list, cur, key) => `<div class="cats${list.length > 8 ? ' hsc' : ''}">${['all'].concat(list).map(g => `<button data-${key}="${esc(g)}" aria-pressed="${cur === g}">${esc(g === 'all' ? 'すべて' : g)}</button>`).join('')}</div>`;
@@ -2038,7 +2142,7 @@ let QT = {k:'', t:[]};
 const has = (q, a) => { const T = QT.k === q && QT.t.length ? QT.t : (q ? [[q]] : []); if (!T.length) return false; const s0 = norm(a.join(' ')); return T.every(al => al.some(x => s0.includes(x))); };
 let HLQ = '';
 const hlT = s0 => { const ws = String(HLQ || '').split(/[\s\u3000]+/).filter(w => w.length >= 2).map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); let h = esc(s0); if (ws.length) h = h.replace(new RegExp(ws.join('|'), 'gi'), m => `<mark>${m}</mark>`); return h; };
-const SRT = [['best', 'いちばん近いもの', 'list'], ['card', '用語カード', 'list'], ['code', '略語・コード', 'gl'], ['tr', 'お困りごと', 'list'], ['why', 'なぜ？', 'list'], ['train', '研修シナリオ', 'list'], ['hear', 'ヒアリングの質問', 'list'], ['xi', 'またがる課題', 'list'], ['co', '会社の例', 'list'], ['cfg', '設定', 'list'], ['std', 'SAP の標準・権限', 'list'], ['biz', '業務知識', 'list'], ['prac', '練習（計算・書き方・英語）', 'list'], ['guide', '実務の手引き', 'list'], ['form', '帳票', 'list'], ['close', '決算の流れ', 'list'], ['raci', '責任分担表', 'list'], ['chg', '変化の記録', 'list'], ['lrn', 'SAP 公式の学び', 'list'], ['nt', 'SAP Note・KBA', 'list'], ['word', 'プロジェクトの言葉', 'gl'], ['jar', '現場の言い回し', 'gl'], ['ej', '英語と日本語', 'gl']];
+const SRT = [['best', 'いちばん近いもの', 'list'], ['card', '用語カード', 'list'], ['code', '略語・コード', 'gl'], ['tr', 'お困りごと', 'list'], ['why', 'なぜ？', 'list'], ['train', '研修シナリオ', 'list'], ['hear', 'ヒアリングの質問', 'list'], ['xi', 'またがる課題', 'list'], ['co', '会社の例', 'list'], ['cfg', '設定', 'list'], ['std', 'SAP の標準・権限', 'list'], ['dev', '開発オブジェクト', 'list'], ['biz', '業務知識', 'list'], ['prac', '練習（計算・書き方・英語）', 'list'], ['guide', '実務の手引き', 'list'], ['form', '帳票', 'list'], ['close', '決算の流れ', 'list'], ['raci', '責任分担表', 'list'], ['chg', '変化の記録', 'list'], ['lrn', 'SAP 公式の学び', 'list'], ['nt', 'SAP Note・KBA', 'list'], ['word', 'プロジェクトの言葉', 'gl'], ['jar', '現場の言い回し', 'gl'], ['ej', '英語と日本語', 'gl']];
 const cardItemH = c => cardItem(c).replace(`<b>${esc(c.name)}</b>`, `<b>${hlT(c.name)}</b>`);
 const trItem = t => `<button class="li" data-tgo="${t.id}"><div class="n"><b>${hlT(t.title)}</b>${t.msg ? `<span>${esc(t.msg)}</span>` : ''}</div><div class="meta"><span class="ct">お困りごと・${esc(t.g)}</span></div></button>`;
 function searchSecs(q) {
@@ -2086,6 +2190,8 @@ function searchSecs(q) {
   R.word = D.start.proj.words.filter(w => has(q, [w[0], w[1]])).map(w => `<button class="gr" data-card="${w[2]}"><div class="gt"><b>${hlT(w[0])}</b></div><p>${esc(w[1])}</p><small>カード：${esc(cname(w[2]))} ›</small></button>`);
   R.jar = FD.jargon.filter(j => has(q, j)).map(j => `<button class="gr" data-card="${j[3]}"><div class="gt"><b>${hlT(j[0])}</b></div><p>${esc(j[1])}</p><small>カード：${esc(cname(j[3]))} ›</small></button>`);
   R.ej = D.enjp.filter(r => has(q, [r[0], r[1]])).map(ejItem);
+  R.dev = devSearch();
+  if (DEVX) { const t0 = dvTerms(V.hq); if (t0.length === 1 && DEVX.by[t0[0]]) R.best = R.best.concat(DEVX.by[t0[0]].map(i => dvSItem(DEVX.o[i]))); }
   return R;
 }
 function secsHtml(R, lim) {
@@ -2447,7 +2553,7 @@ function viewAbout() {
   const g = D.groups.map(([k, n]) => `<h3>${esc(n)}</h3>` + srcList(Object.keys(D.src).filter(i => D.src[i][0] === k))).join('');
   return `<div class="wrap about"><h2>このツールについて</h2>
   <p>SAP の仕事を始める人（学生・内定者・新入社員）が、購買〜支払・受注〜入金・計画〜生産の伝票と会計のつながり、組織とマスタ、管理会計の基本、業種別の商流、法令・会計・内部統制の境界、帳票、業務の用語、現場のお困りごと、ERP を入れる前と後、担当者ごとの業務の流れ、月次・年次の決算の流れ、保全・プロジェクト・倉庫・分類とバッチ・資金・債権・税・連結、トランザクションとアプリ、マスタの項目と設定、IT の基礎と SAP の対応、そして「はじめの一歩」（SAP とは・SAP の基本操作・簿記の超入門・IT の基礎・技術のしくみ・ECC と S/4HANA・4つの領域・導入プロジェクトの仕事・キャリア）を学び、さらに SAP の導入と保守の仕事（ヒアリング・設計書・テスト・変更管理・拡張と開発・アップグレード・障害とサポートへの問い合わせ・日本の商習慣・契約と働き方）の進め方と、モジュールや部署にまたがる課題・マスタと設定の責任分担を、新人・若手・営業や PM の役割から引ける、個人が作った非公式のツールです。</p>
-  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。Private と Public は、カードの「提供形態のちがい」と、はじめの一歩の比べる表で扱います。</li><li>機能のカードの「設定と導入」は、設定が要るところ・実務でのメリット・導入時の注意です。設定の名前は SAP の公式資料で確かめたものだけをのせ、版や提供形態で変わるところは「標準設定の場合」にしています。</li><li>図解の「周辺」と周辺ソリューションのカードは、SAP Learning などの公式の資料にある標準のつなぎ方の例です。製品の名前・機能・つなぎ方は変わることがあるので、使う前に SAP の資料で確かめてください。</li><li>「学習」の「計算と仕訳」、現場の「書き方の例」「英語の表現」の数字・会社・人の名前・表現は、作成者が作った架空の例です。SAP の動きと、SAP サポートのケースの書き方の要点は、SAP ヘルプ・SAP Learning・SAP の公開の KBA にもとづきます。</li><li>現場の「SAP の標準」の「ECC→S/4」は、SAP の公開のシンプリフィケーションリスト（S/4HANA 2025 の版）から選んで、作成者が日本語でまとめました。「CDS・拡張」「定期ジョブ」の名前と注意は、公開の KBA と SAP Learning にもとづきます。Business Impact Note などの SAP Note の中身は載せていません。</li><li>現場の「業務知識」の「決算と税務」「資金と債権」「需給と物流」は、国税庁・金融庁・国土交通省・厚生労働省・中小企業庁・市町村・全国銀行協会などの公開の資料と、SAP Learning・SAP ヘルプ・公開の KBA にもとづいて、作成者が日本語でまとめました。税の率・期限・金額の基準は改正で変わるので、使うときは最新の資料で確かめてください。</li><li>現場の「業務知識」（KPI・原価計算・貿易と物流・人事と給与）は、SAP ヘルプ・SAP Learning と、国税庁・税関・経済産業省・日本年金機構・協会けんぽ・厚生労働省とこども家庭庁などの公開の資料にもとづきます。KPI の式は一般的な考え方で、アプリの式は版ごとの SAP ヘルプで確かめてください。税・社会保険・貿易の率・期限・手続は変わるので、最新の資料で確かめてください。法律・税務の助言ではありません。</li><li>現場の「SAP の標準」（スコープ項目・標準の API・移行の対象・業界）と「権限と職務分掌」は、SAP Learning・SAP ヘルプ・SAP の公開の KBA・SAP Business Accelerator Hub にもとづきます。権限オブジェクトの一部は古い版の SAP ヘルプで確かめたもので、S/4HANA では SU24 と会社のロールで確かめてください。スコープ項目・API・移行オブジェクトの名前は、版と提供形態で変わります。</li><li>図解の「会社の例」は、業態の特徴をつかむために作成者がつくった架空の5社（PC・家具・缶詰・自動車部品・産業機械）です。実在の会社とは関係ありません。SAP の機能と法令は出典にもとづきます。</li><li>実機の研修シナリオ（学習 → 研修シナリオ）は、標準の流れの一般的な例です。「きっかけ」の会社・品目・数量・金額は架空です。研修の環境の値は、講師の指示にしたがってください。</li><li>保守の期限など「2027年から」の日付は、SAP の発表です。契約ごとの扱いは、契約と SAP の資料で確かめてください。</li><li>スキル診断の問いと職種ごとの大事さは、作成者が作った目安です。結果は、このブラウザの中だけに残ります。「公式の学び」の講座・資格・試用の環境の名前と無料かどうかは、2026年12月に SAP のページで確かめたものです。変わることがあるので、リンク先で確かめてください。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>カード・お困りごと・またがる課題・変化の記録の「SAP for Me で確かめる」には、SAP Note と KBA の番号と、作成者がつけた短い題名だけを載せています。SAP Note と、新しく足した KBA の番号は、2026年12月26日に SAP for Me で開けることを確かめました。お困りごとの出典の KBA は、作成者が前に全文か公開のプレビューで確かめたものです（同じ日に14件を開きなおし、すべて開けました）。全文は S-ユーザーでログインして読んでください。同じ日に、作成者が保守の期限・互換性パック・インボイスの SAP Note を読み、このツールのまちがいと確度だけを直しました（Note の中身はのせていません）。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
+  <ul><li>対象：SAP S/4HANA 2025 FPS02（オンプレミス）。SAP ヘルプの版 2025.002。Private と Public は、カードの「提供形態のちがい」と、はじめの一歩の比べる表で扱います。</li><li>機能のカードの「設定と導入」は、設定が要るところ・実務でのメリット・導入時の注意です。設定の名前は SAP の公式資料で確かめたものだけをのせ、版や提供形態で変わるところは「標準設定の場合」にしています。</li><li>図解の「周辺」と周辺ソリューションのカードは、SAP Learning などの公式の資料にある標準のつなぎ方の例です。製品の名前・機能・つなぎ方は変わることがあるので、使う前に SAP の資料で確かめてください。</li><li>「学習」の「計算と仕訳」、現場の「書き方の例」「英語の表現」の数字・会社・人の名前・表現は、作成者が作った架空の例です。SAP の動きと、SAP サポートのケースの書き方の要点は、SAP ヘルプ・SAP Learning・SAP の公開の KBA にもとづきます。</li><li>現場の「SAP の標準」の「ECC→S/4」は、SAP の公開のシンプリフィケーションリスト（S/4HANA 2025 の版）から選んで、作成者が日本語でまとめました。「CDS・拡張」「定期ジョブ」の名前と注意は、公開の KBA と SAP Learning にもとづきます。Business Impact Note などの SAP Note の中身は載せていません。</li><li>現場の「開発」の索引は、SAP の Cloudification Repository（GitHub、Apache License 2.0、Copyright SAP SE or an SAP affiliate company and abap-atc-cr-cv-s4hc contributors）の S/4HANA 2025 FPS00〜FPS02 のファイルと Classic API の一覧から、名前・種類・状態・後継・アプリケーションコンポーネントを取り出して作りました。ライセンスの全文は api/LICENSE.txt にあります。</li><li>現場の「業務知識」の「決算と税務」「資金と債権」「需給と物流」は、国税庁・金融庁・国土交通省・厚生労働省・中小企業庁・市町村・全国銀行協会などの公開の資料と、SAP Learning・SAP ヘルプ・公開の KBA にもとづいて、作成者が日本語でまとめました。税の率・期限・金額の基準は改正で変わるので、使うときは最新の資料で確かめてください。</li><li>現場の「業務知識」（KPI・原価計算・貿易と物流・人事と給与）は、SAP ヘルプ・SAP Learning と、国税庁・税関・経済産業省・日本年金機構・協会けんぽ・厚生労働省とこども家庭庁などの公開の資料にもとづきます。KPI の式は一般的な考え方で、アプリの式は版ごとの SAP ヘルプで確かめてください。税・社会保険・貿易の率・期限・手続は変わるので、最新の資料で確かめてください。法律・税務の助言ではありません。</li><li>現場の「SAP の標準」（スコープ項目・標準の API・移行の対象・業界）と「権限と職務分掌」は、SAP Learning・SAP ヘルプ・SAP の公開の KBA・SAP Business Accelerator Hub にもとづきます。権限オブジェクトの一部は古い版の SAP ヘルプで確かめたもので、S/4HANA では SU24 と会社のロールで確かめてください。スコープ項目・API・移行オブジェクトの名前は、版と提供形態で変わります。</li><li>図解の「会社の例」は、業態の特徴をつかむために作成者がつくった架空の5社（PC・家具・缶詰・自動車部品・産業機械）です。実在の会社とは関係ありません。SAP の機能と法令は出典にもとづきます。</li><li>実機の研修シナリオ（学習 → 研修シナリオ）は、標準の流れの一般的な例です。「きっかけ」の会社・品目・数量・金額は架空です。研修の環境の値は、講師の指示にしたがってください。</li><li>保守の期限など「2027年から」の日付は、SAP の発表です。契約ごとの扱いは、契約と SAP の資料で確かめてください。</li><li>スキル診断の問いと職種ごとの大事さは、作成者が作った目安です。結果は、このブラウザの中だけに残ります。「公式の学び」の講座・資格・試用の環境の名前と無料かどうかは、2026年12月に SAP のページで確かめたものです。変わることがあるので、リンク先で確かめてください。</li><li>出典の確認日：${esc(D.checked)}</li><li>説明は SAP の資料を写さず、作成者が自分の言葉でまとめました。正確な内容は、リンク先の公式資料で確かめてください。</li><li>実際の動きは、会社の設定・版・使う機能で変わります。社内の設定と手順を優先してください。</li><li>法令・会計・内部統制の説明は、学習のための一般的なまとめです。法律・税務・会計の助言ではありません。判断が必要なことは専門家に確かめてください。</li><li>帳票の見本は架空の会社・番号・金額で作りました。実在の会社の帳票ではありません。お困りごとは一般的な例で、実際の原因と直し方は会社の設定と手順で変わります。</li><li>しおりと学習の記録は、この端末のブラウザの中だけに保存されます。</li><li>担当者の図にある SAP のビジネスロールはひな形（例）で、会社の要件に合わせて作りかえます。アプリの名前と App ID は SAP の資料にある英語の名前のまま、日本語は作成者の説明です。</li><li>文字の大きさはホームの下で変えられます。スマホの「戻る」で前の画面にもどれます。</li><li>説明の中の点線の用語をタップすると、その用語のカードが開きます（ホームの下で「表示しない」にもできます）。</li><li>SAP ナレッジベース記事（KBA）は、公開されている題名と要約（プレビュー）で確かめました。お困りごとのうち、おもな出典が KBA の57例は、作成者が SAP for Me でその KBA の全文を読み、まちがいと確度だけを直しました（KBA の中身はのせていません。全文はリンク先で、ログインして読んでください）。全文はログインが必要なので、くわしくは社内の担当者に確かめてください。</li><li>カード・お困りごと・またがる課題・変化の記録の「SAP for Me で確かめる」には、SAP Note と KBA の番号と、作成者がつけた短い題名だけを載せています。SAP Note と、新しく足した KBA の番号は、2026年12月26日に SAP for Me で開けることを確かめました。お困りごとの出典の KBA は、作成者が前に全文か公開のプレビューで確かめたものです（同じ日に14件を開きなおし、すべて開けました）。全文は S-ユーザーでログインして読んでください。同じ日に、作成者が保守の期限・互換性パック・インボイスの SAP Note を読み、このツールのまちがいと確度だけを直しました（Note の中身はのせていません）。</li><li>「はじめの一歩」の画面の見本は、作成者が説明のために作った架空の画面です。SAP の画面の写しではありません。アプリの日本語の名前は、SAP Learning 日本語版で確かめた3つだけを載せました。</li><li>役割・成長の道すじ・身につけたい力・プロジェクトの資料の名前は作成者の説明で、会社によってちがいます。認定資格の名前・形式・言語・価格は変わるので、受ける前に SAP Learning で確かめてください。</li><li>「技術のしくみ」の段の図・通り道・VDM の例は SAP Learning と SAP ヘルプにもとづきます。「4つの領域」（アプリ・開発・ベイシス・インフラ）の名前と分け方は SAP の公式の区分ではなく、作成者の説明です。SAP Learning の役割の名前（Consultant・Developer・Administrator・Architect）は、SAP Learning にあるとおりです。</li><li>「お困りごと」のメッセージの英語の文は、SAP のナレッジベース記事に出ている画面の文です。日本語の画面では文がちがいます。「なぜ？」の「目的」「しくみ」は SAP の資料の要約、「背景」「ないと困ること」は作成者の説明です。</li><li>図は、公式資料の内容をもとに作成者が描いたものです。SAP の図の写しではありません。</li><li>「ECC と S/4HANA」の保守の日付は、SAP の発表（確認日：${esc(D.checked)}）にもとづきます。S/4HANA 2025 の保守の終わりの年は、「版ごとに7年」という方針からの作成者の計算です。正式な日付は SAP の資料で確かめてください。</li><li>「IT の基礎」は、基本情報技術者試験のシラバス（Ver.9.1）の分野に合わせ、SAP の言葉と対応させた作成者の説明です。試験の問題や解答の写しではありません。</li><li>名前は、SAP Learning 日本語版の表記にそろえています（例：SAP Fiori ラウンチパッド）。日本語版で確かめられない名前は、英語の名前を残すか、作成者が訳しました。</li><li>「ヒアリング」の質問と「実務の手引き」の手順・チェックリストは、SAP Activate・SAP サポートの公開資料・IPA と経済産業省のモデル契約書・厚生労働省の告示などをもとに、作成者が一般的な例としてまとめたものです。会社とプロジェクトの決まりがあれば、そちらにしたがってください。契約や労働の判断は、社内の法務や専門家に確かめてください。</li></ul>
   <h3>確度の見方</h3><div class="kl">
   <div>${kbadge('k1')}<span>SAP や IPA の公式資料に書かれていることの要約。</span></div>
   <div>${kbadge('k2')}<span>公式資料にあるが、設定・版・使う機能（クラウド版の講座など）で変わることがある。</span></div>
@@ -2554,6 +2660,12 @@ document.addEventListener('click', e => {
   if (d.cogo) { const [ci, kd, ix] = d.cogo.split(':'); V.card = null; V.tab = 'flow'; V.fig = 'co'; V.co = ci; V.fm = null; V.gc = null; render(); const el = document.getElementById('co-' + ci + '-' + kd + ix); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.cv) { V.cv = d.cv; render(); return; }
   if (d.bm) { const i = ST.bm.indexOf(d.bm); if (i >= 0) ST.bm.splice(i, 1); else ST.bm.push(d.bm); save(); render(true); return; }
+  if ('dvk' in d) { V.dk = d.dvk; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); return; }
+  if ('dvl' in d) { V.dl = d.dvl; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); return; }
+  if ('dvmore' in d) { V.dn = (V.dn || 50) + 100; const l = $('#dlist'); if (l) l.innerHTML = devList(); return; }
+  if ('dvretry' in d) { DEVE = ''; const l = $('#dlist'); if (l) l.innerHTML = devList(); return; }
+  if ('dvq' in d && $('#dlist')) { V.dq = d.dvq; V.dk = 'all'; V.dl = 'all'; V.dm = 'all'; V.dn = 50; const i = $('#dq'), m = $('#dvm'); if (i) i.value = V.dq; if (m) m.value = 'all'; $('#dlist').innerHTML = devList(); if (i) $('#app').scrollTop = Math.max(0, i.offsetTop - 70); return; }
+  if ('dvgo' in d || 'dvq' in d) { const v = d.dvgo != null ? d.dvgo : d.dvq; const k = v.includes('|') ? v.split('|')[0] : 'all'; V.dq = v.includes('|') ? v.split('|').slice(1).join('|') : v; V.dk = k; V.dl = 'all'; V.dm = 'all'; V.dn = 50; V.card = null; V.tab = 'field'; V.fv = 'dev'; V.fm = null; V.gc = null; render(); return; }
   if (d.fv) { V.fv = d.fv; V.fm = null; V.gc = null; render(); return; }
   if (d.hg) { V.hg = d.hg; render(true); return; }
   if (d.gg) { V.gg = d.gg; render(true); return; }
@@ -2602,7 +2714,8 @@ document.addEventListener('click', e => {
   if ('fcend' in d) { V.fc = null; render(); return; }
   if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } });
+document.addEventListener('change', e => { if (e.target.id === 'dvm') { V.dm = e.target.value; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); } });
 document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
 $('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
 (function init() { applyFz(); const m = location.hash.match(/^#c=(\w+)/); if (m && C[m[1]]) { V.tab = 'cards'; V.card = m[1]; } render(); })();
