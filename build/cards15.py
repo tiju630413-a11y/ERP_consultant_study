@@ -64,14 +64,14 @@ dict(id='bdc', cat='cld', name='SAP Business Data Cloud（と SAP Datasphere）'
   src=['l16_bdc', 'l16_bdc2', 'l16_bdcdp']),
 dict(id='riserr', cat='cld', name='RISE の役割と責任分担（R&R）', en='Roles and Responsibilities (RISE with SAP)', jp='A',
   one='Private Edition（RISE with SAP）で、SAP とお客さまのどちらが、どの仕事を受け持つかを決めた SAP の資料。',
-  df='SAP S/4HANA Cloud Private Edition では、SAP が受け持つ技術の運用の仕事が、役割と責任分担（Roles and Responsibilities）の資料に一覧で書かれている。お客さまが買っていない仕事や、SAP の標準のサービスにふくまれない仕事は、お客さまの責任になる。たとえば、SPS と FPS の適用は SAP の標準のサービスだが、次の大きな版へのアップグレードはふくまれない。',
+  df='SAP S/4HANA Cloud Private Edition では、SAP が受け持つ技術の運用の仕事が、役割と責任分担（Roles and Responsibilities）の資料に一覧で書かれている。お客さまが買っていない仕事や、SAP の標準のサービスにふくまれない仕事は、お客さまの責任になる。仕事は、標準サービス（料金にふくまれ、SAP が行う）・パッケージサービス（追加の料金。SAP に頼まなければお客さまが行う）・対象外タスク（お客さまだけが行う）などに分かれる。たとえば、FPS などのアップデートの適用と、次のメジャーリリースへのテクニカルアップグレードの実行は標準サービス。アップグレードの計画と調整、ユーザーとロールの管理はパッケージサービス。変更のテストと承認はお客さまの仕事（2025年の資料、第7版）。',
   easy='クラウドで、「ここまでは SAP、ここからは会社」という分担を決めた表です。',
   ana='賃貸のマンションの管理規約。建物の修理は管理会社、部屋の中の家具と鍵の管理は住む人。',
   field='RISE の案件では、ベイシスの仕事のうち、どれが SAP の受け持ちで、どれが自社（またはパートナー）に残るかを、R&R の資料で1行ずつ確かめる（作成者の説明）。',
   why='受け持ちがあいまいだと、「だれかがやると思っていた」仕事がもれて、障害や追加の費用になるため（作成者の説明）。',
   pair='raci', pn='責任分担表（RACI）は、プロジェクトの中の分担。R&R は、SAP との契約の分担。',
-  ks=[['k1', '買っていない仕事はお客さまの責任であることは SAP の契約の資料に記載。'], ['k1', 'SPS と FPS は標準のサービスで、アップグレードはふくまれないことは SAP Learning に記載。'], K3],
-  src=['g16_rr', 'l16_pceupd', 'c16_pwc']),
+  ks=[['k1', '買っていない仕事はお客さまの責任であることは SAP の契約の資料に記載。'], ['k1', '区分の意味と、アップデート・テクニカルアップグレード・ユーザーとロールの管理・テストの分担は、SAP の R&R の資料（日本語、2025年 第7版）に記載。行ごとの区分は、契約の版で確かめる。'], K3],
+  src=['g16_rr', 'l16_pceupd']),
 ]
 COURSE15 = dict(t='クラウドと AI・データ・連携', goal='オンプレミス・Private・Public のちがいと、Joule・Integration Suite・Business Data Cloud・RISE の責任分担を知る。「はじめの一歩」の提供形態のちがいの表を見る。', fig=['start', 'edition'],
   cards=['cbc', 'joule', 'jagent', 'joulecons', 'isuite', 'bdc', 'riserr'])

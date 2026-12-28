@@ -6,13 +6,14 @@
 <title>ERPコンサルタント学習ツール</title>
 <meta name="description" content="SAP S/4HANA® 2025（オンプレミス）向けの非公式の学習ツール。購買〜支払・受注〜入金の伝票と会計のつながり、IT基礎とSAPの対応を、出典つきで学ぶ。">
 <meta name="theme-color" content="#14263d">
+<script>try{var j=JSON.parse(localStorage.getItem('erp-study-v1')||'null');if(j&&j.th==='d'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').setAttribute('content','#0b1118')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ERP学習">
 <style>
-:root{--z:1;--ink:#14263d;--ink2:#3d4f66;--mut:#6b7a8c;--line:#dfe3e8;--bg:#f4f2ed;--card:#fff;--acc:#0f6e66;--acc2:#e3f1ef;
+:root{--z:1;--ink:#14263d;--ink2:#3d4f66;--mut:#5b6a7b;--line:#dfe3e8;--bg:#f4f2ed;--card:#fff;--acc:#0f6e66;--acc2:#e3f1ef;
 --mono:#a1520b;--monob:#fbf0e3;--kane:#18753a;--kaneb:#e6f4ea;--data:#1f4fb8;--datab:#e8eefb;--rev:#a3352b;--revb:#fbeceb;
 --k1:#18753a;--k2:#1f4fb8;--k3:#5e6b7a;--k4:#b3361f;--k5:#7a3fa0;--r:12px}
 *{box-sizing:border-box}
@@ -657,7 +658,7 @@ html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{gr
 .mty{background:#fdecea;border-color:#f3c3bd;color:#b3361f;font-family:inherit}
 .twho{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:calc(12px*var(--z))}.twho small{color:var(--mut);margin-right:2px}
 .twy{display:grid;gap:4px;margin:8px 0 2px}
-.wyc{display:flex;gap:6px;align-items:flex-start;text-align:left;background:#fff7e6;border:1px solid #ecd39a;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:calc(13px*var(--z));color:var(--ink);width:100%;line-height:1.45}.wyc i{font-style:normal;flex:none;background:#c98a1c;color:#fff;border-radius:999px;padding:0 7px;font-size:calc(11px*var(--z));line-height:1.75;font-weight:700}.wyc span{min-width:0;overflow-wrap:anywhere}
+.wyc{display:flex;gap:6px;align-items:flex-start;text-align:left;background:#fff7e6;border:1px solid #ecd39a;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:calc(13px*var(--z));color:var(--ink);width:100%;line-height:1.45}.wyc i{font-style:normal;flex:none;background:#9a6a0f;color:#fff;border-radius:999px;padding:0 7px;font-size:calc(11px*var(--z));line-height:1.75;font-weight:700}.wyc span{min-width:0;overflow-wrap:anywhere}
 .wy{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
 .hqn{display:inline-block;min-width:26px;color:var(--acc);font-weight:700}.hqb h5{margin:8px 0 2px}.hqb p{margin:2px 0 4px;font-size:calc(14px*var(--z));line-height:1.6}
 .gtb{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:calc(13px*var(--z));margin:6px 0}.gtb th,.gtb td{padding:6px 7px;border-bottom:1px solid #eef0f2;text-align:left;vertical-align:top;line-height:1.5}.gtb th{background:#f3f5f7;font-size:calc(12px*var(--z));color:var(--ink2)}
@@ -1597,7 +1598,7 @@ function dgSplit() {
   return svgBox(340, 308, s, '伝票分割の図：買掛金の1,000の明細に利益センタがないので、費用の明細にあわせて PC1 の600と PC2 の400に分ける');
 }
 // ---- 決算の流れ：段階と部門の図 ----
-const CPC = ['#0f6e66', '#1f4fb8', '#c0641c'];
+const CPC = ['#0f6e66', '#1f4fb8', '#a65414'];
 function dgClose(m) {
   const d = D.close[m], rows = D.close.rows.filter(r => d.steps.some(st => st.row === r)), np = d.ph.length;
   const LX = 62, W = 340, cw = (W - LX - 2) / np, top = 36, rh = 34, gap = 4, H = top + rows.length * (rh + gap) + 14;
@@ -1662,6 +1663,7 @@ function homeList() {
   if (rc.length) h += `<h3>最近見たもの</h3><div class="chips">${rc.map(x => { const [t, id] = x.split(':'); return t === 'c' ? cardChip(id) : t === 'f' ? `<button class="chip" data-fm="${id}">帳票：${esc(FM[id].name)}</button>` : t === 'w' ? `<button class="chip" data-wgo="${id}">なぜ？${esc(WYM[id].q.replace(/^なぜ/, '').slice(0, 14))}…</button>` : `<button class="chip" data-tgo="${id}">${esc(TR[id].title.slice(0, 16))}…</button>`; }).join('')}</div>`;
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
   h += tiles().map(([g, ts]) => `<details class="hsec" data-hsec="${esc(g)}"${(ST.hc || []).includes(g) ? '' : ' open'}><summary><h3>${esc(g)}</h3><small>${ts.length}</small></summary><div class="tiles${ts.length === 4 && g === 'はじめの一歩' ? ' t2' : ''}">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div></details>`).join('');
+  h += `<h3>画面の明るさ</h3><div class="seg"><button data-th="l" aria-pressed="${ST.th !== 'd'}">ライト</button><button data-th="d" aria-pressed="${ST.th === 'd'}">ダーク</button></div>`;
   h += `<h3>文字の大きさ</h3><div class="seg">${FZS.map(([v, n]) => `<button data-fz="${v}" aria-pressed="${String(ST.fz || 1) === v}">${n}</button>`).join('')}</div>`;
   h += `<h3>説明の中の用語のリンク</h3><div class="seg"><button data-nl="0" aria-pressed="${!ST.nl}">表示する</button><button data-nl="1" aria-pressed="${!!ST.nl}">表示しない</button></div>`;
   return h;
@@ -1675,6 +1677,12 @@ function goTo(spec) {
 }
 function addRecent(t, id) { const k = t + ':' + id; ST.rc = [k].concat((ST.rc || []).filter(x => x !== k)).slice(0, 8); save(); }
 const applyFz = () => { document.documentElement.style.setProperty('--z', ST.fz || 1); document.documentElement.dataset.fz = String(ST.fz || 1); };
+const applyTh = () => { const dk = ST.th === 'd'; document.documentElement.dataset.theme = dk ? 'dark' : 'light'; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dk ? '#0b1118' : '#14263d'); };
+// ダークのとき、JS が書いた色（図の塗り・線・style）を、対応表の色に置きかえる
+const DKM = __DKM__, DKR = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g;
+const dkFix = root => { if (document.documentElement.dataset.theme !== 'dark' || !root) return; const f = v => v.replace(DKR, x => DKM[x.toLowerCase()] || x);
+  root.querySelectorAll('[style*="#"],[fill^="#"],[stroke^="#"]').forEach(e => { for (const at of ['style', 'fill', 'stroke']) { const v = e.getAttribute(at); if (v && v.includes('#')) { const n = f(v); if (n !== v) e.setAttribute(at, n); } } }); };
+new MutationObserver(() => dkFix(document.getElementById('app'))).observe(document.getElementById('app'), {childList: true, subtree: true});
 // ---------- 戻る（ブラウザの履歴） ----------
 const NAVK = ['tab', 'sv', 'fig', 'tr', 'flow', 'mode', 'ind', 'cv', 'card', 'fv', 'fm', 'tv', 'day', 'mm', 'cg', 'wy', 'clm', 'gc', 'hg', 'gg', 'rl', 'xg', 'xr', 'xv', 'xi', 'rv', 'trn', 'yv', 'co', 'cfv', 'cfg2', 'sdv', 'auv', 'bzv', 'dc', 'cg2', 'dq', 'dk', 'dl', 'dm', 'dv'];
 const navState = () => { const s = {}; NAVK.forEach(k => s[k] = V[k]); return s; };
@@ -2818,6 +2826,7 @@ document.addEventListener('click', e => {
   if (d.csgo) { const [m, i] = d.csgo.split(':'); V.card = null; V.cardFrom = null; V.fm = null; V.tab = 'flow'; V.fig = 'close'; V.clm = m; render(); const el = document.getElementById('cs-' + i); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if ('resume' in d) { if (ST.last) { Object.assign(V, ST.last); V.cardFrom = null; V.fmFrom = null; render(); } return; }
   if (d.fz) { ST.fz = +d.fz; save(); applyFz(); render(true); return; }
+  if (d.th) { ST.th = d.th; save(); applyTh(); render(true); return; }
   if (d.sv) { V.sv = d.sv; render(); return; }
   if (d.ck) { if (ST.ck[d.ck]) delete ST.ck[d.ck]; else ST.ck[d.ck] = 1; save(); render(true); return; }
   if ('gd' in d) { ST.gd = 1; save(); render(true); return; }
@@ -2915,7 +2924,7 @@ document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.tar
 document.addEventListener('change', e => { if (e.target.id === 'dvm') { V.dm = e.target.value; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); } });
 document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
 $('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
-(function init() { applyFz(); const m = location.hash.match(/^#c=(\w+)/); if (m && C[m[1]]) { V.tab = 'cards'; V.card = m[1]; } render(); })();
+(function init() { applyFz(); applyTh(); const m = location.hash.match(/^#c=(\w+)/); if (m && C[m[1]]) { V.tab = 'cards'; V.card = m[1]; } render(); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

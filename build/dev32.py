@@ -387,11 +387,11 @@ DEVD = [
   dict(n='PRCG_DOCUMENT_ITEM_REQUIREMENT', what='価格の決定で、明細の条件を使うかの前提条件（要件）を決める（クラウド BAdI）。', care=[['オンプレミスでの扱いは、PRCG_DOC_ITEM_CONDITION_AMOUNT と同じ注意がある。', 'k4']], cards=['cond', 'condtype'], src=['k32_prcg'])]),
  dict(g='在庫・請求書照合・生産', items=[
   dict(n='BADI_MMIM_CHECK_MATDOC_ITEM', what='入出庫伝票の明細をチェックする（クラウド BAdI）。', cards=['matdoc'], src=['k32_mmimchk']),
-  dict(n='MMIM_CREATE_GM_POSTING_DATE', what='入出庫伝票の転記日付を、最初のチェックの前に変える。', cards=['matdoc'], src=['c32_mmimpd']),
+  dict(n='MMIM_CREATE_GM_POSTING_DATE', what='入出庫伝票の転記日付を、最初のチェックの前に変える。', cards=['matdoc'], src=['h37_mmimpd']),
   dict(n='MMIM_GR4XY_CHECK_DATA', what='入庫の Fiori アプリ（発注の入庫など）で、ヘッダと明細をチェックする。', care=[['入庫の Fiori アプリからだけ呼ばれ、MIGO からは呼ばれない。', 'k1']], cards=['matdoc', 'gr'], src=['k32_gr4xy', 'k32_gr4xy2']),
   dict(n='MMIM_GR4XY_PROVIDE_DATA', what='入庫の Fiori アプリで、ヘッダと明細の値を変える。独自の移動タイプを Fiori アプリで使うときにも要る。', cards=['matdoc', 'gr'], src=['c32_custmvt']),
   dict(n='MB_MIGO_BADI', miss=True, what='MIGO の画面に、項目の変更や画面の追加をする従来の BAdI。', care=[['LINE_MODIFY では、移転先の保管場所を変えられない。', 'k2']], cards=['gr', 'matdoc', 'badi'], src=['k28_migo']),
-  dict(n='MRM_CHECK_INVOICE_CLOUD', what='仕入先の請求書のヘッダと明細を、自分の条件でチェックする（クラウド BAdI）。', care=[['請求書を作るときに加えて、取り消すときにも呼ばれる（SAP コミュニティの回答）。', 'k3']], cards=['iv'], src=['c32_mrmchk']),
+  dict(n='MRM_CHECK_INVOICE_CLOUD', what='仕入先の請求書のヘッダと明細を、自分の条件でチェックする（クラウド BAdI）。', care=[['SAP ヘルプには、取消のときに呼ばれるかは書かれていない。取消で動かしたくないチェックは、取消の操作でもテストする。', 'k3']], cards=['iv'], src=['h37_mrmchk']),
   dict(n='MRM_ERS_DATA_MODIFY_CE', what='自動の請求書照合（ERS）で作る請求書のデータ（参照・転記日付・請求書日付など）を変える。', cards=['iv', 'ers'], src=['k32_ers']),
   dict(n='MRM_WORKFLOW_AGENTS', what='仕入先の請求書のワークフローで、承認する人を決める。', care=[['承認する人を決められないと、「Recipient role with id ... cannot be resolved」のエラーになる。', 'k1']], cards=['iv'], src=['k32_mrmwf']),
   dict(n='LOG_EDI_MM_INVOICE_CE_MAP', what='SOAP の API（InvoiceRequest_In）で受ける仕入先の請求書のデータを変える（転記日付など）。', care=[['この SOAP の API にだけ結びついている。ほかの API で作る請求書では呼ばれない。', 'k2']], cards=['iv'], src=['k32_ivmap', 'k32_ivmap2']),

@@ -104,10 +104,10 @@ MIGO = [
  dict(g='マスタ', items=[
    dict(n='Customer（得意先）', tech='', what='得意先のマスタ。仕入先も、同じように移行オブジェクトがある。', cards=['bp'], k='k1', src=['h25_migpdf']),
    dict(n='Material・Product（品目）', tech='SIF_MATERIAL・SIF_PRODUCT', what='品目のマスタ。Public では Product。組織のレベルを足す（extend）オブジェクトもある。', cards=['mat'], k='k1', src=['k25_matprod']),
-   dict(n='Purchasing info record（購買情報）', tech='SIF_PURCH_INFREC', what='仕入先と品目ごとの購買の条件。', cards=['inforec'], k='k2', src=['c25_mig']),
-   dict(n='Source list（供給元一覧）', tech='SIF_SOURCE_LIST', what='品目をどこから買ってよいかの一覧。', cards=['srclist'], k='k2', src=['c25_mig']),
-   dict(n='Activity type（活動タイプ）', tech='SIF_LSTAR_CREATE', what='管理会計の活動タイプ。', cards=['acttype'], k='k2', src=['c25_mig']),
-   dict(n='Exchange rate（為替レート）', tech='SIF_EXCH_RATE', what='通貨の換算のレート。', cards=['exrate'], k='k2', src=['c25_mig']),
+   dict(n='Purchasing info record（購買情報）', tech='SIF_PURCH_INFREC', what='仕入先と品目ごとの購買の条件。', cards=['inforec'], k='k2', src=['h25_migpdf', 'c25_mig']),
+   dict(n='Source list（供給元一覧）', tech='SIF_SOURCE_LIST', what='品目をどこから買ってよいかの一覧。', cards=['srclist'], k='k2', src=['h25_migpdf', 'c25_mig']),
+   dict(n='Activity type（活動タイプ）', tech='SIF_LSTAR_CREATE', what='管理会計の活動タイプ。', cards=['acttype'], k='k2', src=['h25_migpdf', 'c25_mig']),
+   dict(n='Exchange rate（為替レート）', tech='SIF_EXCH_RATE', what='通貨の換算のレート。', cards=['exrate'], k='k2', src=['h25_migpdf', 'c25_mig']),
    dict(n='Fixed asset（固定資産）', tech='SIF_FIXED_ASSET・SIF_FIXED_ASST_M', what='固定資産のマスタと残高。新しい版では、マスタと転記のオブジェクトに分かれている。', cards=['aa'], k='k1', src=['k25_fa', 'h25_migpdf'])]),
  dict(g='残高・未決済の明細', items=[
    dict(n='G/L account balance（G/L 勘定の残高）', tech='SIF_GL_BALANCES', what='G/L 勘定の残高。', cards=['gl', 'carryfwd'], k='k1', src=['k25_glap', 'c25_mig']),
@@ -116,8 +116,8 @@ MIGO = [
    dict(n='Bank account balance（銀行口座の残高）', tech='', what='銀行の口座の残高。', cards=['housebank'], k='k1', src=['h25_migpdf']),
    dict(n='Material inventory balance（在庫の残高）', tech='SIF_INVENTORYBAL・SIF_INVENTORY_2', what='移行の日の在庫の数量と金額。古い版のテンプレートには転記日付の列がなく、移行した日が転記日付になる。', cards=['matdoc', 'mvt'], k='k1', src=['k25_inv', 'k25_invpd'])]),
  dict(g='未完了の伝票', items=[
-   dict(n='Purchase order（購買発注：未完了だけ）', tech='SIF_PURCH_ORDER', what='まだ入庫や請求の終わっていない購買発注。', cards=['po'], k='k2', src=['c25_mig']),
-   dict(n='Sales order（受注：未完了だけ）', tech='SIF_SALES_ORDER', what='まだ出荷や請求の終わっていない受注。', cards=['so'], k='k2', src=['c25_mig'])]),
+   dict(n='Purchase order（購買発注：未完了だけ）', tech='SIF_PURCH_ORDER', what='まだ入庫や請求の終わっていない購買発注。', cards=['po'], k='k2', src=['h25_migpdf', 'c25_mig']),
+   dict(n='Sales order（受注：未完了だけ）', tech='SIF_SALES_ORDER', what='まだ出荷や請求の終わっていない受注。', cards=['so'], k='k2', src=['h25_migpdf', 'c25_mig'])]),
 ]
 MIGNOTE = '移行オブジェクトの名前・技術名・使える方法（ファイル・ステージングテーブル・直接の移行）は、版と提供形態で変わります。SAP ヘルプの「Migration Objects for SAP S/4HANA」の、使う版の一覧で確かめてください。移す順番（組織とマスタ → 残高 → 未完了の伝票）と、移したあとの照合（件数・金額）は、作成者の説明です。'
 
@@ -179,4 +179,4 @@ SODTERM = [
 SODNOTE = 'どの組み合わせを分けるべきかは、会社の内部統制と監査の判断です（要専門家確認）。「SAP Learning」とある2つ以外の例は、内部統制の実施基準の考え方（承認・記録・資産の管理を分ける）にもとづく作成者の説明です。'
 
 # 各ビューの全体の出典
-STDSRC = dict(scope=['k25_pnav', 'l25_stockproc', 'l25_bd9'], api=['d25_hub', 'c25_gw'], mig=['l25_migcl', 'h25_migpdf'], auth=['h25_fiauth', 'h25_crm', 'h25_mseg'], sod=['l25_acrule', 'g_ic_fsa'])
+STDSRC = dict(scope=['k25_pnav', 'l25_stockproc', 'l25_bd9'], api=['d25_hub', 'h34_fioimpl', 'h34_v4grp'], mig=['l25_migcl', 'h25_migpdf'], auth=['h25_fiauth', 'h25_crm', 'h25_mseg'], sod=['l25_acrule', 'g_ic_fsa'])

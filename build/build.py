@@ -146,6 +146,11 @@ from dev36 import STEPNOTE36, STEP36, MAP36, MAPNX36, FLOWS36, CODES36, NEW36, T
 for m_ in MAP35:
     m_['nx'] = m_['nx'] + [x_ for x_ in MAPNX36.get(m_['id'], []) if x_ not in m_['nx']]
 MAP35 = MAP35 + MAP36; FLOWS35 = FLOWS35 + FLOWS36; STEP35 = STEP35 + STEP36; DEVNOTE35['step'] = STEPNOTE36
+from sources37 import S37, DROP37
+from dev37 import MAP37, MAPNX37, FLOWS37
+for m_ in MAP35:
+    m_['nx'] = m_['nx'] + [x_ for x_ in MAPNX37.get(m_['id'], []) if x_ not in m_['nx']]
+MAP35 = MAP35 + MAP37; FLOWS35 = FLOWS35 + FLOWS37
 _cdsn = {x_['n'] for g_ in DEVC for x_ in g_['items']}
 assert set(CDSIN35) <= _cdsn and set(CARE35) <= _cdsn and set(APIENT35) <= {x_['n'] for g_ in DEVAPI for x_ in g_['items']}
 for g_ in DEVC:
@@ -164,7 +169,8 @@ assert not set(NT33) & set(NT); NT.update(NT33); NTSRC.update(NTSRC33); NREF.upd
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35); S.update(S36)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35); S.update(S36); S.update(S37)
+for k_ in DROP37: S.pop(k_, None)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -797,7 +803,8 @@ for mk in ('m', 'y'):
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
 used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, DEVHOW, DEVI, DEVA, DEVAPICARE, DEVAPI, DEVAUTH, MAP35, STEP35, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, MIGO, AUTH, SOD, STDSRC, SIMPL, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) + list(S35) + list(S36) if '"' + k + '"' not in used]
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) + list(S35) + list(S36) + list(S37) if '"' + k + '"' not in used]
+unused = [k for k in unused if k not in DROP37]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -963,6 +970,8 @@ js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
 assert tpl.count('__DATA__') == 1
+import theme
+tpl = theme.apply(tpl)
 html = tpl.replace('__DATA__', js)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)

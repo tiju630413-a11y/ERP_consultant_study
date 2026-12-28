@@ -13,7 +13,7 @@ DEVAPICARE = dict(care=[
   ['非推奨（Deprecated）になった API には、後継の API が示される。SAP は非推奨にしてから少なくとも12か月は残し、そのあと使えなくする（Decommissioned）。リリースされた CDS ビューも、同じく12か月が目安。', 'k1'],
   ['API の資料（SAP ヘルプ）は英語だけ。項目や操作は、SAP Business Accelerator Hub（api.sap.com）でも見られる（サンドボックスで試すには API キーが要る）。', 'k1'],
   ['Public の S/4HANA では、通信の取り決め（Communication Arrangement）で API を使えるようにする。', 'k2'],
-], src=['h34_apiroot', 'h34_fioimpl', 'h34_v4grp', 'h34_srvsv', 'h34_pov4', 'h34_plnord', 'h34_podep', 'h34_cdslife', 'd25_hub', 'c25_gw'])
+], src=['h34_apiroot', 'h34_fioimpl', 'h34_v4grp', 'h34_srvsv', 'h34_pov4', 'h34_plnord', 'h34_podep', 'h34_cdslife', 'd25_hub', 'h35_actv2'])
 
 def A(n, t, what, cards, src, care=(), tags=(), au=(), v='', p=''):
     return dict(n=n, t=t, what=what, cards=list(cards), src=list(src), care=[list(c) for c in care], tags=list(tags), au=list(au), v=v, p=p, lv='')
@@ -201,7 +201,7 @@ TROUBLES34 = [
  dict(id='t_odatanouse', g='開発・拡張', title='標準の OData の API を呼べない（サービスが使えない）', msg='', en='', type='動き', who=['basis', 'dev'],
   cause=['サービスが有効になっていない（オンプレミスでは、V2 は /IWFND/MAINT_SERVICE、V4 はサービスグループを /IWFND/V4_ADMIN で公開する）。', '呼ぶユーザーに、S_SERVICE の権限がない。'],
   check=['有効なサービスの一覧に、その API があるか', 'システムエイリアスの設定', 'SU53（S_SERVICE が出ていないか）'],
-  fix=['サービスを有効にし、呼ぶユーザーのロールに S_SERVICE と業務の権限を足す。'], k='k2', cards=['odata'], why=[], src=['h34_fioimpl', 'h34_v4grp', 'h34_srvsv', 'c25_gw']),
+  fix=['サービスを有効にし、呼ぶユーザーのロールに S_SERVICE と業務の権限を足す。'], k='k2', cards=['odata'], why=[], src=['h34_fioimpl', 'h34_v4grp', 'h34_srvsv', 'h35_actv2']),
  dict(id='t_authnochk', g='開発・拡張', title='アドオンの権限チェックが効かない（だれでも通る）', msg='', en='', type='動き', who=['dev'],
   cause=['AUTHORITY-CHECK を更新タスクの中で呼んでいる（更新タスクの中では、調べずに 0 を返す）。', 'チェックの印が「調べない」になっていて、調べずに 0 を返している。'],
   check=['AUTHORITY-CHECK を呼ぶ場所（更新タスクの中か）', 'SU24 のチェックの印', 'テストに使ったユーザーのロールの値（* になっていないか）'],

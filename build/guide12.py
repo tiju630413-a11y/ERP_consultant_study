@@ -198,7 +198,7 @@ G('g_env', '保守と運用', 'テストの環境と本番のデータ', '本番
 G('g_jp', '日本の商習慣', '日本の商習慣と SAP の対応', '日本の会社でよく聞く習慣が、SAP では何にあたるかの一覧です。くわしくはカードを開いてください。', ['new', 'young', 'sales'],
   [['使い方', 'k3', ['ヒアリングで習慣の名前が出たら、この表で SAP の言葉におきかえて、カードと質問集で中身を確かめる。']],
    ['日本向けの機能', 'k1', ['締め請求は、日本向けの Invoice Summary で、月の請求書の作成と入金の消込を支える。入金は、全銀の形式の電子の取引明細で消し込める。']]],
-  ['isj', 'zengin', 'taxround', 'bankfee', 'shime', 'tegata', 'kenshu', 'akakuro'], ['x13_isj', 'x13_isjclr', 'x13_zengin', 'g_inv_round', 'g_tori_fee', 'x13_jploc'],
+  ['isj', 'zengin', 'taxround', 'bankfee', 'shime', 'tegata', 'kenshu', 'akakuro'], ['x13_isj', 'x13_isjclr', 'x13_zengin', 'g_inv_round', 'g_tori_fee'],
   tbl=[['日本の習慣', 'SAP では', 'カード'],
        ['締め請求（月の請求書）', '日本向けの Invoice Summary', 'isj'],
        ['月末締め・翌月末払い', '支払条件（基準日・日付の制限）', 'payterm'],
