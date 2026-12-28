@@ -359,8 +359,29 @@ details.sd summary{color:var(--data);cursor:pointer}
 .scj{color:var(--ink2);font-size:calc(13px*var(--z));margin:3px 0 2px}
 .scs{margin:2px 0 4px 1.3em;padding:0;font-size:calc(13px*var(--z));line-height:1.6}
 .scl{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0 2px;font-size:calc(12.5px*var(--z));color:var(--ink2)}
-.edb{font-size:calc(11px*var(--z));font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap;background:var(--datab);color:var(--data)}
-.edb.pub{background:var(--monob);color:var(--mono)}
+.edg{font-size:calc(11px*var(--z));font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap;background:var(--datab);color:var(--data)}
+.edg.pub{background:var(--monob);color:var(--mono)}
+.edg.dep{background:#fdf0e6;color:#8a4b10}
+.sxbs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.scj small.sxjn{display:inline-block;margin-left:6px;font-size:calc(11px*var(--z));color:var(--mut);font-weight:400}
+.sxrl{margin:2px 0 4px}.sxrl .chip .ct{margin-left:5px;font-size:calc(11px*var(--z))}
+.sxs{margin:2px 0 8px}
+.sxsh{font-weight:700;font-size:calc(13px*var(--z));margin:12px 0 2px;color:var(--ink2)}
+ol.sxst{margin:2px 0 6px;padding-left:1.7em}
+ol.sxst li{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.5}
+ol.sxst li:last-child{border-bottom:0}
+ol.sxst li b{font-size:calc(13.5px*var(--z));overflow-wrap:anywhere}
+.sxo{display:inline-block;margin-left:6px;font-size:calc(11px*var(--z));padding:0 6px;border-radius:6px;background:#f1f3f5;color:var(--mut);vertical-align:1px;white-space:nowrap}
+.sxm{display:block;font-size:calc(12.5px*var(--z));color:var(--ink2);overflow-wrap:anywhere;margin-top:1px}
+.sxm i{font-style:normal;display:inline-block;min-width:2.9em;color:var(--mut);font-size:calc(11.5px*var(--z))}
+details.sxsec{border-top:1px solid var(--line)}details.sxsec:last-of-type{border-bottom:1px solid var(--line)}
+details.sxsec>summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:calc(13px*var(--z));color:var(--ink2)}
+details.sxsec>summary .ct{margin-left:6px;font-weight:400}
+.sxf{font-size:calc(12.5px*var(--z));background:var(--acc2);padding:6px 8px;border-radius:8px;margin:4px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sxn{font-size:calc(12.5px*var(--z));color:var(--ink2);margin:4px 0}
+.sxrole>details .chips{margin:0 0 10px}
+dl.sxpd div{padding:5px 0}dl.sxpd dd small{color:var(--mut);margin-left:6px}
+.bpq .mlabel{margin-top:8px}
 .bpl{margin:8px 0 2px;font-size:calc(13px*var(--z));display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
 .bpl a{padding:4px 0;text-decoration:none;font-weight:700}
 .bpl small{color:var(--mut);font-size:calc(11.5px*var(--z))}
@@ -850,7 +871,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'bp', auv:'obj', bq:'', bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
+const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'bp', auv:'obj', bq:'', sxq:'', sxr:{}, bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
 const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -1830,14 +1851,17 @@ const careList = a => a.length ? `<div class="mlabel">注意</div><ul class="fit
 const seeAlso = ids => { const l = ids.filter(x => C[x]); return l.length ? `<h3>あわせて見る</h3><div class="chips">${l.map(cardChip).join('')}</div>` : ''; };
 // ---------- SAP Best Practices の資料と使い方 ----------
 const PNS = id => 'https://me.sap.com/processnavigator/globalSearch/' + encodeURIComponent(id);
-const edB = ed => ed === 'pub' ? '<span class="edb pub">Public だけ</span>' : '<span class="edb">Private・Public</span>';
+const edB = ed => ed === 'pub' ? '<span class="edg pub">Public だけ</span>' : '<span class="edg">Private・Public</span>';
 const SCI = new Set(STD.scope.flatMap(g => g.items.map(x => x.id)));
-const BXI = STD.bpIdx.flatMap((g, gi) => g.items.map(it => ({id: it[0], en: it[1], jp: it[2], cards: it[3], g: g.g, gi})));
+const SX = STD.sx;
+const BXI = Object.entries(SX.it).map(([id, x]) => ({id, en: x.en, jp: x.jp, cards: x.c, f: x.f, d: x.d, g: SX.doms[x.d[0]].g, gi: x.d[0]}));
 const BXM = Object.fromEntries(BXI.map(x => [x.id, x]));
 const SCM = Object.fromEntries(STD.scope.flatMap(g => g.items).map(x => [x.id, x]));
 const bpName = id => SCM[id] ? SCM[id].jp.split('（')[0] : BXM[id] ? BXM[id].jp.split('（')[0].split('。')[0] : id;
 const bpChip = id => `<button class="chip" data-stdgo="${SCM[id] ? 'sc' : 'bx'}:${esc(id)}">${esc(id)} ${esc(bpName(id))}</button>`;
-const bxRow = x => `<div class="bxr" id="bx-${esc(x.id)}"><code>${esc(x.id)}</code><div class="bxt"><b>${esc(x.en)}</b><small>${esc(x.jp)}</small></div><a class="bxa" href="${PNS(x.id)}" target="_blank" rel="noopener" aria-label="${esc(x.id)} を Process Navigator で開く">開く ↗</a>${x.cards.length || SCI.has(x.id) ? `<div class="chips">${SCI.has(x.id) ? `<button class="chip" data-stdgo="sc:${esc(x.id)}">くわしい説明</button>` : ''}${x.cards.map(cardChip).join('')}</div>` : ''}</div>`;
+const sxB = x => (x.f && x.f.includes('b') ? '<span class="edg">Public にも</span>' : '') + (x.f && x.f.includes('d') ? '<span class="edg dep">Public は非推奨</span>' : '');
+const bxRow = (x, a = 1) => `<div class="bxr"${a ? ` id="bx-${esc(x.id)}"` : ''}><code>${esc(x.id)}</code><div class="bxt"><b>${esc(x.en)}</b><small>${esc(x.jp)}</small>${x.f ? `<span class="sxbs">${sxB(x)}</span>` : ''}</div><a class="bxa" href="${PNS(x.id)}" target="_blank" rel="noopener" aria-label="${esc(x.id)} を Process Navigator で開く">開く ↗</a>${(x.cards || []).length || SCI.has(x.id) ? `<div class="chips">${SCI.has(x.id) ? `<button class="chip" data-stdgo="sc:${esc(x.id)}">${SX.ts[x.id] ? '流れの表を見る' : 'くわしい説明'}</button>` : ''}${(x.cards || []).map(cardChip).join('')}</div>` : ''}</div>`;
+const SXR = (() => { const m = {}; Object.entries(SX.ts).forEach(([id, t]) => t.secs.forEach(s => s.r.forEach(r => r[1].split(' / ').filter(Boolean).forEach(o => { const e = m[o] = m[o] || {}; e[id] = (e[id] || 0) + 1; })))); return Object.entries(m).map(([o, v]) => [o, Object.entries(v)]).sort((a, b) => b[1].length - a[1].length || b[1].reduce((s, e) => s + e[1], 0) - a[1].reduce((s, e) => s + e[1], 0)); })();
 function bpFind() {
   const q0 = (V.bq || '').trim(); if (!q0) return ''; const q = /^[0-9a-z]{3}$/i.test(q0) ? q0.toUpperCase() : q0;
   const n = norm(q), hit = x => norm(x.id) === n || norm([x.id, x.en, x.jp].join(' ')).includes(n);
@@ -1864,9 +1888,8 @@ function stdBp() {
     + (u.doc ? `<div class="btns"><button class="btn ghost" data-dcgo="${u.doc}">書き方の例：${esc((D.docs.list.find(d => d.id === u.doc) || {t:''}).t)}</button></div>` : '')
     + (u.id === 'edu' ? `<div class="btns"><button class="btn ghost" data-go="review|rv=train">研修シナリオ（実機で1件通す）を見る</button></div>` : '')
     + `${srcDet(u.src)}</details>`).join('');
-  h += `<h3 id="bp-idx">業務ごとの番号の一覧（Private 2025-FPS2）</h3><div class="warn">${esc(STD.bpIdxNote)}</div><div class="chips sjump">${STD.bpIdx.map((g, i) => `<button class="chip" data-sjump="bxg-${i}">${esc(g.g)}（${g.items.length}）</button>`).join('')}</div>`
-    + STD.bpIdx.map((g, i) => `<details class="bxg" id="bxg-${i}"><summary><b>${esc(g.g)}</b><span class="ct">${esc(g.dom)}・全部で ${g.n}</span></summary>${g.items.map((it, j) => bxRow(BXI.find(x => x.id === it[0]))).join('')}</details>`).join('')
-    + srcDet(['p38_pnpri']);
+  h += `<h3 id="bp-idx">業務ごとの番号の一覧</h3><p class="note">Private 2025-FPS2（日本）の ${SX.priTotal} 件を、業務の領域ごとに「スコープ項目」のタブに全部並べました。担当者（ロール）とアプリでも探せます。Public 2608（日本）は ${SX.pubTotal} 件です。</p>`
+    + `<div class="btns"><button class="btn ghost" data-stdgo="sx:idx">全部の番号の一覧（${SX.priTotal} 件）を開く</button><button class="btn ghost" data-stdgo="sx:role">担当者（ロール）から探す</button></div>` + srcDet(['p38_pnpri', 'p39_pnpri']);
   return h + seeAlso(['bestp', 'fts', 'testcase', 'calm', 'activate', 'testtype']);
 }
 function viewStd() {
@@ -1874,16 +1897,60 @@ function viewStd() {
   const h = `<div class="seg tabs">${SDV.map(([k, n]) => `<button data-sdv="${k}" aria-pressed="${v === k}">${n}</button>`).join('')}</div>`;
   return h + (v === 'bp' ? stdBp() : v === 'mig' ? stdMig() : v === 'ind' ? stdInd() : v === 'simpl' ? stdSimpl() : v === 'job' ? stdJob() : stdScope());
 }
+function sxSteps(id) {
+  const t = SX.ts[id], ro = (V.sxr || {})[id] || '', hit = r => !ro || r[1].split(' / ').includes(ro);
+  const n = t.secs.reduce((a, s) => a + s.r.length, 0), fold = n > 24 && !ro && t.secs.length > 1;
+  let h = ro ? `<p class="sxf"><span>「${esc(ro)}」のステップだけを表示しています。</span><button class="chip" data-sxr="${esc(id)}|">すべて表示</button></p>` : '';
+  h += t.secs.map((s, si) => { const rs = s.r.filter(hit); if (!rs.length) return '';
+    const body = `<ol class="sxst">${rs.map(r => `<li><b>${esc(r[0])}</b>${r[3] ? '<span class="sxo">任意</span>' : ''}${r[1] ? `<span class="sxm"><i>担当</i>${esc(r[1])}</span>` : ''}${r[2] ? `<span class="sxm"><i>操作</i>${esc(r[2])}</span>` : ''}</li>`).join('')}</ol>`;
+    return fold ? `<details class="sxsec"${si === 0 ? ' open' : ''}><summary>${esc(s.t || 'はじめの流れ')}<span class="ct">${rs.length}</span></summary>${body}</details>` : (s.t ? `<div class="sxsh">${esc(s.t)}</div>` : '') + body; }).join('');
+  if (t.notes.length && !ro) h += `<ul class="fit sxn">${t.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return h;
+}
+function sxTs(x) {
+  const t = SX.ts[x.id], ro = (V.sxr || {})[x.id] || '', rl = {}, n = t.secs.reduce((a, s) => a + s.r.length, 0);
+  t.secs.forEach(s => s.r.forEach(r => r[1].split(' / ').filter(Boolean).forEach(o => { rl[o] = (rl[o] || 0) + 1; })));
+  return `<div class="mlabel">目的</div><p>${lk(t.aim)}</p>` + (x.what && x.what !== t.aim ? `<div class="mlabel">ポイント</div><p>${lk(x.what)}</p>` : '')
+    + `<div class="mlabel">担当者（ロール）・押すとその人のステップだけ</div><div class="chips sxrl">${Object.entries(rl).map(([o, c]) => `<button class="chip" data-sxr="${esc(x.id)}|${esc(o)}" aria-pressed="${ro === o}">${esc(o)}<span class="ct">${c}</span></button>`).join('')}</div>`
+    + `<div class="mlabel">業務のステップと SAP の操作（${n}）</div><div class="sxs" id="sxs-${esc(x.id)}">${sxSteps(x.id)}</div>`;
+}
+function sxFind() {
+  const q0 = (V.sxq || '').trim(); if (!q0) return '';
+  const q = /^[0-9a-z]{3}$/i.test(q0) ? q0.toUpperCase() : q0, n = norm(q);
+  const it = BXI.filter(x => norm(x.id) === n || norm([x.id, x.en, x.jp].join(' ')).includes(n));
+  const ro = SXR.find(r => norm(r[0]) === n);
+  const st = Object.entries(SX.ts).map(([id, t]) => [id, t, t.secs.flatMap(s => s.r).filter(r => norm(r.slice(0, 3).join(' ')).includes(n))]).filter(e => e[2].length);
+  let h = '';
+  if (it.length) h += `<div class="mlabel">番号と名前（${it.length}）</div>` + it.slice(0, 10).map(x => bxRow(x, 0)).join('') + (it.length > 10 ? `<p class="note">ほかに ${it.length - 10} 件。ことばを足して絞るか、下の「全部の番号」を見てください。</p>` : '');
+  if (st.length) h += `<div class="mlabel">流れの表のステップ（${st.reduce((a, e) => a + e[2].length, 0)}）</div>` + st.map(([id, t, rs]) => { const rr = ro ? rs.filter(r => r[1].split(' / ').includes(ro[0])) : []; return `<div class="bxr"><code>${esc(id)}</code><div class="bxt"><b>${esc(t.jp)}</b><small>${rs.slice(0, 3).map(r => esc(r[0]) + (r[1] ? '（' + esc(r[1]) + '）' : '')).join('・')}${rs.length > 3 ? ` ほか ${rs.length - 3}` : ''}</small></div><span></span><div class="chips"><button class="chip" data-sxgo="${esc(id)}|${rr.length ? esc(ro[0]) : ''}">${rr.length ? '「' + esc(ro[0]) + '」のステップを見る（' + rr.length + '）' : '流れの表を見る（' + rs.length + '）'}</button></div></div>`; }).join('');
+  if (!h) h = `<p class="note">このツールの一覧にはありません。番号は 3 けた（例：BD9）、名前は英語か日本語の一部で探せます。</p>`;
+  return h + `<p class="bpl"><a href="${PNS(q)}" target="_blank" rel="noopener">「${esc(q)}」を Process Navigator で検索する ↗</a><small>SAP for Me のサインインが要る</small></p>`;
+}
+const sxRoles = () => `<h3 id="sx-role">担当者（ロール）から探す</h3><p class="note">流れの表（${Object.keys(SX.ts).length} 件）に出てくるビジネスロールです。番号を押すと、そのロールのステップだけを表示します。かっこの数はステップの数です。ロールの名前はテストスクリプトのままです。</p>`
+  + `<div class="sxrole">${SXR.map(([o, l]) => `<details class="bxg"><summary><b>${esc(o)}</b><span class="ct">${l.length} 件・${l.reduce((a, e) => a + e[1], 0)} ステップ</span></summary><div class="chips">${l.map(([id, c]) => `<button class="chip" data-sxgo="${esc(id)}|${esc(o)}">${esc(id)} ${esc(SX.ts[id].jp)}（${c}）</button>`).join('')}</div></details>`).join('')}</div>`;
+const sxIdx = () => `<h3 id="sx-idx">全部の番号（Private 2025-FPS2・日本・${SX.priTotal} 件）</h3><div class="warn">${esc(SX.note)}</div><div class="chips sjump">${SX.doms.map((g, i) => `<button class="chip" data-sjump="bxg-${i}">${esc(g.g)}（${g.n}）</button>`).join('')}</div>`
+  + SX.doms.map((g, i) => `<details class="bxg" id="bxg-${i}"><summary><b>${esc(g.g)}</b><span class="ct">${esc(g.d)}・${g.n} 件</span></summary>${g.ids.map(id => bxRow(BXM[id], BXM[id].d[0] === i)).join('')}</details>`).join('') + srcDet(['p39_pnpri']);
+const sxPub = () => `<h3 id="sx-pub">Public 2608（日本）の数</h3><p class="note">${esc(SX.pubNote)}</p><details class="bxg" id="sx-pubdom"><summary><b>領域ごとの件数</b><span class="ct">${SX.pubDom.length} の領域・のべ ${SX.pubDom.reduce((a, r) => a + r[1], 0)} 件</span></summary><dl class="fncfg sxpd">${SX.pubDom.slice().sort((a, b) => b[1] - a[1]).map(r => `<div><dt>${esc(r[2])}</dt><dd>${r[1]} 件<small>${esc(r[0])}</small></dd></div>`).join('')}</dl></details>`
+  + `<details class="bxg" id="sx-pubonly"><summary><b>Public だけで確かめた番号（一部）</b><span class="ct">${SX.pubOnly.length} 件</span></summary>${SX.pubOnly.map(r => `<div class="bxr"><code>${esc(r[0])}</code><div class="bxt"><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div><a class="bxa" href="${PNS(r[0])}" target="_blank" rel="noopener" aria-label="${esc(r[0])} を Process Navigator で開く">開く ↗</a>${SCI.has(r[0]) ? `<div class="chips"><button class="chip" data-stdgo="sc:${esc(r[0])}">くわしい説明</button></div>` : ''}</div>`).join('')}</details>` + srcDet(['p39_pnpub']);
 function stdScope() {
-  let h = `<p class="lead">SAP Best Practices の標準の業務の流れ（スコープ項目）を、業務の領域ごとに並べました。ID・英語の名前・中身と、関係するカードです。テストスクリプトの出し方と、もっと多くの番号の一覧は「資料と使い方」にあります。</p><div class="btns"><button class="btn ghost" data-sdv="bp">資料と使い方を見る</button></div><div class="warn" style="margin-bottom:10px">${esc(STD.scopeNote)}</div>${jumpChips(STD.scope, 'sg')}`;
+  const nS = STD.scope.reduce((a, g) => a + g.items.length, 0), nT = Object.keys(SX.ts).length;
+  let h = `<p class="lead">SAP Best Practices の標準の業務の流れ（スコープ項目）です。おもな ${nS} 件にくわしい説明をつけ、そのうち ${nT} 件には、目的・担当者（ロール）・業務のステップ・SAP の操作（アプリ）の表があります。Private 2025-FPS2（日本）の ${SX.priTotal} 件は、下の「全部の番号」に並べました。</p>`;
+  h += `<div class="bpq"><label for="sxq">番号・名前・担当者・アプリで探す</label><input class="search" id="sxq" type="search" placeholder="例：BD9・返品・債務担当者・F0842A" value="${esc(V.sxq)}" autocomplete="off" spellcheck="false"><div id="sxres">${sxFind()}</div></div>`;
+  h += `<div class="chips sjump">${[['sx-flow', `くわしい説明（${nS}）`], ['sx-role', '担当者（ロール）から'], ['sx-idx', `全部の番号（${SX.priTotal}）`], ['sx-pub', 'Public の数']].map(([i, n]) => `<button class="chip" data-sjump="${i}">${n}</button>`).join('')}</div>`;
+  h += `<h3 id="sx-flow">くわしい説明のあるスコープ項目</h3><div class="warn" style="margin-bottom:8px">${esc(STD.scopeNote)}</div><div class="warn" style="margin-bottom:10px">${esc(SX.tsNote)}</div><div class="btns"><button class="btn ghost" data-sdv="bp">テストスクリプトの出し方・資料の使い方</button></div>${jumpChips(STD.scope, 'sg')}`;
   STD.scope.forEach((g, i) => {
     h += `<h3 id="sg-${i}">${esc(g.g)}</h3>` + (g.flow ? `<div class="btns"><button class="btn ghost" data-gofig="flow" data-gofl="${g.flow}" data-gomd="n">図解の流れで見る（${esc(D.flows[g.flow].name)}）</button></div>` : '');
-    h += g.items.map(x => `<div class="sci" id="sc-${esc(x.id)}"><div class="sch"><code>${esc(x.id)}</code><b>${esc(x.en)}</b>${edB(x.ed)}</div><div class="scj">${esc(x.jp)} ${kbadge(x.k, true)}</div><p>${lk(x.what)}</p>` +
+    h += g.items.map(x => { const ts = SX.ts[x.id];
+      return `<div class="sci" id="sc-${esc(x.id)}"><div class="sch"><code>${esc(x.id)}</code><b>${esc(x.en)}</b>${edB(x.ed)}</div><div class="scj">${esc(ts ? ts.jp : x.jp)}${ts ? '<small class="sxjn">SAP の日本語の名前</small>' : ''} ${kbadge(x.k, true)}</div>` +
+      (ts ? sxTs(x) : `<p>${lk(x.what)}</p>` +
       (x.steps ? `<div class="mlabel">流れ</div><ol class="scs">${x.steps.map(t => `<li>${lk(t)}</li>`).join('')}</ol>` : '') +
       (x.apps ? `<div class="mlabel">例のアプリ</div><ul class="fit">${x.apps.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '') +
-      (x.roles ? `<div class="mlabel">ビジネスロールの例</div><p class="scr">${x.roles.map(esc).join('・')}</p>` : '') +
-      `<div class="mlabel">カード</div><div class="chips">${x.cards.map(cardChip).join('')}</div><p class="bpl"><a href="${PNS(x.id)}" target="_blank" rel="noopener">Process Navigator で ${esc(x.id)} を開く ↗</a><small>サインインが要る</small></p>${srcDet(x.src)}</div>`).join('');
+      (x.roles ? `<div class="mlabel">ビジネスロールの例</div><p class="scr">${x.roles.map(esc).join('・')}</p>` : '')) +
+      `<div class="mlabel">カード</div><div class="chips">${x.cards.map(cardChip).join('')}</div><p class="bpl"><a href="${PNS(x.id)}" target="_blank" rel="noopener">Process Navigator で ${esc(x.id)} を開く ↗</a><small>サインインが要る</small></p>`
+      + (ts ? `<p class="bpl"><a href="${esc(ts.url)}" target="_blank" rel="noopener">テストスクリプト「${esc(ts.jp)} (${esc(x.id)}_JP)」を開く ↗</a><small>サインインなしで読める・Public 2608</small></p>` : '')
+      + `${srcDet(x.src)}</div>`; }).join('');
   });
+  h += sxRoles() + sxIdx() + sxPub();
   return h + seeAlso(['bestp', 'fts', 'activate', 'testcase']) + srcDet(STD.src.scope);
 }
 function stdMig() {
@@ -2419,6 +2486,7 @@ function searchSecs(q) {
   R.std = (has(q, ['SAP Best Practices ベストプラクティス テストスクリプト test script アクセラレータ accelerator Process Navigator プロセスナビゲーター スコープ項目 スコープアイテム ソリューションプロセス Word Excel Cloud ALM フロー図 セットアップ タスクチュートリアル']) ? [stdItem('bp', 'top', 'SAP Best Practices の資料と使い方', 'テストスクリプト（Word・Excel）の出し方・場面ごとの使い方・番号の一覧')] : [])
     .concat(STD.scope.flatMap(g => g.items).filter(x => has(q, [x.id, x.en, x.jp, x.what, (x.steps || []).join(' '), (x.apps || []).join(' '), (x.roles || []).join(' ')])).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en)))
     .concat(BXI.filter(x => !SCI.has(x.id) && has(q, [x.id, x.en, x.jp, x.g])).map(x => stdItem('bx', x.id, x.id + '：' + x.jp, 'スコープ項目の一覧（' + x.g + '）・' + x.en)))
+    .concat(Object.entries(SX.ts).flatMap(([id, t]) => t.secs.flatMap(s => s.r).filter(r => has(q, r.slice(0, 3))).slice(0, 2).map(r => stdItem('sc', id, id + ' ' + t.jp + '：' + r[0], 'スコープ項目の流れ' + (r[1] ? '・' + r[1] : '') + (r[2] ? '・' + r[2] : '')))))
     .concat(STD.mig.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => has(q, [x.n, x.tech, x.what])).map(([x, k]) => stdItem('mg', k, x.n, '移行の対象' + (x.tech ? '・' + x.tech : ''))))
     .concat(STD.auth.flatMap(g => g.items).filter(x => has(q, [x.obj, x.name, x.what, x.fields.join(' ')])).map(x => stdItem('au', x.obj, x.obj + '：' + x.name, '権限オブジェクト')))
     .concat(STD.sod.map((x, i) => [x, i]).filter(([x]) => has(q, [x.a, x.b, x.risk, x.how, '職務分掌 SoD'])).map(([x, i]) => stdItem('sod', i, x.a + ' × ' + x.b, '職務分掌')))
@@ -2923,8 +2991,10 @@ document.addEventListener('click', e => {
   if (d.ecopy) { const mk = c => { t.dataset.msg = c; t.classList.add('copied'); setTimeout(() => t.classList.remove('copied'), 1600); }; try { navigator.clipboard.writeText(d.ecopy).then(() => mk('コピーしました'), () => mk('コピーできませんでした')); } catch (er) { mk('コピーできませんでした'); } return; }
   if (d.bizgo) { const [g, id] = d.bizgo.split(':'); V.card = null; V.tab = 'field'; V.fv = 'biz'; V.bzv = g; V.fm = null; V.gc = null; render(); const el = document.getElementById('bz-' + g + '-' + id); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.sjump) { const el = document.getElementById(d.sjump); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block:'start'}); } return; }
+  if ('sxr' in d) { const [id, ro] = d.sxr.split('|'); V.sxr = Object.assign({}, V.sxr, {[id]: ro && (V.sxr || {})[id] !== ro ? ro : ''}); const el = document.getElementById('sxs-' + id); if (el) el.innerHTML = sxSteps(id); document.querySelectorAll('#sc-' + id + ' .sxrl [data-sxr]').forEach(b => b.setAttribute('aria-pressed', String(V.sxr[id] === b.dataset.sxr.split('|')[1]))); const sc = document.getElementById('sc-' + id); if (sc && !ro) sc.scrollIntoView({block:'start'}); return; }
+  if ('sxgo' in d) { const [id, ro] = d.sxgo.split('|'); V.sxr = Object.assign({}, V.sxr, {[id]: ro || ''}); V.card = null; V.tab = 'field'; V.fm = null; V.gc = null; V.fv = 'std'; V.sdv = 'scope'; render(); const el = document.getElementById('sc-' + id); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.stdgo) { const i = d.stdgo.indexOf(':'), kd = d.stdgo.slice(0, i), id = d.stdgo.slice(i + 1); V.card = null; V.tab = 'field'; V.fm = null; V.gc = null;
-    if (kd === 'au' || kd === 'sod') { V.fv = 'auth'; V.auv = kd === 'sod' ? 'sod' : 'obj'; } else { V.fv = 'std'; V.sdv = kd === 'mg' ? 'mig' : kd === 'sm' || kd === 'smg' ? 'simpl' : kd === 'jb' || kd === 'jbg' ? 'job' : kd === 'bp' || kd === 'bx' || kd === 'bxg' || kd === 'bpu' ? 'bp' : 'scope'; }
+    if (kd === 'au' || kd === 'sod') { V.fv = 'auth'; V.auv = kd === 'sod' ? 'sod' : 'obj'; } else { V.fv = 'std'; V.sdv = kd === 'mg' ? 'mig' : kd === 'sm' || kd === 'smg' ? 'simpl' : kd === 'jb' || kd === 'jbg' ? 'job' : kd === 'bp' || kd === 'bpu' ? 'bp' : 'scope'; }
     render(); const el = document.getElementById(kd + '-' + id); if (el) { if (el.tagName === 'DETAILS') el.open = true; const pd = el.parentElement && el.parentElement.closest('details'); if (pd) pd.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.cfg2) { V.cfg2 = d.cfg2; render(true); return; }
   if (d.cojump) { const el = document.getElementById('coj-' + d.cojump); if (el) el.scrollIntoView({block:'start'}); return; }
@@ -2989,7 +3059,7 @@ document.addEventListener('click', e => {
   if ('fcend' in d) { V.fc = null; render(); return; }
   if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } if (e.target.id === 'bpq') { V.bq = e.target.value; const r = $('#bpr'); if (r) r.innerHTML = bpFind(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } if (e.target.id === 'bpq') { V.bq = e.target.value; const r = $('#bpr'); if (r) r.innerHTML = bpFind(); } if (e.target.id === 'sxq') { V.sxq = e.target.value; const r = $('#sxres'); if (r) r.innerHTML = sxFind(); } });
 document.addEventListener('change', e => { if (e.target.id === 'dvm') { V.dm = e.target.value; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); } });
 document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
 $('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
