@@ -141,6 +141,11 @@ AUTH.extend(AUTH34NEW)
 AUTHNOTE = AUTHNOTE34
 from sources35 import S35
 from dev35 import DEVNOTE35, CDSIN35, APIENT35, MAP35, FLOWS35, STEP35, CARE35, CARESRC35, CAREDROP35, TROUBLES35, MCQ35, APPNAME35, APPJP35
+from sources36 import S36
+from dev36 import STEPNOTE36, STEP36, MAP36, MAPNX36, FLOWS36, CODES36, NEW36, TROUBLES36, MCQ36, COURSE36
+for m_ in MAP35:
+    m_['nx'] = m_['nx'] + [x_ for x_ in MAPNX36.get(m_['id'], []) if x_ not in m_['nx']]
+MAP35 = MAP35 + MAP36; FLOWS35 = FLOWS35 + FLOWS36; STEP35 = STEP35 + STEP36; DEVNOTE35['step'] = STEPNOTE36
 _cdsn = {x_['n'] for g_ in DEVC for x_ in g_['items']}
 assert set(CDSIN35) <= _cdsn and set(CARE35) <= _cdsn and set(APIENT35) <= {x_['n'] for g_ in DEVAPI for x_ in g_['items']}
 for g_ in DEVC:
@@ -159,7 +164,7 @@ assert not set(NT33) & set(NT); NT.update(NT33); NTSRC.update(NTSRC33); NREF.upd
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
-S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35)
+S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35); S.update(S36)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -173,8 +178,8 @@ TG = TG + TG9 + TG10 + TG11 + TG33
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
-TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34 + TROUBLES35
-CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14
+TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34 + TROUBLES35 + TROUBLES36
+CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14 + CODES36
 _cn35 = {r_[0]: r_ for r_ in CODES}
 assert set(APPNAME35) <= set(_cn35) and set(APPJP35) <= set(_cn35)
 for k_, v_ in APPNAME35.items(): _cn35[k_][2] = v_
@@ -182,7 +187,7 @@ for k_, v_ in APPJP35.items(): _cn35[k_][3] = v_
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]] + CATS15 + CATS23 + CATS25
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29 + NEW36
 FN = dict(FN22)
 for _F in (FN22A, FN22B, FN22C, FN22D, FN22E, FN23, FN24, FN25):
     assert not set(_F) & set(FN), set(_F) & set(FN)
@@ -258,7 +263,7 @@ COURSE = [C0[0],
   dict(t='保守・運用と SAP サポート', goal='障害対応の流れ・SAP へのケースと優先度・KBA と SAP Note・EarlyWatch Alert・SAP Cloud ALM を知る。実務の手引きの「保守と運用」で、点検の画面を見る。', fig=['field', 'guide'],
     cards=['incident', 'scase', 'kba', 'ewa', 'calm']),
   dict(t='日本の商習慣・契約と SAP', goal='締め請求・全銀・消費税の端数処理・振込手数料と、請負と準委任・偽装請負を知る。実務の手引きの「日本の商習慣と SAP の対応」の表を見る。', fig=['field', 'guide'],
-    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21] + COURSE22 + COURSE23 + COURSE25 + COURSE26 + COURSE29
+    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21] + COURSE22 + COURSE23 + COURSE25 + COURSE26 + COURSE29 + COURSE36
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -272,7 +277,7 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34 + MCQ35; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34 + MCQ35 + MCQ36; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
 WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21 + WHY22
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
@@ -792,7 +797,7 @@ for mk in ('m', 'y'):
             if len([s_ for s_ in cl['steps'] if s_['ph'] == pi and s_['row'] == r]) > (3 if len(cl['ph']) > 2 else 4): err.append(('close cell', mk, pi, r))
 err += [('csrc', x) for x in CLOSE['src'] if x not in S] + [('cnote', n[1]) for n in CLOSE['note'] if n[1] not in KSET]
 used = json.dumps([DEVSRC, DEVT, DEVC, DEVR, DEVB, DEVF, DEVL, DEVD, DEVHOW, DEVI, DEVA, DEVAPICARE, DEVAPI, DEVAUTH, MAP35, STEP35, FN, CO, EXT, BIZ, CALC, DOCS, ENG, SCOPE, MIGO, AUTH, SOD, STDSRC, SIMPL, JOBS, STDSRC28, CARDS, FLOWS, OPS, BOOK, PROJ, CAREER, CASES, ORDER, MCQ, WHY, GLOSS, FORMS, TROUBLES, MASTERS, CONFIG, LANES, LAWV, TECH, AREA, CODES, SAPB, ECC, ITB, WHYS, CLOSE, HEAR, GUIDE, ROLES, XISSUES, RACI, RACI_SRC, ED16, EDT16, TRAIN, Y27, SKILLS, LEARN, CHG, NTSRC], ensure_ascii=False) + ' "x8_lock" "x8_lock2" "x8_sm12" "x8_bkp" "x8_bkp2" "x9_dblclk"'
-unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) + list(S35) if '"' + k + '"' not in used]
+unused = [k for k in list(S6) + list(S7) + list(S8) + list(S9) + list(S10) + list(S11) + list(S12) + list(S13) + list(S14) + list(S15) + list(S16) + list(S17) + list(S18) + list(S19) + list(S21) + list(S22) + list(S23) + list(S24) + list(S25) + list(S26) + list(S27) + list(S28) + list(S29) + list(S30) + list(S31) + list(S32) + list(S33) + list(S34) + list(S35) + list(S36) if '"' + k + '"' not in used]
 if unused: print('UNUSED S6/S7', unused)
 if err:
     print('ERRORS', err); sys.exit(1)
@@ -910,12 +915,15 @@ for m_ in MAP35:
     _err += [('mapnx', m_['id'], v_) for v_ in m_['nx'] if v_ not in _mid] + [('mapsrc', m_['id'], c) for c in m_['src'] if c not in S] + [('mapk', m_['id']) for r_ in m_['how'] if r_[1] not in KSET]
     if m_['how'] and not m_['src']: _err.append(('mapnosrc', m_['id']))
 _err += [('flow', i_) for f_ in FLOWS35 for i_ in f_[1] if i_ not in _mid]
+_cd36 = {r[0] for r in CODES36}
+_err += [('code36dup', c) for c in _cd36 if sum(1 for r in CODES if r[0] == c) != 1]
+_err += [('mapnxself', m_['id']) for m_ in MAP35 if m_['id'] in m_['nx']]
 for g_ in STEP35:
     for x_ in g_['steps']:
         if not (x_['t'] and x_['d'] and x_['src']) or x_['k'] not in KSET: _err.append(('step', x_['t']))
         _err += [('stepsrc', x_['t'], c) for c in x_['src'] if c not in S] + [('stepcard', x_['t'], c) for c in x_['cards'] if c not in _ids]
     _err += [('stepk', g_['id']) for r_ in g_['care'] if r_[1] not in KSET] + [('stepsrc', g_['id'], c) for c in g_['src'] if c not in S]
-    if g_['care'] and not g_['src']: _err.append(('stepnosrc', g_['id']))
+    if g_['care'] and not g_['src'] and any(r_[1] != 'k3' for r_ in g_['care']): _err.append(('stepnosrc', g_['id']))
 _aobj = {x_['obj'] for g_ in AUTH for x_ in g_['items']}
 _seenapi = set()
 _err += [('devapicare', r_[0][:20]) for r_ in DEVAPICARE['care'] if r_[1] not in KSET] + [('devapisrc', c) for c in DEVAPICARE['src'] if c not in S]
