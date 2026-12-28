@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ERPコンサルタント学習ツール</title>
+<title>ERPコンサルタント学習ツール for SAP S/4HANA®</title>
 <meta name="description" content="SAP S/4HANA® 2025（オンプレミス）向けの非公式の学習ツール。購買〜支払・受注〜入金の伝票と会計のつながり、IT基礎とSAPの対応を、出典つきで学ぶ。">
 <meta name="theme-color" content="#14263d">
 <script>try{var j=JSON.parse(localStorage.getItem('erp-study-v1')||'null');if(j&&j.th==='d'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').setAttribute('content','#0b1118')}}catch(e){}</script>
@@ -23,6 +23,8 @@ button{font:inherit;color:inherit}
 a{color:var(--data)}
 #top{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px 14px;display:grid;grid-template-columns:1fr auto auto;column-gap:6px;align-items:center}
 #top h1{margin:0;font-size:calc(15.5px*var(--z));line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#top .sub b{font-weight:700;opacity:1}
+#top .tl{text-decoration:none;cursor:inherit}
 #top .sub{grid-column:1 / -1;font-size:calc(10.5px*var(--z));opacity:.8;line-height:1.35;margin-top:1px}
 .sw{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 6px 3px 9px;font-size:calc(12px*var(--z));white-space:nowrap;cursor:pointer;color:#fff}
 .sw i{width:26px;height:16px;border-radius:8px;background:rgba(255,255,255,.3);position:relative;display:inline-block;transition:.2s}
@@ -833,7 +835,7 @@ p.lead.lcl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   <h1><button class="hbtn" data-t="home" aria-label="ホームへ"><span class="tl">ERPコンサルタント学習ツール</span><span class="ts">ERPコンサル学習ツール</span></button></h1>
   <button class="hs" data-hsearch aria-label="ぜんぶからさがす"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></svg></button>
   <button class="sw" id="easy" aria-pressed="false" aria-label="やさしい版">やさしい版<i></i></button>
-  <div class="sub">SAP S/4HANA® 2025（オンプレミス）向け・非公式</div>
+  <div class="sub"><b>for SAP S/4HANA®</b> ・ 2025（オンプレミス）が対象 ・ 非公式</div>
 </header>
 <main id="app"></main>
 <button id="totop" aria-label="いちばん上へ" hidden>↑</button>
@@ -2887,7 +2889,7 @@ function viewAbout() {
   <h3>鮮度の管理</h3><ul><li>SAP S/4HANA 2025 の次の機能パック（FPS）が出たら、出典を見直します。</li><li>SAP Learning の講座の多くは版の表示がありません。クラウド版の講座からとった説明は「標準設定の場合」にしています。</li><li>ITパスポート試験のシラバスは Ver.6.4（2025年4月改訂）、基本情報技術者試験のシラバスは Ver.9.1 を参照しています。2027年4月から新しい試験制度になる予定です（IPA、2026年12月22日公開）。そのときに見直します。</li><li>SAP ECC と S/4HANA の保守の期限、提供形態の名前（SAP Cloud ERP など）は変わることがあります。SAP の発表があったら見直します。</li><li>法令・会計のカードには「改正と鮮度」（施行日・適用日・確認した資料・見直す時期）をのせています。改正や Q&A の改訂があったら見直します。</li></ul>
   <h3>出典</h3>${g}
   <div class="tm"><p>SAP、SAP S/4HANA、SAP HANA、SAP Fiori および本ツールで言及するその他の SAP の製品・サービスとそれぞれのロゴは、ドイツおよびその他の国における SAP SE（または SAP の関連会社）の商標または登録商標です。</p><p>SAP and other SAP products and services mentioned herein as well as their respective logos are trademarks or registered trademarks of SAP SE (or an SAP affiliate company) in Germany and other countries.</p><p>本ツールは非公式の学習用ツールで、SAP SE およびその関連会社が作成・承認・提供したものではありません。ITパスポート試験と基本情報技術者試験は IPA の試験です。本ツールは IPA とも関係ありません。官公庁・会計基準の設定主体・日本公認会計士協会・監査法人とも関係ありません。</p></div>
-  <p class="foot">ERPコンサルタント学習ツール ・ ${esc(D.ver)}</p></div>`;
+  <p class="foot">ERPコンサルタント学習ツール for SAP S/4HANA® ・ ${esc(D.ver)}</p></div>`;
 }
 // ---------- 描画 ----------
 function fitTop() { $('#app').style.top = $('#top').offsetHeight + 'px'; }

@@ -1,4 +1,4 @@
-// ERPコンサルタント学習ツール：一度ひらいたページをこのブラウザに残し、電波がなくても開けるようにする
+// ERPコンサルタント学習ツール for SAP S/4HANA®：一度ひらいたページをこのブラウザに残し、電波がなくても開けるようにする
 const V = '__V__';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', e => {

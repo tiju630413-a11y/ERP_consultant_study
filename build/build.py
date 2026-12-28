@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ERPコンサルタント学習ツール：データを検査して index.html・sw.js・manifest を作る
+# ERPコンサルタント学習ツール for SAP S/4HANA®：データを検査して index.html・sw.js・manifest を作る
 import json, sys, os, datetime, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources import S, GROUPS
@@ -1028,7 +1028,7 @@ os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
 sw = open(os.path.join(here, 'sw.template.js'), encoding='utf-8').read().replace('__V__', ver)
 open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)
-man = {"name": "ERPコンサルタント学習ツール", "short_name": "ERP学習", "description": "SAP S/4HANA® 2025（オンプレミス）向けの非公式の学習ツール",
+man = {"name": "ERPコンサルタント学習ツール for SAP S/4HANA®", "short_name": "ERP学習", "description": "SAP S/4HANA® 2025（オンプレミス）向けの非公式の学習ツール",
        "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f4f2ed", "theme_color": "#14263d", "lang": "ja",
        "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
