@@ -28,21 +28,21 @@ SCOPE = [
    dict(id='5MQ', en='Sell from Stock with Valuated Stock in Transit', jp='評価済みの輸送中在庫を使う、在庫からの販売',
      what='S/4HANA 2022 で出た BD9 の変形。輸送中の在庫に値をつけて、自社の在庫の値をより正しく見る。SAP のブログでは、手での設定が要るとされる。',
      cards=['so', 'pgi'], k='k1', src=['l25_5mq', 'l25_bd9', 'c25_eml']),
-   dict(id='BDD', en='Customer Returns（Lean Customer Returns）', jp='得意先からの返品（簡易）',
-     what='Public の S/4HANA で、苦情と返品をまとめて扱う流れ。返った品を仕入先へ返す・廃棄するなどの処理もある。',
-     cards=['ret', 'cm'], k='k1', src=['l25_bdd']),
-   dict(id='BKP', en='Customer Returns（Advanced Returns Management）', jp='得意先からの返品（高度な返品管理）',
+   dict(id='BDD', en='Lean Customer Returns', jp='得意先からの返品（簡易）',
+     what='苦情と返品をまとめて扱う、簡易な返品の流れ。返った品を仕入先へ返す・廃棄するなどの処理もある。Private と Public の両方のパッケージにある（SAP Learning の講座は Public のもの）。',
+     cards=['ret', 'cm'], k='k1', src=['l25_bdd', 'p38_pnsrch']),
+   dict(id='BKP', en='Customer Returns', jp='得意先からの返品（高度な返品管理）',
      what='SAP Best Practices for SAP S/4HANA の返品のスコープ項目で、高度な返品管理（ARM）を使う。返品は Manage Customer Returns のアプリで登録する。',
-     cards=['ret'], k='k1', src=['l25_bkp']),
+     cards=['ret'], k='k1', src=['l25_bkp', 'p38_pnsrch']),
    dict(id='1EZ', en='Credit Memo Processing', jp='クレジットメモの処理',
      what='クレジットメモ依頼から、得意先へのクレジットメモまでの流れ。承認の理由を決めて割り当てると、クレジットメモ依頼に承認を入れられる。',
      cards=['cm'], k='k1', src=['l25_1ez']),
    dict(id='J59', en='Accounts Receivable', jp='売掛金',
      what='得意先の売掛金・入金・消込を、会計で扱う流れ。54V などの参照のテストスクリプトにも出てくる。',
      cards=['openitem', 'inpay', 'tokusoku'], k='k2', src=['c25_di']),
-   dict(id='2LN', en='Basic Available-to-Promise', jp='基本の利用可能在庫確認',
-     what='受注に約束できる数量と日を確かめる、基本の ATP。より高度な ATP のスコープ項目（1JW：Advanced Available-to-Promise Processing）もある。',
-     cards=['atp'], k='k1', src=['l25_sc', 'k25_pnav'])]),
+   dict(id='2LN', en='Basic Available-to-Promise Processing', jp='基本の利用可能在庫確認',
+     what='受注に約束できる数量と日を確かめる、Public の基本の ATP。Private のパッケージでは、6LJ（Available-to-Promise Processing）と、より高度な 1JW（Advanced Available-to-Promise Processing）。',
+     cards=['atp'], k='k1', src=['l25_sc', 'k25_pnav', 'p38_pnsrch'])]),
  dict(g='計画〜生産・在庫', flow='p2m', items=[
    dict(id='BJ5', en='Make-to-Stock Production - Discrete Manufacturing', jp='見込生産（ディスクリート製造）',
      what='見込生産の基本の流れ。54V などの参照のテストスクリプトに出てくる。手順と担当者は SAP Signavio Process Navigator で確かめる。',
@@ -64,11 +64,11 @@ SCOPE = [
    dict(id='55F', en='Automotive Supply to Customer - Inventory Management', jp='自動車の部品の納入（在庫管理）',
      what='販売の分納契約で、得意先へ部品を納める自動車の業界の流れ。2105 の版で出た。',
      cards=['ssa', 'autojit'], k='k1', src=['c25_di']),
-   dict(id='40G', en='Base Field Logistics Scope', jp='現場の物流の基本（石油・ガス）',
-     what='石油・ガスの上流の、離れた現場との物の行き来を扱う SAP Field Logistics の基本のスコープ項目。',
-     cards=['fieldlog'], k='k1', src=['c25_fl'])]),
+   dict(id='40G', en='Field Logistics Planning and Execution', jp='現場の物流の計画と実行（石油・ガス）',
+     what='石油・ガスの上流の、離れた現場との物の行き来を扱う SAP Field Logistics の基本のスコープ項目。SAP のブログでは Base Field Logistics Scope の名前で出てくる。Private のパッケージでは、国はドイツと米国だけ。',
+     cards=['fieldlog'], k='k1', src=['c25_fl', 'p38_pnsrch'])]),
 ]
-SCOPENOTE = 'スコープ項目の名前・中身・番号は、版と提供形態（オンプレミス・Private・Public）で変わります。最新は SAP Signavio Process Navigator（SAP for Me に統合された無料のサービス）で、フロー図とテストスクリプトを見て確かめてください。'
+SCOPENOTE = 'スコープ項目の名前・中身・番号は、版と提供形態で変わります。オンプレミスと Private は「SAP Best Practices for SAP S/4HANA Cloud Private Edition」、Public は「… Public Edition」のパッケージです。どちらにあるかは、番号の右に書きました（2026-12-28 に確かめた）。最新は SAP Signavio Process Navigator（SAP for Me に統合された無料のサービス）で、フロー図とテストスクリプトを見て確かめてください。'
 
 # APIS：SAP Business Accelerator Hub にある標準の API（OData）
 APIS = [
@@ -102,24 +102,24 @@ APINOTE = 'SAP Business Accelerator Hub（api.sap.com）で、標準の API の�
 # MIGO：データ移行の対象（マイグレーションオブジェクト）。tech は技術名（版で変わる）
 MIGO = [
  dict(g='マスタ', items=[
-   dict(n='Customer（得意先）', tech='', what='得意先のマスタ。仕入先も、同じように移行オブジェクトがある。', cards=['bp'], k='k1', src=['h25_migpdf']),
+   dict(n='Customer（得意先）', tech='SIF_CUSTOMER_2', what='得意先のマスタ（BP）。仕入先は Supplier（SIF_VENDOR_2）。組織のレベルを足す SIF_CUST_EXT_2・SIF_VEND_EXT_2 もある。', cards=['bp'], k='k1', src=['h25_migpdf', 'k19_migbp']),
    dict(n='Material・Product（品目）', tech='SIF_MATERIAL・SIF_PRODUCT', what='品目のマスタ。Public では Product。組織のレベルを足す（extend）オブジェクトもある。', cards=['mat'], k='k1', src=['k25_matprod']),
-   dict(n='Purchasing info record（購買情報）', tech='SIF_PURCH_INFREC', what='仕入先と品目ごとの購買の条件。', cards=['inforec'], k='k2', src=['h25_migpdf', 'c25_mig']),
-   dict(n='Source list（供給元一覧）', tech='SIF_SOURCE_LIST', what='品目をどこから買ってよいかの一覧。', cards=['srclist'], k='k2', src=['h25_migpdf', 'c25_mig']),
-   dict(n='Activity type（活動タイプ）', tech='SIF_LSTAR_CREATE', what='管理会計の活動タイプ。', cards=['acttype'], k='k2', src=['h25_migpdf', 'c25_mig']),
-   dict(n='Exchange rate（為替レート）', tech='SIF_EXCH_RATE', what='通貨の換算のレート。', cards=['exrate'], k='k2', src=['h25_migpdf', 'c25_mig']),
+   dict(n='Purchasing info record（購買情報）', tech='SIF_PURCH_INF_V2・SIF_PURCH_INFREC', what='仕入先と品目ごとの購買の条件。条件（価格）つきの「Purchasing info record with conditions」が SIF_PURCH_INF_V2。古い名前が SIF_PURCH_INFREC。足す（extend）のは SIF_PURCH_INF_EXT。', cards=['inforec'], k='k1', src=['h25_migpdf', 'k38_pir']),
+   dict(n='Source list（供給元一覧）', tech='SIF_SOURCE_LIST', what='品目をどこから買ってよいかの一覧。並列のジョブでは移行できない（KBA 3294580）。', cards=['srclist'], k='k1', src=['h25_migpdf', 'k38_srcl']),
+   dict(n='Activity type（活動タイプ）', tech='SIF_LSTAR_CREATE', what='管理会計の活動タイプ。', cards=['acttype'], k='k1', src=['h25_migpdf', 'k38_lstar']),
+   dict(n='Exchange rate（為替レート）', tech='SIF_EXCH_RATE', what='通貨の換算のレート。技術名は、古い版（1709 まで）の KBA で確かめた。新しい版では、使う版の一覧で確かめる。', cards=['exrate'], k='k2', src=['h25_migpdf', 'k38_exch']),
    dict(n='Fixed asset（固定資産）', tech='SIF_FIXED_ASSET・SIF_FIXED_ASST_M', what='固定資産のマスタと残高。新しい版では、マスタと転記のオブジェクトに分かれている。', cards=['aa'], k='k1', src=['k25_fa', 'h25_migpdf'])]),
  dict(g='残高・未決済の明細', items=[
-   dict(n='G/L account balance（G/L 勘定の残高）', tech='SIF_GL_BALANCES', what='G/L 勘定の残高。', cards=['gl', 'carryfwd'], k='k1', src=['k25_glap', 'c25_mig']),
-   dict(n='AP open item（買掛金の未決済明細）', tech='SIF_AP_OPEN_ITEM', what='まだ払っていない仕入先の明細。', cards=['ap', 'openitem'], k='k1', src=['k25_glap']),
-   dict(n='AR open item（売掛金の未決済明細）', tech='SIF_AR_OPEN_ITEM', what='まだ入金のない得意先の明細。', cards=['openitem'], k='k1', src=['k25_glap']),
+   dict(n='G/L account balance（G/L 勘定の残高）', tech='SIF_GL_BALANCES・SIF_GL_BALANCE', what='G/L 勘定の残高と未決済の明細（FI - G/L account balance and open/line item）。', cards=['gl', 'carryfwd'], k='k1', src=['k25_glap']),
+   dict(n='AP open item（買掛金の未決済明細）', tech='SIF_AP_OPEN_ITEM・SIF_OPEN_ITEM_AP', what='まだ払っていない仕入先の明細。', cards=['ap', 'openitem'], k='k1', src=['k25_glap']),
+   dict(n='AR open item（売掛金の未決済明細）', tech='SIF_AR_OPEN_ITEM・SIF_OPEN_ITEM_AR', what='まだ入金のない得意先の明細。', cards=['openitem'], k='k1', src=['k25_glap']),
    dict(n='Bank account balance（銀行口座の残高）', tech='', what='銀行の口座の残高。', cards=['housebank'], k='k1', src=['h25_migpdf']),
    dict(n='Material inventory balance（在庫の残高）', tech='SIF_INVENTORYBAL・SIF_INVENTORY_2', what='移行の日の在庫の数量と金額。古い版のテンプレートには転記日付の列がなく、移行した日が転記日付になる。', cards=['matdoc', 'mvt'], k='k1', src=['k25_inv', 'k25_invpd'])]),
  dict(g='未完了の伝票', items=[
-   dict(n='Purchase order（購買発注：未完了だけ）', tech='SIF_PURCH_ORDER', what='まだ入庫や請求の終わっていない購買発注。', cards=['po'], k='k2', src=['h25_migpdf', 'c25_mig']),
-   dict(n='Sales order（受注：未完了だけ）', tech='SIF_SALES_ORDER', what='まだ出荷や請求の終わっていない受注。', cards=['so'], k='k2', src=['h25_migpdf', 'c25_mig'])]),
+   dict(n='Purchase order（購買発注：未完了だけ）', tech='SIF_PUR_ORDER_2・SIF_PURCH_ORDER', what='まだ入庫や請求の終わっていない購買発注。「MM - Purchase order (only open PO)」（SIF_PUR_ORDER_2）と「Purchase order (only open PO)」（SIF_PURCH_ORDER）がある。', cards=['po'], k='k1', src=['h25_migpdf', 'k38_po']),
+   dict(n='Sales order（受注：未完了だけ）', tech='SIF_SALES_ORDER', what='まだ出荷や請求の終わっていない受注（Sales orders (only open SO)）。', cards=['so'], k='k1', src=['h25_migpdf', 'k38_so'])]),
 ]
-MIGNOTE = '移行オブジェクトの名前・技術名・使える方法（ファイル・ステージングテーブル・直接の移行）は、版と提供形態で変わります。SAP ヘルプの「Migration Objects for SAP S/4HANA」の、使う版の一覧で確かめてください。移す順番（組織とマスタ → 残高 → 未完了の伝票）と、移したあとの照合（件数・金額）は、作成者の説明です。'
+MIGNOTE = '技術名は、SAP の KBA（公開のプレビュー）で確かめました（2026-12-28）。移行オブジェクトの名前・技術名・使える方法（ファイル・ステージングテーブル・直接の移行）は、版と提供形態で変わります。SAP ヘルプの「Migration Objects for SAP S/4HANA」の、使う版の一覧で確かめてください。移す順番（組織とマスタ → 残高 → 未完了の伝票）と、移したあとの照合（件数・金額）は、作成者の説明です。'
 
 # AUTH：権限オブジェクト。fields は権限の項目、what は何を制限するか
 AUTH = [

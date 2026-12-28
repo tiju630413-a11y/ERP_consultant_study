@@ -359,6 +359,29 @@ details.sd summary{color:var(--data);cursor:pointer}
 .scj{color:var(--ink2);font-size:calc(13px*var(--z));margin:3px 0 2px}
 .scs{margin:2px 0 4px 1.3em;padding:0;font-size:calc(13px*var(--z));line-height:1.6}
 .scl{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0 2px;font-size:calc(12.5px*var(--z));color:var(--ink2)}
+.edb{font-size:calc(11px*var(--z));font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap;background:var(--datab);color:var(--data)}
+.edb.pub{background:var(--monob);color:var(--mono)}
+.bpl{margin:8px 0 2px;font-size:calc(13px*var(--z));display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.bpl a{padding:4px 0;text-decoration:none;font-weight:700}
+.bpl small{color:var(--mut);font-size:calc(11.5px*var(--z))}
+.bpq{margin:6px 0 12px}
+.bpq label{display:block;font-size:calc(12.5px*var(--z));color:var(--ink2);margin:0 0 4px;font-weight:700}
+#bpr{margin-top:4px}
+.bpa .bpf{display:inline-block;margin:4px 0 0;font-size:calc(11.5px*var(--z));color:var(--ink2);background:#eef1f4;border-radius:5px;padding:1px 7px}
+.bpstep{margin:8px 0 10px;padding:9px 11px}
+.bpstep .ibh{font-size:calc(13px*var(--z));color:var(--ink)}
+.bpstep .gsteps li{margin:5px 0}
+.bxg{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 10px;background:var(--card)}
+.bxg>summary{list-style:none;cursor:pointer;padding:11px 22px 11px 0;position:relative;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.bxg>summary::-webkit-details-marker{display:none}
+.bxg>summary::after{content:'›';position:absolute;right:4px;top:10px;color:var(--mut);transform:rotate(90deg);transition:transform .15s}
+.bxg[open]>summary::after{transform:rotate(-90deg)}
+.bxr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+.bxr code{background:var(--acc2);color:var(--acc);font-weight:700;border-radius:6px;padding:1px 6px;font-size:calc(13px*var(--z));margin-top:1px}
+.bxt b{display:block;font-size:calc(13.5px*var(--z));line-height:1.4;overflow-wrap:anywhere}
+.bxt small{display:block;color:var(--ink2);font-size:calc(12.5px*var(--z));line-height:1.45;margin-top:1px}
+.bxr .chips{grid-column:2/4;margin:3px 0 0}
+.bxa{font-size:calc(12.5px*var(--z));white-space:nowrap;text-decoration:none;font-weight:700;padding:2px 0 6px 6px}
 .mgt code{font-size:calc(12px*var(--z));background:#eef1f4;border-radius:5px;padding:1px 5px;word-break:break-all}
 .auf{font-size:calc(12.5px*var(--z));color:var(--ink2);margin:3px 0 6px;line-height:1.8}.auf code{background:#eef1f4;border-radius:5px;padding:1px 5px}
 .sodp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin-bottom:6px}.sodp span{background:#fdf2ef;border-radius:7px;padding:3px 8px;font-size:calc(13px*var(--z));line-height:1.4}.sodp i{font-style:normal;color:var(--k4);font-weight:800}
@@ -827,7 +850,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'scope', auv:'obj', bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
+const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'bp', auv:'obj', bq:'', bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
 const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -1801,24 +1824,65 @@ function viewCfgFn() {
 }
 // ---------- SAP の標準・権限 ----------
 const STD = D.std;
-const SDV = [['scope', 'スコープ'], ['mig', '移行の対象'], ['ind', '業界'], ['simpl', 'ECC→S/4'], ['job', '定期ジョブ']];
+const SDV = [['bp', '資料と使い方'], ['scope', 'スコープ項目'], ['mig', '移行の対象'], ['ind', '業界'], ['simpl', 'ECC→S/4'], ['job', '定期ジョブ']];
 const jumpChips = (a, pre) => `<div class="chips sjump">${a.map((g, i) => `<button class="chip" data-sjump="${pre}-${i}">${esc(g.g)}</button>`).join('')}</div>`;
 const careList = a => a.length ? `<div class="mlabel">注意</div><ul class="fit">${a.map(r => `<li>${lk(r[0])} ${kbadge(r[1], true)}</li>`).join('')}</ul>` : '';
 const seeAlso = ids => { const l = ids.filter(x => C[x]); return l.length ? `<h3>あわせて見る</h3><div class="chips">${l.map(cardChip).join('')}</div>` : ''; };
+// ---------- SAP Best Practices の資料と使い方 ----------
+const PNS = id => 'https://me.sap.com/processnavigator/globalSearch/' + encodeURIComponent(id);
+const edB = ed => ed === 'pub' ? '<span class="edb pub">Public だけ</span>' : '<span class="edb">Private・Public</span>';
+const SCI = new Set(STD.scope.flatMap(g => g.items.map(x => x.id)));
+const BXI = STD.bpIdx.flatMap((g, gi) => g.items.map(it => ({id: it[0], en: it[1], jp: it[2], cards: it[3], g: g.g, gi})));
+const BXM = Object.fromEntries(BXI.map(x => [x.id, x]));
+const SCM = Object.fromEntries(STD.scope.flatMap(g => g.items).map(x => [x.id, x]));
+const bpName = id => SCM[id] ? SCM[id].jp.split('（')[0] : BXM[id] ? BXM[id].jp.split('（')[0].split('。')[0] : id;
+const bpChip = id => `<button class="chip" data-stdgo="${SCM[id] ? 'sc' : 'bx'}:${esc(id)}">${esc(id)} ${esc(bpName(id))}</button>`;
+const bxRow = x => `<div class="bxr" id="bx-${esc(x.id)}"><code>${esc(x.id)}</code><div class="bxt"><b>${esc(x.en)}</b><small>${esc(x.jp)}</small></div><a class="bxa" href="${PNS(x.id)}" target="_blank" rel="noopener" aria-label="${esc(x.id)} を Process Navigator で開く">開く ↗</a>${x.cards.length || SCI.has(x.id) ? `<div class="chips">${SCI.has(x.id) ? `<button class="chip" data-stdgo="sc:${esc(x.id)}">くわしい説明</button>` : ''}${x.cards.map(cardChip).join('')}</div>` : ''}</div>`;
+function bpFind() {
+  const q0 = (V.bq || '').trim(); if (!q0) return ''; const q = /^[0-9a-z]{3}$/i.test(q0) ? q0.toUpperCase() : q0;
+  const n = norm(q), hit = x => norm(x.id) === n || norm([x.id, x.en, x.jp].join(' ')).includes(n);
+  const a = STD.scope.flatMap(g => g.items).filter(hit).map(x => ({id: x.id, en: x.en, jp: x.jp, cards: [], sc: true}));
+  const b = BXI.filter(x => hit(x) && !SCI.has(x.id));
+  const l = a.concat(b).slice(0, 8);
+  return (l.length ? l.map(x => x.sc ? `<div class="bxr"><code>${esc(x.id)}</code><div class="bxt"><b>${esc(x.en)}</b><small>${esc(x.jp)}</small></div><a class="bxa" href="${PNS(x.id)}" target="_blank" rel="noopener">開く ↗</a><div class="chips"><button class="chip" data-stdgo="sc:${esc(x.id)}">くわしい説明</button></div></div>` : bxRow(x).replace(` id="bx-${esc(x.id)}"`, '')).join('') : `<p class="note">このツールの一覧にはありません。Process Navigator で検索してください。</p>`)
+    + `<p class="bpl"><a href="${PNS(q)}" target="_blank" rel="noopener">「${esc(q)}」を Process Navigator で検索する ↗</a><small>SAP for Me のサインインが要る</small></p>`;
+}
+function stdBp() {
+  const P = STD.bp, ks = (k) => kbadge(k, true), uniq = a => [...new Set(a)];
+  let h = `<p class="lead" id="bp-top">${esc(P.lead)}</p>`;
+  h += `<div class="bpq"><label for="bpq">番号か名前で開く</label><input class="search" id="bpq" type="search" placeholder="番号（例：J45・BD9）か英語の名前" value="${esc(V.bq)}" autocapitalize="characters" autocomplete="off" spellcheck="false"><div id="bpr">${bpFind()}</div></div>`;
+  h += `<div class="chips sjump">${[['bp-base', 'しくみ'], ['bp-acc', '資料の種類'], ['bp-find', '日本語のテストスクリプトを出す'], ['bp-use', '場面ごとの使い方'], ['bp-idx', '業務ごとの番号の一覧']].map(([i, n]) => `<button class="chip" data-sjump="${i}">${n}</button>`).join('')}</div>`;
+  h += `<h3 id="bp-base">しくみ</h3><dl class="fncfg">${P.basics.map(r => `<div><dt>${esc(r[0])}</dt><dd>${lk(r[1])} ${ks(r[2])}</dd></div>`).join('')}</dl>${srcDet(uniq(P.basics.flatMap(r => r[3])))}`;
+  h += `<h3 id="bp-acc">資料の種類と置き場所</h3><p class="note">スコープ項目のページの Accelerators のタブと、パッケージのページにあります。どの資料がつくかは、パッケージとスコープ項目でちがいます。</p>`
+    + P.acc.map(a => `<div class="sci bpa"><div class="sch"><b>${esc(a.n)}</b><span class="ct">${esc(a.en)}</span>${ks(a.k)}</div><div class="bpf">${esc(a.fmt)}</div><dl class="rows"><div><dt class="rt">置き場所</dt><dd>${lk(a.where)}</dd></div><div><dt class="rt">中身</dt><dd>${lk(a.what)}</dd></div><div><dt class="rt">使う場面</dt><dd>${lk(a.use)}</dd></div></dl>${srcDet(a.src)}</div>`).join('');
+  h += `<h3 id="bp-find">日本語のテストスクリプトを出す</h3>` + P.find.map(f => `<div class="ib bpstep"><div class="ibh">${esc(f.t)}</div><ol class="gsteps">${f.steps.map(r => `<li>${lk(r[0])} ${ks(r[1])}</li>`).join('')}</ol>`
+    + (f.id === 'pri' ? `<p class="bpl"><a href="https://me.sap.com/processnavigator" target="_blank" rel="noopener">SAP Signavio Process Navigator を開く ↗</a><small>サインインが要る</small></p>` : `<p class="bpl"><a href="${esc(D.src.h38_tsj45[2])}" target="_blank" rel="noopener">例：直接材の調達 (J45_JP) を開く ↗</a><small>サインインなしで読める</small></p>`)
+    + `${srcDet(uniq(f.steps.flatMap(r => r[2])))}</div>`).join('');
+  h += `<div class="ib"><div class="ibh">気をつけること</div><ul class="fit">${P.tips.map(r => `<li>${lk(r[0])} ${ks(r[1])}</li>`).join('')}</ul>${srcDet(uniq(P.tips.flatMap(r => r[2])))}</div>`;
+  h += `<h3 id="bp-use">場面ごとの使い方</h3>` + P.use.map(u => `<details class="sci dvi bpu" id="bpu-${u.id}"><summary><div class="sch"><b>${esc(u.t)}</b>${ks(u.k)}</div><p class="dvw">${esc(u.who)}</p></summary><ol class="gsteps">${u.do.map(x => `<li>${lk(x)}</li>`).join('')}</ol>`
+    + `<div class="chips">${u.cards.map(cardChip).join('')}</div>`
+    + (u.doc ? `<div class="btns"><button class="btn ghost" data-dcgo="${u.doc}">書き方の例：${esc((D.docs.list.find(d => d.id === u.doc) || {t:''}).t)}</button></div>` : '')
+    + (u.id === 'edu' ? `<div class="btns"><button class="btn ghost" data-go="review|rv=train">研修シナリオ（実機で1件通す）を見る</button></div>` : '')
+    + `${srcDet(u.src)}</details>`).join('');
+  h += `<h3 id="bp-idx">業務ごとの番号の一覧（Private 2025-FPS2）</h3><div class="warn">${esc(STD.bpIdxNote)}</div><div class="chips sjump">${STD.bpIdx.map((g, i) => `<button class="chip" data-sjump="bxg-${i}">${esc(g.g)}（${g.items.length}）</button>`).join('')}</div>`
+    + STD.bpIdx.map((g, i) => `<details class="bxg" id="bxg-${i}"><summary><b>${esc(g.g)}</b><span class="ct">${esc(g.dom)}・全部で ${g.n}</span></summary>${g.items.map((it, j) => bxRow(BXI.find(x => x.id === it[0]))).join('')}</details>`).join('')
+    + srcDet(['p38_pnpri']);
+  return h + seeAlso(['bestp', 'fts', 'testcase', 'calm', 'activate', 'testtype']);
+}
 function viewStd() {
-  const v = SDV.some(x => x[0] === V.sdv) ? V.sdv : 'scope';
+  const v = SDV.some(x => x[0] === V.sdv) ? V.sdv : 'bp';
   const h = `<div class="seg tabs">${SDV.map(([k, n]) => `<button data-sdv="${k}" aria-pressed="${v === k}">${n}</button>`).join('')}</div>`;
-  return h + (v === 'mig' ? stdMig() : v === 'ind' ? stdInd() : v === 'simpl' ? stdSimpl() : v === 'job' ? stdJob() : stdScope());
+  return h + (v === 'bp' ? stdBp() : v === 'mig' ? stdMig() : v === 'ind' ? stdInd() : v === 'simpl' ? stdSimpl() : v === 'job' ? stdJob() : stdScope());
 }
 function stdScope() {
-  let h = `<p class="lead">SAP Best Practices の標準の業務の流れ（スコープ項目）を、業務の領域ごとに並べました。ID・英語の名前・中身と、関係するカードです。</p><div class="warn" style="margin-bottom:10px">${esc(STD.scopeNote)}</div>${jumpChips(STD.scope, 'sg')}`;
+  let h = `<p class="lead">SAP Best Practices の標準の業務の流れ（スコープ項目）を、業務の領域ごとに並べました。ID・英語の名前・中身と、関係するカードです。テストスクリプトの出し方と、もっと多くの番号の一覧は「資料と使い方」にあります。</p><div class="btns"><button class="btn ghost" data-sdv="bp">資料と使い方を見る</button></div><div class="warn" style="margin-bottom:10px">${esc(STD.scopeNote)}</div>${jumpChips(STD.scope, 'sg')}`;
   STD.scope.forEach((g, i) => {
     h += `<h3 id="sg-${i}">${esc(g.g)}</h3>` + (g.flow ? `<div class="btns"><button class="btn ghost" data-gofig="flow" data-gofl="${g.flow}" data-gomd="n">図解の流れで見る（${esc(D.flows[g.flow].name)}）</button></div>` : '');
-    h += g.items.map(x => `<div class="sci" id="sc-${esc(x.id)}"><div class="sch"><code>${esc(x.id)}</code><b>${esc(x.en)}</b></div><div class="scj">${esc(x.jp)} ${kbadge(x.k, true)}</div><p>${lk(x.what)}</p>` +
+    h += g.items.map(x => `<div class="sci" id="sc-${esc(x.id)}"><div class="sch"><code>${esc(x.id)}</code><b>${esc(x.en)}</b>${edB(x.ed)}</div><div class="scj">${esc(x.jp)} ${kbadge(x.k, true)}</div><p>${lk(x.what)}</p>` +
       (x.steps ? `<div class="mlabel">流れ</div><ol class="scs">${x.steps.map(t => `<li>${lk(t)}</li>`).join('')}</ol>` : '') +
       (x.apps ? `<div class="mlabel">例のアプリ</div><ul class="fit">${x.apps.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '') +
       (x.roles ? `<div class="mlabel">ビジネスロールの例</div><p class="scr">${x.roles.map(esc).join('・')}</p>` : '') +
-      `<div class="mlabel">カード</div><div class="chips">${x.cards.map(cardChip).join('')}</div>${srcDet(x.src)}</div>`).join('');
+      `<div class="mlabel">カード</div><div class="chips">${x.cards.map(cardChip).join('')}</div><p class="bpl"><a href="${PNS(x.id)}" target="_blank" rel="noopener">Process Navigator で ${esc(x.id)} を開く ↗</a><small>サインインが要る</small></p>${srcDet(x.src)}</div>`).join('');
   });
   return h + seeAlso(['bestp', 'fts', 'activate', 'testcase']) + srcDet(STD.src.scope);
 }
@@ -1872,12 +1936,13 @@ function authSod() {
 const STDREF = {};
 const addRef = (id, chip) => { (STDREF[id] = STDREF[id] || []).push(chip); };
 STD.scope.forEach(g => g.items.forEach(x => x.cards.forEach(c => addRef(c, `<button class="chip" data-stdgo="sc:${esc(x.id)}">スコープ項目 ${esc(x.id)}</button>`))));
+['bestp', 'fts', 'testcase', 'calm', 'activate'].forEach(c => addRef(c, `<button class="chip" data-stdgo="bp:top">Best Practices の資料と使い方</button>`));
 STD.mig.forEach((g, gi) => g.items.forEach((x, ii) => x.cards.forEach(c => addRef(c, `<button class="chip" data-stdgo="mg:${gi}-${ii}">移行：${esc(x.n.split('（')[0])}</button>`))));
 STD.auth.forEach(g => g.items.forEach(x => x.cards.forEach(c => addRef(c, `<button class="chip" data-stdgo="au:${esc(x.obj)}">権限：${esc(x.obj)}</button>`))));
 STD.simpl.forEach(g => g.items.forEach(x => x.cards.forEach(c => addRef(c, `<button class="chip" data-stdgo="sm:${esc(x.id)}">ECC→S/4：${esc(x.jp.slice(0, 14))}${x.jp.length > 14 ? '…' : ''}</button>`))));
 STD.jobs.forEach((g, gi) => g.items.forEach((x, ii) => x.cards.forEach(c => addRef(c, `<button class="chip" data-stdgo="jb:${gi}-${ii}">ジョブ：${esc(x.t.split('（')[0])}</button>`))));
 const scopeLine = f => { const gi = STD.scope.findIndex(g => g.flow === f); if (gi < 0) return ''; const g = STD.scope[gi];
-  return `<div class="scl"><span>SAP Best Practices の標準の流れ：</span><button class="chip" data-stdgo="sc:${esc(g.items[0].id)}">${esc(g.items[0].id)} ${esc(g.items[0].jp.split('（')[0])}</button><button class="chip" data-stdgo="sg:${gi}">スコープ項目の一覧（${g.items.length}）›</button></div>`; };
+  return `<div class="scl"><span>SAP Best Practices の標準の流れ：</span><button class="chip" data-stdgo="sc:${esc(g.items[0].id)}">${esc(g.items[0].id)} ${esc(g.items[0].jp.split('（')[0])}</button><button class="chip" data-stdgo="sg:${gi}">スコープ項目の一覧（${g.items.length}）›</button><button class="chip" data-stdgo="bp:find">テストスクリプトの出し方 ›</button></div>`; };
 // ---------- 業務知識 ----------
 const BZN = {kpi:'KPI', cost:'原価計算', trade:'貿易と物流', hr:'人事と給与', tax:'決算と税務', fund:'資金と債権', scm:'需給と物流'};
 D.biz.forEach(g => g.items.forEach(x => x.cards.forEach(c => addRef(c, `<button class="chip" data-bizgo="${g.id}:${x.id}">業務知識：${esc(x.t.split('（')[0])}</button>`))));
@@ -2156,7 +2221,7 @@ const FV = [['hear', 'ヒアリング'], ['guide', '実務の手引き'], ['cros
 const isNum = x => /^[0-9,]+$/.test(x);
 const FVG = [
   ['業務で使う', [['trouble', 'お困りごと', 'エラー・警告の原因と直し方'], ['why', 'なぜ？', '機能の目的と背景'], ['cross', 'またがる課題', 'モジュール・部署・職種をまたぐ課題と責任分担'], ['guide', '実務の手引き', '月末・承認などの手順とチェック'], ['hear', 'ヒアリング', '業務ごとの質問'], ['forms', '帳票', '注文書・請求書などの項目と見本']]],
-  ['設定と標準', [['config', '設定', 'よく出る設定と、決める前に聞くこと'], ['master', 'マスタの項目', 'ビューと大事な項目'], ['std', 'SAP の標準', 'スコープ・移行・業界・ECC との差・ジョブ'], ['auth', '権限', '権限オブジェクトと職務分掌'], ['erp', 'ERP の効果', '入れる前と後']]],
+  ['設定と標準', [['config', '設定', 'よく出る設定と、決める前に聞くこと'], ['master', 'マスタの項目', 'ビューと大事な項目'], ['std', 'SAP の標準', 'Best Practices の資料・スコープ項目・移行・業界・ECC との差・ジョブ'], ['auth', '権限', '権限オブジェクトと職務分掌'], ['erp', 'ERP の効果', '入れる前と後']]],
   ['開発と技術', [['dev:map', 'つながりの地図', '業務ごとのテーブル・CDS・API・アプリ'], ['dev:step', '開発と運用の手順', 'さがし方・有効化・実装・テスト'], ['dvs:mon', '連携の監視', 'AIF・キュー・SOAP・IDoc・Integration Suite の止まりと再処理'], ['dev:cds', '種類ごとの解説', 'CDS・API・BAPI・BAdI・RAP BO など'], ['dev:idx', '開発オブジェクトの索引', '名前で引く（約27,000件）'], ['dev:how', '拡張の決め方', 'キーユーザー・開発者・従来の拡張']]],
   ['ことばと書き方', [['terms', '用語', '業務の用語・言い回し・英語と日本語'], ['biz', '業務知識', 'KPI・原価・貿易・人事・税務'], ['doc', '書き方の例', '設計書・テスト・議事録'], ['eng', '英語の表現', '会議・メール・サポートのケース']]],
 ];
@@ -2351,13 +2416,15 @@ function searchSecs(q) {
     .concat(D.co.list.filter(c => has(q, [c.name, c.kind, c.intro, c.feat.join(' '), c.make, c.lawkey, c.note.map(n => n[0]).join(' '), c.law.map(l => l.t).join(' '), c.hear.join(' ')])).map(c => `<button class="li" data-go="flow|fig=co|co=${c.id}"><div class="n"><b>${hlT(c.name)}</b></div><div class="meta"><span class="ct">会社の例・${esc(c.kind)}</span></div></button>`));
   R.cfg = D.config.filter(c => has(q, [c[2], c[3], c[4], c[5]])).map(c => `<button class="li" data-go="field|fv=config|cfv=main"><div class="n"><b>${hlT(c[2])}</b></div><div class="meta"><span class="ct">設定・${esc(c[1])}</span></div></button>`)
     .concat(D.cards.filter(c => c.fn).flatMap(c => c.fn.cfg.map(r => [c, r])).filter(x => has(q, [x[1][0], x[1][1]])).map(x => `<button class="li" data-card="${x[0].id}"><div class="n"><b>${hlT(x[1][0])}</b></div><p>${esc(x[1][1])}</p><div class="meta"><span class="ct">設定・${esc(x[0].name.split('（')[0])}</span></div></button>`));
-  R.std = STD.scope.flatMap(g => g.items).filter(x => has(q, [x.id, x.en, x.jp, x.what, (x.steps || []).join(' '), (x.apps || []).join(' '), (x.roles || []).join(' ')])).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en))
+  R.std = (has(q, ['SAP Best Practices ベストプラクティス テストスクリプト test script アクセラレータ accelerator Process Navigator プロセスナビゲーター スコープ項目 スコープアイテム ソリューションプロセス Word Excel Cloud ALM フロー図 セットアップ タスクチュートリアル']) ? [stdItem('bp', 'top', 'SAP Best Practices の資料と使い方', 'テストスクリプト（Word・Excel）の出し方・場面ごとの使い方・番号の一覧')] : [])
+    .concat(STD.scope.flatMap(g => g.items).filter(x => has(q, [x.id, x.en, x.jp, x.what, (x.steps || []).join(' '), (x.apps || []).join(' '), (x.roles || []).join(' ')])).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en)))
+    .concat(BXI.filter(x => !SCI.has(x.id) && has(q, [x.id, x.en, x.jp, x.g])).map(x => stdItem('bx', x.id, x.id + '：' + x.jp, 'スコープ項目の一覧（' + x.g + '）・' + x.en)))
     .concat(STD.mig.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => has(q, [x.n, x.tech, x.what])).map(([x, k]) => stdItem('mg', k, x.n, '移行の対象' + (x.tech ? '・' + x.tech : ''))))
     .concat(STD.auth.flatMap(g => g.items).filter(x => has(q, [x.obj, x.name, x.what, x.fields.join(' ')])).map(x => stdItem('au', x.obj, x.obj + '：' + x.name, '権限オブジェクト')))
     .concat(STD.sod.map((x, i) => [x, i]).filter(([x]) => has(q, [x.a, x.b, x.risk, x.how, '職務分掌 SoD'])).map(([x, i]) => stdItem('sod', i, x.a + ' × ' + x.b, '職務分掌')))
     .concat(STD.simpl.flatMap(g => g.items).filter(x => has(q, [x.t, x.jp, x.ecc, x.s4, x.todo, x.note, 'ECC S/4HANA シンプリフィケーション'])).map(x => stdItem('sm', x.id, x.jp, 'ECC→S/4・' + x.t)))
     .concat(STD.jobs.flatMap((g, gi) => g.items.map((x, ii) => [x, gi + '-' + ii])).filter(([x]) => has(q, [x.t, x.app, x.tmpl, x.what, 'ジョブ'])).map(([x, k]) => stdItem('jb', k, x.t, '定期のジョブ・' + x.app)));
-  R.best = R.best.concat(STD.scope.flatMap(g => g.items).filter(x => norm(x.id) === q).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en)), STD.auth.flatMap(g => g.items).filter(x => norm(x.obj) === q).map(x => stdItem('au', x.obj, x.obj + '：' + x.name, '権限オブジェクト')));
+  R.best = R.best.concat(STD.scope.flatMap(g => g.items).filter(x => norm(x.id) === q).map(x => stdItem('sc', x.id, x.id + '：' + x.jp, 'スコープ項目・' + x.en)), BXI.filter(x => !SCI.has(x.id) && norm(x.id) === q).map(x => stdItem('bx', x.id, x.id + '：' + x.jp, 'スコープ項目の一覧・' + x.en)), STD.auth.flatMap(g => g.items).filter(x => norm(x.obj) === q).map(x => stdItem('au', x.obj, x.obj + '：' + x.name, '権限オブジェクト')));
   R.biz = D.biz.flatMap(g => g.items.map(x => [g, x])).filter(([g, x]) => has(q, [x.t, x.f || '', x.what, x.sap, x.care.map(r => r[0]).join(' '), g.g])).map(([g, x]) => `<button class="li" data-bizgo="${g.id}:${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">業務知識・${esc(g.g)}</span></div></button>`);
   R.prac = D.calc.filter(x => has(q, [x.t, x.q, x.g, x.given.flat().join(' '), x.steps.join(' '), x.ans, x.sap])).map(x => `<button class="li" data-cago="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">計算と仕訳・${esc(x.g)}</span></div></button>`)
     .concat(D.docs.list.filter(x => has(q, [x.t, x.use, x.f.flat().join(' ')])).map(x => `<button class="li" data-dcgo="${x.id}"><div class="n"><b>${hlT(x.t)}</b></div><div class="meta"><span class="ct">書き方の例</span></div></button>`))
@@ -2541,6 +2608,8 @@ function trainPage() {
   const li = a => `<ul>${a.map(x => `<li>${lk(x)}</li>`).join('')}</ul>`;
   const sy = t.story;
   let h = `<button class="back" data-trnback>‹ シナリオの一覧にもどる</button><div class="qk">研修シナリオ</div><h2>${esc(t.t)}</h2><p class="lead">${lk(t.lead)}</p>`;
+  const tb = (STD.trbp || {})[t.id];
+  if (tb) h += `<div class="scl"><span>近い標準の流れ（SAP Best Practices）：</span>${tb.map(bpChip).join('')}<button class="chip" data-stdgo="bp:find">テストスクリプトの出し方 ›</button></div>`;
   if (sy) h += `<div class="trst"><h3>きっかけ ${kbadge(sy.k, true)}</h3><div class="trmeta"><span>${esc(sy.when)}</span><span>${esc(sy.who)}</span><span>${esc(sy.how)}</span></div><blockquote>${esc(sy.say)}</blockquote>
     <h5>聞き返すこと</h5><ul>${sy.ask.map(x => `<li>${lk(x)}</li>`).join('')}</ul>${sy.calc ? `<h5>数と金額</h5><p>${esc(sy.calc)}</p>` : ''}<p class="kn">${esc(D.storyNote)}</p></div>`;
   if (t.data) h += `<h3>入れる値の例</h3><table class="gtb trd"><thead><tr><th>項目</th><th>この例</th><th>SAP のどこに</th></tr></thead><tbody>${t.data.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${lk(r[2])}</td></tr>`).join('')}</tbody></table>`;
@@ -2855,8 +2924,8 @@ document.addEventListener('click', e => {
   if (d.bizgo) { const [g, id] = d.bizgo.split(':'); V.card = null; V.tab = 'field'; V.fv = 'biz'; V.bzv = g; V.fm = null; V.gc = null; render(); const el = document.getElementById('bz-' + g + '-' + id); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.sjump) { const el = document.getElementById(d.sjump); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block:'start'}); } return; }
   if (d.stdgo) { const i = d.stdgo.indexOf(':'), kd = d.stdgo.slice(0, i), id = d.stdgo.slice(i + 1); V.card = null; V.tab = 'field'; V.fm = null; V.gc = null;
-    if (kd === 'au' || kd === 'sod') { V.fv = 'auth'; V.auv = kd === 'sod' ? 'sod' : 'obj'; } else { V.fv = 'std'; V.sdv = kd === 'mg' ? 'mig' : kd === 'sm' || kd === 'smg' ? 'simpl' : kd === 'jb' || kd === 'jbg' ? 'job' : 'scope'; }
-    render(); const el = document.getElementById(kd + '-' + id); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
+    if (kd === 'au' || kd === 'sod') { V.fv = 'auth'; V.auv = kd === 'sod' ? 'sod' : 'obj'; } else { V.fv = 'std'; V.sdv = kd === 'mg' ? 'mig' : kd === 'sm' || kd === 'smg' ? 'simpl' : kd === 'jb' || kd === 'jbg' ? 'job' : kd === 'bp' || kd === 'bx' || kd === 'bxg' || kd === 'bpu' ? 'bp' : 'scope'; }
+    render(); const el = document.getElementById(kd + '-' + id); if (el) { if (el.tagName === 'DETAILS') el.open = true; const pd = el.parentElement && el.parentElement.closest('details'); if (pd) pd.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
   if (d.cfg2) { V.cfg2 = d.cfg2; render(true); return; }
   if (d.cojump) { const el = document.getElementById('coj-' + d.cojump); if (el) el.scrollIntoView({block:'start'}); return; }
   if (d.cogo) { const [ci, kd, ix] = d.cogo.split(':'); V.card = null; V.tab = 'flow'; V.fig = 'co'; V.co = ci; V.fm = null; V.gc = null; render(); const el = document.getElementById('co-' + ci + '-' + kd + ix); if (el) { el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
@@ -2920,7 +2989,7 @@ document.addEventListener('click', e => {
   if ('fcend' in d) { V.fc = null; render(); return; }
   if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } if (e.target.id === 'bpq') { V.bq = e.target.value; const r = $('#bpr'); if (r) r.innerHTML = bpFind(); } });
 document.addEventListener('change', e => { if (e.target.id === 'dvm') { V.dm = e.target.value; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); } });
 document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
 $('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
