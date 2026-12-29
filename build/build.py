@@ -179,6 +179,8 @@ from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
 S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(S11); S.update(S12); S.update(S13); S.update(S14); S.update(S15); S.update(S16); S.update(S17); S.update(S18); S.update(S19); S.update(S21); S.update(S22); S.update(S23); S.update(S24); S.update(S25); S.update(S26); S.update(S27); S.update(S28); S.update(S29); S.update(S30); S.update(S31); S.update(S32); S.update(S33); S.update(S34); S.update(S35); S.update(S36); S.update(S37); S.update(S38); S.update(S39)
 for k_ in DROP37 + DROP38: S.pop(k_, None)
+from gl41 import S41, CFG41, REKIND41, CAT41, SOBKZ41, SOBKZ_SRC, SCNOTE, STK41, STKNOTE, MVT41, MVTEN41, MVTX41, MVTG, ABAP41, ABAPG, GKNOTE41, ABAPURL, UPD41, NEW41, ABBR41
+assert not set(S41) & set(S), set(S41) & set(S); S.update(S41)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -201,7 +203,7 @@ for k_, v_ in APPJP35.items(): _cn35[k_][3] = v_
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]] + CATS15 + CATS23 + CATS25
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29 + NEW36
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29 + NEW36 + NEW41
 FN = dict(FN22)
 for _F in (FN22A, FN22B, FN22C, FN22D, FN22E, FN23, FN24, FN25):
     assert not set(_F) & set(FN), set(_F) & set(FN)
@@ -379,6 +381,74 @@ APPN = {r[2] for r in CODES if r[1] == 'アプリ' and r[2]}
 for t in [t for t, g in GL.items() if g[1] == 'アプリ' and t in APPN]: del GL[t]
 for r in CODES:
     GL[r[0]] = [r[0], r[1], r[3], r[4], r[5], r[7], r[2], r[6]]
+# ---- 第40段：略語・コードの拡充（設定・ABAP の命令・区分・カテゴリ・伝票タイプ・移動タイプ） ----
+GLX = {}
+def _gl41(t_, k_, m_, cd_, a_, s_, en_, over=False):
+    if t_ in GL:
+        g_ = GL[t_]
+        g_[5] = list(dict.fromkeys(list(g_[5]) + list(s_)))
+        if en_ and not g_[6]: g_[6] = en_
+        if over: g_[1] = k_; g_[2] = m_; g_[3] = cd_; g_[4] = a_
+        return g_
+    GL[t_] = [t_, k_, m_, cd_, a_, list(s_), en_, []]
+    return GL[t_]
+for t_, (k_, a_) in REKIND41.items():
+    assert t_ in GL, t_; GL[t_][1] = k_; GL[t_][4] = a_
+for t_, s_ in UPD41.items():
+    assert t_ in GL, t_; GL[t_][5] = list(dict.fromkeys(s_ + list(GL[t_][5])))
+for t_, k_, en_, m_, p_, cd_, a_, s_ in CFG41:
+    assert t_ not in GL, t_
+    _gl41(t_, k_, m_, cd_, a_, s_, en_)
+    if p_: GLX.setdefault(t_, {})['p'] = p_
+for t_, k_, en_, m_, cd_, a_, s_, gg_ in CAT41:
+    assert t_ not in GL, t_
+    _gl41(t_, k_, m_, cd_, a_, s_, en_); GLX.setdefault(t_, {})['g'] = gg_
+for t_, en_, m_, cd_, s_ in ABBR41:
+    assert t_ not in GL, t_
+    _gl41(t_, '略語', en_ + '：' + m_, cd_, '技術', s_, '')
+for c_, en_, m_, cd_, n_ in SOBKZ41:
+    t_ = '特殊在庫 ' + c_
+    assert (t_ in GL) == (not m_), t_
+    _gl41(t_, '区分・カテゴリ', m_, cd_, '在庫', SOBKZ_SRC.get(c_, ['h41_sobkz']), en_)
+    if n_: GLX.setdefault(t_, {})['n'] = SCNOTE
+for c_, en_, m_ in STK41:
+    t_ = '在庫タイプ ' + c_; assert t_ not in GL, t_
+    _gl41(t_, '区分・カテゴリ', m_, 'stocktype', '在庫', ['h41_stktype'], en_); GLX.setdefault(t_, {})['n'] = STKNOTE
+for c_, (m_, cd_) in MVT41.items():
+    if c_ in GL: assert GL[c_][1] == '移動タイプ', c_
+    _gl41(c_, '移動タイプ', m_, cd_, '在庫', ['h_mvt'] + MVTX41.get(c_, []), MVTEN41[c_], over=True)
+for t_, sl_, ac_, ob_, gg_, m_, cd_, en_ in ABAP41:
+    if t_ in GL: assert GL[t_][1] == 'ABAP の命令', t_
+    _gl41(t_, 'ABAP の命令', m_, cd_, '技術', ['h41_abver'] + (['h41_abov'] if ob_ else []), en_, over=True)
+    x_ = GLX.setdefault(t_, {}); x_['g'] = gg_; x_['c'] = ac_
+    if ob_: x_['o'] = 1
+    if sl_: x_['u'] = ABAPURL(sl_)
+# まとまり（種類の中の分け方）
+_CATG = ['明細カテゴリ（販売）', '明細カテゴリグループ', '納入日程行カテゴリ', '請求関連', '明細カテゴリ（購買）', '勘定設定カテゴリ', '特殊調達', '特殊在庫', '在庫タイプ',
+  '移動コード（GM_CODE）', '品目タイプ', '価格管理', 'MRP タイプ', '計画戦略', '指図タイプ', '通知タイプ', '検査タイプ', '条件タイプ']
+_DOCG = ['販売', '出荷', '請求', '委託在庫（販売）', '購買', '会計']
+GLG = {'ABAP の命令': ABAPG, '移動タイプ': [MVTG[k_] for k_ in sorted(MVTG)], '区分・カテゴリ': _CATG, '伝票タイプ': _DOCG}
+for g_ in GL.values():
+    t_, k_ = g_[0], g_[1]
+    if 'g' in GLX.get(t_, {}): continue
+    gg_ = None
+    if k_ == '移動タイプ' and re.fullmatch(r'\d{3}', t_): gg_ = MVTG[t_[0]]
+    elif k_ == '伝票タイプ': gg_ = '会計' if t_.endswith('（会計）') else {'KA': '委託在庫（販売）', 'KB': '委託在庫（販売）', 'KE': '委託在庫（販売）', 'KR': '委託在庫（販売）', 'RE': '販売', 'UB': '購買'}.get(t_)
+    elif k_ == '区分・カテゴリ':
+        m_ = re.match(r'^(明細カテゴリ|特殊在庫|特殊調達|納入日程行カテゴリ|計画戦略|請求関連|在庫タイプ) (.+)$', t_)
+        if m_ and m_.group(1) == '明細カテゴリ': gg_ = '明細カテゴリ（販売）' if m_.group(2) in ('TAN', 'TAS') else '明細カテゴリ（購買）'
+        elif m_: gg_ = m_.group(1)
+        elif t_.endswith('（価格管理）'): gg_ = '価格管理'
+    if gg_: GLX.setdefault(t_, {})['g'] = gg_
+for t_, x_ in GLX.items():
+    assert t_ in GL, t_
+    if 'g' in x_: assert GL[t_][1] in GLG and x_['g'] in GLG[GL[t_][1]], (t_, x_['g'])
+for k_ in GLG:
+    _miss = [g_[0] for g_ in GL.values() if g_[1] == k_ and 'g' not in GLX.get(g_[0], {})]
+    assert not _miss, (k_, _miss)
+assert set(GKNOTE41) <= {g_[1] for g_ in GL.values()}
+_u41 = {x_ for g_ in GL.values() for x_ in g_[5]} | {x_ for c_ in NEW41 for x_ in c_['src']}
+assert set(S41) <= _u41, set(S41) - _u41
 for g in GL.values(): g.append(JANAME.get(g[0], ''))
 # Fiori アプリ参照ライブラリの技術データ（S/4HANA Cloud Private Edition 2025）
 APPOD35 = {}
@@ -398,6 +468,9 @@ GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション'
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = '2026-12-26'
+for _d in COURSE:
+    if _d['t'] == '拡張と開発': _d['cards'] = _d['cards'] + ['abaplang']
+assert sum('abaplang' in _d['cards'] for _d in COURSE) == 1
 ids = {c['id'] for c in CARDS}
 err = []
 for c in CARDS:
@@ -903,7 +976,7 @@ EJ = sorted([[c['en'], c['name'], c['jp'], c['id']] for c in CARDS] + [[e[0], e[
 now = datetime.datetime.now(datetime.timezone.utc)
 ver = 'erp-' + now.strftime('%Y%m%d%H%M')
 data = dict(cats=CATS, cards=CARDS, flows=FLOWS, returns=RETURNS, orderNote=ORDER_NOTE, org=ORG, maps=MAPS, trace=TRACE, tnames=TABLE_NAMES,
-            ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
+            ind=IND, lawv=LAWV, close=CLOSE, course=COURSE, gloss=GLOSS, glx=GLX, gkn=GKNOTE41, glg=GLG, quiz=dict(order=ORDER, mcq=MCQ, pairs=PAIRS, why=WHY),
             field=dict(fg=FG, forms=FORMS, tg=TG, troubles=TROUBLES, wg=WG, whys=WHYS, asis=ASIS, asisNote=ASIS_NOTE, jargon=JARGON, hg=HG, hear=HEAR, hearNote=HEAR_NOTE, gg=GG, guide=GUIDE, xg=XG, xi=XISSUES, xnote=XNOTE, modn=MODN, ron=RON, rok=RO_KEYS, raci=dict(note=RACI_NOTE, cols=RACI_COLS, groups=RACI, sec=RACI_SEC, src=RACI_SRC)), enjp=EJ,
             lanes=LANES, laneNote=LANE_NOTE, masters=MASTERS, config=CONFIG, configNote=CONFIG_NOTE, areas=AREAS, jasrc=JASRC, links=LINKS,
             start=dict(ops=OPS, book=BOOK, proj=PROJ, career=CAREER, tech=TECH, area=AREA, sapb=SAPB, ecc=ECC, itb=ITB, cover=COVER, coops=COOPS, roles=ROLES, who=WHO), cases=CASES, ed=ED16, edt=EDT16, edn=EDN, ednote=EDNOTE, train=TRAIN, trainNote=TRAIN_NOTE, storyNote=STORYNOTE, y27=Y27, sk=dict(roles=DROLES, note=SKNOTE, skills=SKILLS), learn=dict(kinds=LKIND, items=LEARN, note=LNOTE, path=LPATH), chg=dict(items=CHG, note=CHGNOTE, chk=CHGCHK), nt=dict(items=NT, ref=NREF, groups=NGROUPS, tgroups=TGROUPS, note=NTNOTE, src=NTSRC), co=dict(list=CO, note=CONOTE, way=WAY, cmp=CMP), ext=dict(groups=EXT, base=EXTBASE, note=EXTNOTE), std=dict(bp=BP38, sx=SX39, trbp=TRBP38, scope=SCOPE, scopeNote=SCOPENOTE, mig=MIGO, migNote=MIGNOTE, auth=AUTH, authNote=AUTHNOTE, sod=SOD, sodTerm=SODTERM, sodNote=SODNOTE, src=STDSRC, simpl=SIMPL, simplNote=SIMPLNOTE, jobs=JOBS, jobNote=JOBNOTE, src28=STDSRC28), biz=BIZ, calc=CALC, docs=dict(list=DOCS, note=DOCNOTE), eng=dict(groups=ENG, words=WORDS, note=ENGNOTE), src=S, groups=GROUPS, checked=CHECKED, ver=ver)

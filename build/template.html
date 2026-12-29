@@ -418,6 +418,13 @@ dl.sxpd div{padding:5px 0}dl.sxpd dd small{color:var(--mut);margin-left:6px}
 .gb .chip,.chips .chip{max-width:100%;white-space:normal;text-align:left}
 .gs{font-size:calc(11px*var(--z));color:var(--mut);overflow-wrap:anywhere}
 .gen{font-size:calc(12px*var(--z));color:var(--ink2)}
+.gimg{color:var(--mut);overflow-wrap:anywhere}.gnt{color:var(--mut)}.gr .gk2{background:#f3efe4;color:#6b5a2e}
+.gsg button i{font-style:normal;color:var(--mut);margin-left:4px;font-size:.85em}.gkn{margin:6px 0 4px}
+.hh{display:flex;align-items:baseline;gap:8px}.hh>h3,.hh>small{margin-right:auto}
+.hx{background:none;border:0;color:var(--acc);font:inherit;font-size:calc(12.5px*var(--z));padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.undo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0 8px;font-size:calc(13px*var(--z));color:var(--ink2)}.undo span{flex:1 1 12em;min-width:0}
+.undo button{background:none;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:4px 12px;font:inherit;font-size:calc(12.5px*var(--z));cursor:pointer;white-space:nowrap}
+.ntch{display:flex;align-items:center;justify-content:space-between;gap:8px}.ntc .ntch .hx{display:inline-block;width:auto;border:0;padding:4px 0 4px 8px;color:var(--mut);font-size:calc(12px*var(--z))}
 .cl0{font-size:calc(12.5px*var(--z));color:var(--mut);align-self:center;flex:0 0 auto}
 .pn{display:flex;gap:8px;margin-top:12px}.pn .btn{font-size:calc(13.5px*var(--z));font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl{text-decoration:underline dotted;text-decoration-color:#8fa3c4;text-underline-offset:3px;cursor:pointer}
@@ -736,7 +743,7 @@ html[data-fz="1.25"] .nb{grid-template-columns:1fr}html[data-fz="1.25"] .nb b{gr
 .cats.srt button{font-size:calc(12.5px*var(--z));padding:4px 10px}
 .more{display:block;width:100%;margin:4px 0 10px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px;color:var(--acc);font-weight:700;cursor:pointer;font-size:calc(13px*var(--z))}
 mark{background:#fff1b8;color:inherit;padding:0 1px;border-radius:2px}
-.sugg{margin:8px 0 4px}.sugg small{display:block;color:var(--mut);font-size:calc(12px*var(--z));margin-bottom:4px}
+.sugg{margin:8px 0 10px}.sugg small{display:block;color:var(--mut);font-size:calc(12px*var(--z));margin-bottom:4px}
 .purp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}.purp button{background:var(--acc2);border:1px solid #cfe5e1;border-radius:12px;padding:10px 10px;text-align:left;cursor:pointer;color:var(--ink)}.purp b{display:block;font-size:calc(14.5px*var(--z))}.purp small{display:block;color:var(--ink2);font-size:calc(11.5px*var(--z));margin-top:2px}
 details.hsec>summary{list-style:none;display:flex;align-items:baseline;gap:6px;cursor:pointer}details.hsec>summary::-webkit-details-marker{display:none}details.hsec>summary h3{margin:16px 0 6px}details.hsec>summary small{color:var(--mut);font-size:calc(12px*var(--z))}details.hsec>summary::after{content:'▾';margin-left:auto;color:var(--mut);font-size:calc(12px*var(--z))}details.hsec:not([open])>summary::after{content:'▸'}
 .toc{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}.toc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:calc(12px*var(--z));color:var(--ink2);cursor:pointer}
@@ -873,7 +880,7 @@ function mark(store, id, ok) {
 }
 const isDue = r => r && r.d <= today();
 // ---------- 状態 ----------
-const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'bp', auv:'obj', bq:'', sxq:'', sxr:{}, bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
+const V = {rv:'course', trn:null, ht:'all', tab:'home', sv:'sap', hq:'', mm:'m_mat', cg:'all', ga:'all', lastList:[], fig:'flow', tr:'p2p', flow:'p2p', mode:'n', ind:'mfg', cat:'all', q:'', cv:'cards', gk:'all', gsg:'all', gac:'', undo:null, gq:'', card:null, quiz:null, fc:null, day:null, fv:'top', fg:'all', fm:null, tg:'all', tv:'biz', eq:'', wg:'all', wy:null, clm:'m', gc:null, hg:'', gg:'all', rl:'new', xg:'all', xr:'all', xv:'list', xi:null, yv:'time', chr:'all', chk2:'all', co:'pc', cfv:'main', cfg2:'all', sdv:'bp', auv:'obj', bq:'', sxq:'', sxr:{}, bzv:'kpi', dc:null, cg2:'all', dq:'', dk:'all', dl:'all', dm:'all', dn:50, dv:'idx'};
 const FD = D.field, FM = {}, TR = {}, WYM = {}, XIM = {}; FD.forms.forEach(f => FM[f.id] = f); FD.troubles.forEach(t => TR[t.id] = t); FD.whys.forEach(w => WYM[w.id] = w); FD.xi.forEach(x => XIM[x.id] = x);
 const isBm = id => ST.bm.includes(id);
 const bmBtn = id => `<button class="bm" data-bm="${id}" aria-pressed="${isBm(id)}">${isBm(id) ? '★ しおり' : '☆ しおり'}</button>`;
@@ -1103,20 +1110,36 @@ const cvSeg = () => `<div class="seg">${[['cards', '用語カード'], ['gloss',
 function viewGloss() {
   return `<div class="wrap">${cvSeg()}
   <input class="search" id="gq" type="search" placeholder="略語・コードでさがす（例：MIGO）" value="${esc(V.gq)}" aria-label="略語・コードをさがす">
-  <div class="cats">${GKINDS.map(k => `<button data-gk="${esc(k)}" aria-pressed="${V.gk === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
-  <div class="cats"><span class="cl0">分野：</span>${['all'].concat(D.areas).map(k => `<button data-ga="${esc(k)}" aria-pressed="${V.ga === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
+  <div class="cats hsc">${GKINDS.map(k => `<button data-gk="${esc(k)}" aria-pressed="${V.gk === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
+  <div class="cats hsc"><span class="cl0">分野：</span>${['all'].concat(D.areas).map(k => `<button data-ga="${esc(k)}" aria-pressed="${V.ga === k}">${esc(k === 'all' ? 'すべて' : k)}</button>`).join('')}</div>
   ${ST.easy ? '<p class="note">やさしい版でも、この一覧ではコードを表示します。</p>' : ''}<div class="gl" id="glist">${glossList()}</div></div>`;
 }
 function glossList() {
   const q = norm(V.gq);
   if (!q && V.gk === 'all' && V.ga === 'all') { const n = {}; D.gloss.forEach(g => n[g[1]] = (n[g[1]] || 0) + 1);
     return `<p class="dvn">${D.gloss.length}件。種類か分野を選ぶか、上の欄でさがしてください。</p><div class="hub">${GKINDS.filter(k => k !== 'all').map(k => `<button class="hubi" data-gk="${esc(k)}"><b>${esc(k)}</b><i>${n[k]}件</i></button>`).join('')}</div>`; }
-  const l = D.gloss.filter(g => (V.gk === 'all' || g[1] === V.gk) && (V.ga === 'all' || g[4] === V.ga) && (!q || norm(g[0] + ' ' + g[2] + ' ' + g[6] + ' ' + g[8] + ' ' + (C[g[3]] ? C[g[3]].name : '') + (g[9] ? ' ' + g[9].v2.concat(g[9].v4).join(' ') : '')).includes(q)));
-  return l.length ? l.map(glossItem).join('') : '<p class="empty">見つかりませんでした。</p>';
+  let l = D.gloss.filter(g => (V.gk === 'all' || g[1] === V.gk) && (V.ga === 'all' || g[4] === V.ga) && (!q || norm(g[0] + ' ' + g[2] + ' ' + g[6] + ' ' + g[8] + ' ' + (C[g[3]] ? C[g[3]].name : '') + (g[9] ? ' ' + g[9].v2.concat(g[9].v4).join(' ') : '') + ' ' + (glX(g).g || '')).includes(q)));
+  let top = '';
+  if (V.gk !== 'all') {
+    if (D.gkn[V.gk]) top += `<p class="note gkn">${esc(D.gkn[V.gk])}</p>`;
+    const gs = D.glg[V.gk];
+    if (gs) {
+      const n = {}; l.forEach(g => { const k = glX(g).g; if (k) n[k] = (n[k] || 0) + 1; });
+      top += `<div class="cats hsc gsg"><span class="cl0">まとまり：</span>${['all'].concat(gs.filter(k => n[k] || k === V.gsg)).map(k => `<button data-gsg="${esc(k)}" aria-pressed="${V.gsg === k}">${esc(k === 'all' ? 'すべて' : k)}${k === 'all' ? '' : `<i>${n[k] || 0}</i>`}</button>`).join('')}</div>`;
+      if (V.gsg !== 'all') l = l.filter(g => glX(g).g === V.gsg);
+    }
+    if (V.gk === 'ABAP の命令') {
+      top += `<div class="cats"><span class="cl0">ABAP Cloud：</span>${[['', 'すべて'], ['1', '使える'], ['0', '使えない']].map(([v, n]) => `<button data-gac="${v}" aria-pressed="${V.gac === v}">${n}</button>`).join('')}</div>`;
+      if (V.gac) l = l.filter(g => String(glX(g).c) === V.gac);
+    }
+  }
+  return top + (l.length ? `<p class="dvn">${l.length}件</p>` + l.map(glossItem).join('') : '<p class="empty">見つかりませんでした。</p>');
 }
 const LIBU = 'https://fal.cloud.sap/?release-version=S33OP&app-id=';
 const glOd = g => g[9] ? `<div class="gen god">裏の OData：${g[9].v2.map(x => `<code>${esc(x)}</code>`).join(' ')}${g[9].v4.length ? `${g[9].v2.length ? '・' : ''}V4 のサービスグループ ${g[9].v4.map(x => `<code>${esc(x)}</code>`).join(' ')}` : ''}（コンポーネント <code>${esc(g[9].c)}</code>）<a href="${LIBU}${encodeURIComponent(g[0])}" target="_blank" rel="noopener">ライブラリ ↗</a></div>` : '';
-const glossItem = g => `<div class="gr"><div class="gt"><code>${esc(g[0])}</code><span class="gk">${esc(g[1])}</span></div>${g[6] ? `<div class="gen">${esc(g[6])}</div>` : ''}${g[8] ? `<div class="gen">日本語の画面：${esc(g[8])}（SAP Learning 日本語版）</div>` : ''}<p>${esc(g[2])}</p>${glOd(g)}<div class="gb"><button class="chip" data-card="${g[3]}">カード：${esc(cname(g[3]))} ›</button>${g[5].length && D.src[g[5][0]] ? `<a class="gs" href="${esc(D.src[g[5][0]][2])}" target="_blank" rel="noopener">出典：${esc(D.src[g[5][0]][1])}</a>` : ''}</div></div>`;
+const glX = g => D.glx[g[0]] || {};
+const glBd = g => { const x = glX(g); let h = ''; if (g[1] === 'ABAP の命令' && 'c' in x) h += x.c ? '<span class="k k1">ABAP Cloud ○</span>' : '<span class="k k3">ABAP Cloud ×（標準 ABAP だけ）</span>'; if (x.o) h += '<span class="k k4">古い書き方</span>'; return h; };
+const glossItem = g => { const x = glX(g); return `<div class="gr"><div class="gt"><code>${esc(g[0])}</code><span class="gk">${esc(g[1])}</span>${x.g && V.gsg === 'all' ? `<span class="gk gk2">${esc(x.g)}</span>` : ''}${glBd(g)}</div>${g[6] ? `<div class="gen">${esc(g[6])}</div>` : ''}${g[8] ? `<div class="gen">日本語の画面：${esc(g[8])}（SAP Learning 日本語版）</div>` : ''}<p>${esc(g[2])}</p>${x.p ? `<div class="gen gimg">${g[1] === '設定' ? 'IMG' : 'メニュー'}：${esc(x.p)}</div>` : ''}${x.n ? `<div class="gen gnt">${esc(x.n)}</div>` : ''}${glOd(g)}<div class="gb"><button class="chip" data-card="${g[3]}">カード：${esc(cname(g[3]))} ›</button>${x.u ? `<a class="gs gku" href="${esc(x.u)}" target="_blank" rel="noopener">キーワードの説明 ↗</a>` : ''}${g[5].length && D.src[g[5][0]] ? `<a class="gs" href="${esc(D.src[g[5][0]][2])}" target="_blank" rel="noopener">出典：${esc(D.src[g[5][0]][1].replace(/（.*$/, ''))}</a>` : ''}</div></div>`; };
 function viewCards() {
   if (V.card && C[V.card]) return viewCard(C[V.card]);
   if (V.cv === 'gloss') return viewGloss();
@@ -1693,7 +1716,8 @@ function viewHome() {
 function homeList() {
   const q = norm(V.hq);
   if (q) return searchView(q);
-  let h = `<div class="sugg">${(ST.sh || []).length ? `<small>さがした言葉</small><div class="chips">${ST.sh.map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : `<small>さがし方の例（空白で区切ると、すべてをふくむものだけ）</small><div class="chips">${['入庫 取消', 'GR/IR', 'M7 053', '与信', '移送', '締め請求', 'Public', 'Joule'].map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}</div>`;
+  const U = V.undo, undoP = m => `<p class="undo" role="status"><span>${m}</span><button data-undo>もとにもどす</button></p>`;
+  let h = `<div class="sugg">${U && U.k === 'sh' ? `<small>さがした言葉</small>${undoP('さがした言葉を消しました。')}` : (ST.sh || []).length ? `<div class="hh"><small>さがした言葉</small><button class="hx" data-shclr>消す</button></div><div class="chips">${ST.sh.map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : `<small>さがし方の例（空白で区切ると、すべてをふくむものだけ）</small><div class="chips">${['入庫 取消', 'GR/IR', 'M7 053', '与信', '移送', '締め請求', 'Public', 'Joule'].map(w => `<button class="chip" data-hqset="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}</div>`;
   if (!ST.gd) h += `<div class="guide"><b>はじめての人へ</b><p>この順に進むと、全体がつかみやすくなります。説明の中の点線の用語は、タップすると意味のカードが開きます。</p>
     <button class="gstep" data-go="start|sv=sap"><i>1</i><span><b>SAP とは</b><small>会社・ERP・S/4HANA のちがいを図で知る</small></span></button>
     <button class="gstep" data-go="start|sv=ops"><i>2</i><span><b>SAP の画面と基本操作</b><small>見本の画面で、名前と使い方を知る</small></span></button>
@@ -1703,15 +1727,17 @@ function homeList() {
   const nL = D.cards.filter(c => learned(c.id)).length, nD = D.course.filter(d => { const [a, b] = dayProg(d); return a === b; }).length, nC = D.start.career.check.filter(c => ST.ck[c[0]]).length;
   h += `<div class="prog"><div><b>${nL}</b><span>/ ${D.cards.length} 覚えたカード</span></div><div><b>${nD}</b><span>/ ${D.course.length} 日のコース</span></div><div><b>${nC}</b><span>/ ${D.start.career.check.length} チェックリスト</span></div></div><div class="pb" style="margin-bottom:6px"><i style="width:${nL / D.cards.length * 100}%"></i></div>`;
   if (ST.last && ST.last.tab && ST.last.tab !== 'home') h += `<button class="resume" data-resume><span>つづきから</span><b>${esc(stateName(ST.last))}</b><i>›</i></button>`;
-  h += notice();
+  h += ST.nh ? (U && U.k === 'nt' ? undoP('気づきをかくしました。下の設定から、いつでも表示できます。') : '') : notice();
   h += `<div class="purp"><button data-go="start|sv=sap"><b>はじめて学ぶ</b><small>SAP とは・操作・簿記</small></button><button data-hsearch><b>さがす</b><small>用語・コード・エラー</small></button><button data-go="field|fv=trouble"><b>現場で使う</b><small>お困りごと・ヒアリング</small></button><button data-go="review|rv=train"><b>研修で使う</b><small>実機で1件を通す</small></button></div>`;
   const rc = (ST.rc || []).filter(x => { const [t, id] = x.split(':'); return t === 'c' ? C[id] : t === 'f' ? FM[id] : t === 't' ? TR[id] : t === 'w' ? WYM[id] : false; });
-  if (rc.length) h += `<h3>最近見たもの</h3><div class="chips">${rc.map(x => { const [t, id] = x.split(':'); return t === 'c' ? cardChip(id) : t === 'f' ? `<button class="chip" data-fm="${id}">帳票：${esc(FM[id].name)}</button>` : t === 'w' ? `<button class="chip" data-wgo="${id}">なぜ？${esc(WYM[id].q.replace(/^なぜ/, '').slice(0, 14))}…</button>` : `<button class="chip" data-tgo="${id}">${esc(TR[id].title.slice(0, 16))}…</button>`; }).join('')}</div>`;
+  if (U && U.k === 'rc') h += `<h3>最近見たもの</h3>${undoP('最近見たものを消しました。')}`;
+  else if (rc.length) h += `<div class="hh"><h3>最近見たもの</h3><button class="hx" data-rcclr>消す</button></div><div class="chips">${rc.map(x => { const [t, id] = x.split(':'); return t === 'c' ? cardChip(id) : t === 'f' ? `<button class="chip" data-fm="${id}">帳票：${esc(FM[id].name)}</button>` : t === 'w' ? `<button class="chip" data-wgo="${id}">なぜ？${esc(WYM[id].q.replace(/^なぜ/, '').slice(0, 14))}…</button>` : `<button class="chip" data-tgo="${id}">${esc(TR[id].title.slice(0, 16))}…</button>`; }).join('')}</div>`;
   const due = allQ().filter(x => isDue(ST.q[x.id])).length;
   h += tiles().map(([g, ts]) => `<details class="hsec" data-hsec="${esc(g)}"${(ST.hc || []).includes(g) ? '' : ' open'}><summary><h3>${esc(g)}</h3><small>${ts.length}</small></summary><div class="tiles${ts.length === 4 && g === 'はじめの一歩' ? ' t2' : ''}">${ts.map(([n, go, sub]) => `<button class="tile" data-go="${go}">${esc(n)}<small>${esc(g === '学ぶ' && go === 'review' && due ? '復習 ' + due + '問' : sub)}</small></button>`).join('')}</div></details>`).join('');
   h += `<h3>画面の明るさ</h3><div class="seg"><button data-th="l" aria-pressed="${ST.th !== 'd'}">ライト</button><button data-th="d" aria-pressed="${ST.th === 'd'}">ダーク</button></div>`;
   h += `<h3>文字の大きさ</h3><div class="seg">${FZS.map(([v, n]) => `<button data-fz="${v}" aria-pressed="${String(ST.fz || 1) === v}">${n}</button>`).join('')}</div>`;
   h += `<h3>説明の中の用語のリンク</h3><div class="seg"><button data-nl="0" aria-pressed="${!ST.nl}">表示する</button><button data-nl="1" aria-pressed="${!!ST.nl}">表示しない</button></div>`;
+  h += `<h3>ホームの「気づき」</h3><div class="seg"><button data-nh="0" aria-pressed="${!ST.nh}">表示する</button><button data-nh="1" aria-pressed="${!!ST.nh}">表示しない</button></div>`;
   return h;
 }
 function goTo(spec) {
@@ -2663,7 +2689,7 @@ function notice() {
   if (nN) out.push(['start|sv=y2027|yv=chg', 'SAP と制度の変化', 'まだ見ていない記録が ' + nN + ' 件あります']);
   const nx = D.chg.items.find(c => c.d > td);
   if (nx) out.push(['start|sv=y2027|yv=chg', '次の期限：' + nx.dl, nx.t + '（あと ' + dayDiff(td, nx.d) + ' 日）']);
-  return out.length ? `<div class="ntc"><small>気づき</small>${out.map(([go, b, s]) => `<button data-go="${go}"><span><b>${esc(b)}</b><small>${esc(s)}</small></span><i>›</i></button>`).join('')}</div>` : '';
+  return out.length ? `<div class="ntc"><div class="ntch"><small>気づき</small><button class="hx" data-nh="1" aria-label="気づきをかくす">かくす</button></div>${out.map(([go, b, s]) => `<button data-go="${go}"><span><b>${esc(b)}</b><small>${esc(s)}</small></span><i>›</i></button>`).join('')}</div>` : '';
 }
 // ---------- 研修シナリオ ----------
 const rvSeg = () => `<div class="seg rv4"><button data-rv="course" aria-pressed="${!['train', 'skill', 'calc'].includes(V.rv)}">コースと復習</button><button data-rv="train" aria-pressed="${V.rv === 'train'}">研修シナリオ</button><button data-rv="skill" aria-pressed="${V.rv === 'skill'}">スキル診断</button><button data-rv="calc" aria-pressed="${V.rv === 'calc'}">計算と仕訳</button></div>`;
@@ -2905,7 +2931,7 @@ function render(keepScroll) {
   app.innerHTML = V.tab === 'home' ? viewHome() : V.tab === 'start' ? viewStart() : V.tab === 'flow' ? viewFig() : V.tab === 'cards' ? viewCards() : V.tab === 'field' ? viewField() : V.tab === 'quiz' ? viewQuiz() : V.tab === 'review' ? viewReview() : viewAbout();
   app.scrollTop = keepScroll ? y : 0;
   if (V.tab === 'field' || (V.tab === 'cards' && !V.card)) clampLeads();
-  document.querySelectorAll('#app .cats.hsc, #app .seg.tabs').forEach(p0 => { const b = p0.querySelector('[aria-pressed="true"]'); if (b && b.offsetLeft + b.offsetWidth > p0.clientWidth) p0.scrollLeft = b.offsetLeft - 16; });
+  hscFix(document.getElementById('app'));
   const tb = $('#totop'); if (tb) tb.hidden = app.scrollTop < 900;
   if (!restoring) pushNav(y);
 }
@@ -2928,6 +2954,7 @@ function openCard(id) {
   V.tab = 'cards'; V.card = id; V.alt = false; addRecent('c', id);
   render();
 }
+function hscFix(root) { root.querySelectorAll('.cats.hsc, .seg.tabs').forEach(p0 => { const b = p0.querySelector('[aria-pressed="true"]'); if (b && b.offsetLeft + b.offsetWidth > p0.clientWidth) p0.scrollLeft = b.offsetLeft - 16; }); }
 function closeCard() {
   const f = V.cardFrom; V.card = null; V.cardFrom = null;
   if (f) { V.tab = f.tab; render(); $('#app').scrollTop = f.y; } else render();
@@ -2937,6 +2964,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   const d = t.dataset;
   if (t.tagName === 'A' && t.getAttribute('href') === '#') e.preventDefault();
+  if (V.undo && !('undo' in d) && !('nh' in d) && !('rcclr' in d) && !('shclr' in d)) V.undo = null;
   if (t.closest('#hlist') && V.hq && V.hq.trim() && !('ht' in d) && !('hqset' in d)) { const w = V.hq.trim(); ST.sh = [w].concat((ST.sh || []).filter(x => x !== w)).slice(0, 8); save(); }
   if (d.lmore) { const p0 = t.previousElementSibling; if (p0) p0.classList.remove('lcl'); let e = t.nextElementSibling; while (e && e.classList.contains('lhid')) { e.classList.remove('lhid'); e = e.nextElementSibling; } t.remove(); return; }
   if (t.id === 'totop') { $('#app').scrollTop = 0; return; }
@@ -2970,9 +2998,13 @@ document.addEventListener('click', e => {
   if (d.ck) { if (ST.ck[d.ck]) delete ST.ck[d.ck]; else ST.ck[d.ck] = 1; save(); render(true); return; }
   if ('gd' in d) { ST.gd = 1; save(); render(true); return; }
   if ('nl' in d) { ST.nl = d.nl === '1' ? 1 : 0; save(); render(true); return; }
+  if ('nh' in d) { const v_ = d.nh === '1' ? 1 : 0; V.undo = v_ && !ST.nh && t.closest('.ntc') ? {k: 'nt'} : null; ST.nh = v_; save(); render(true); return; }
+  if ('rcclr' in d) { V.undo = {k: 'rc', v: (ST.rc || []).slice()}; ST.rc = []; save(); render(true); return; }
+  if ('shclr' in d) { V.undo = {k: 'sh', v: (ST.sh || []).slice()}; ST.sh = []; save(); render(true); return; }
+  if ('undo' in d) { const u_ = V.undo; V.undo = null; if (u_) { if (u_.k === 'rc') ST.rc = u_.v; else if (u_.k === 'sh') ST.sh = u_.v; else if (u_.k === 'nt') ST.nh = 0; save(); } render(true); return; }
   if ('goday' in d) { V.card = null; V.cardFrom = null; V.fc = null; V.tab = 'review'; V.day = +d.goday; render(); return; }
   if (d.gost) { const el = document.getElementById('st-' + d.gost); if (el) { el.scrollIntoView({block:'start'}); const b = el.querySelector('.box'); if (b) b.classList.add('hl'); } return; }
-  if (d.gcode) { V.tab = 'cards'; V.card = null; V.cardFrom = null; V.cv = 'gloss'; V.gk = 'all'; V.ga = 'all'; V.gq = d.gcode; render(); return; }
+  if (d.gcode) { V.tab = 'cards'; V.card = null; V.cardFrom = null; V.cv = 'gloss'; V.gk = 'all'; V.gsg = 'all'; V.gac = ''; V.ga = 'all'; V.gq = d.gcode; render(); return; }
   if (d.mm) { V.mm = d.mm; render(true); return; }
   if (d.cg) { V.cg = d.cg; render(true); return; }
   if (d.ga) { V.ga = d.ga; render(true); return; }
@@ -3034,7 +3066,9 @@ document.addEventListener('click', e => {
   if ('fmback' in d && canBack()) { history.back(); return; }
   if ('fmback' in d) { const f = V.fmFrom; V.fm = null; V.fmFrom = null; if (f) { V.tab = f.tab; render(); $('#app').scrollTop = f.y; } else { render(); $('#app').scrollTop = V.fmY || 0; } return; }
   if (d.tgo) { const t = TR[d.tgo]; if (!t) return; addRecent('t', t.id); V.card = null; V.tab = 'field'; V.fv = 'trouble'; V.tg = t.g; V.to = t.id; V.fm = null; render(); const el = document.getElementById('t-' + t.id); if (el) { el.open = true; el.scrollIntoView({block:'start'}); el.classList.add('hl'); } return; }
-  if (d.gk) { V.gk = d.gk; render(true); return; }
+  if (d.gk) { V.gk = d.gk; V.gsg = 'all'; V.gac = ''; render(true); return; }
+  if (d.gsg) { V.gsg = d.gsg; const gl_ = $('#glist'); if (gl_) { gl_.innerHTML = glossList(); hscFix(gl_); } else render(true); return; }
+  if ('gac' in d) { V.gac = d.gac; const gl_ = $('#glist'); if (gl_) { gl_.innerHTML = glossList(); hscFix(gl_); } else render(true); return; }
   if (d.day) { V.day = +d.day; V.fc = null; render(); return; }
   if ('dayback' in d) { V.day = null; render(); return; }
   if (d.gofig === 'field') { V.tab = 'field'; V.fv = d.gofl || 'terms'; if (V.fv === 'config') { V.cfv = 'fn'; V.cfg2 = 'all'; } V.fm = null; V.gc = null; render(); return; }
@@ -3061,7 +3095,7 @@ document.addEventListener('click', e => {
   if ('fcend' in d) { V.fc = null; render(); return; }
   if ('reset' in d) { if (confirm('クイズとカードの記録（成績・コースの進み具合・しおり・チェックリストも）をすべて消します。よろしいですか？')) { ST.q = {}; ST.c = {}; ST.s = {}; ST.bm = []; ST.ck = {}; save(); render(); } return; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } if (e.target.id === 'bpq') { V.bq = e.target.value; const r = $('#bpr'); if (r) r.innerHTML = bpFind(); } if (e.target.id === 'sxq') { V.sxq = e.target.value; const r = $('#sxres'); if (r) r.innerHTML = sxFind(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { V.q = e.target.value; $('#clist').innerHTML = cardList(); } if (e.target.id === 'gq') { V.gq = e.target.value; $('#glist').innerHTML = glossList(); hscFix($('#glist')); } if (e.target.id === 'eq') { V.eq = e.target.value; $('#elist').innerHTML = ejList(); } if (e.target.id === 'hq') { V.hq = e.target.value; V.ht = 'all'; $('#hlist').innerHTML = homeList(); } if (e.target.id === 'dq') { V.dq = e.target.value; V.dn = 50; $('#dlist').innerHTML = devList(); } if (e.target.id === 'bpq') { V.bq = e.target.value; const r = $('#bpr'); if (r) r.innerHTML = bpFind(); } if (e.target.id === 'sxq') { V.sxq = e.target.value; const r = $('#sxres'); if (r) r.innerHTML = sxFind(); } });
 document.addEventListener('change', e => { if (e.target.id === 'dvm') { V.dm = e.target.value; V.dn = 50; const l = $('#dlist'); if (l) l.innerHTML = devList(); } });
 document.addEventListener('toggle', e => { const el = e.target; if (!el.matches || !el.matches('details[data-hsec]')) return; const st = new Set(ST.hc || []); if (el.open) st.delete(el.dataset.hsec); else st.add(el.dataset.hsec); ST.hc = [...st]; save(); }, true);
 $('#app').addEventListener('scroll', () => { const b = $('#totop'); if (b) b.hidden = $('#app').scrollTop < 900; }, {passive:true});
