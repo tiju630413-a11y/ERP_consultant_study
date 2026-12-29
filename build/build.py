@@ -18,6 +18,8 @@ from quiz4 import WHY
 from cards5 import NEW5
 from flows4 import LANES, LANE_NOTE
 from codes import CODES, AREAS, CAT_AREA
+from new42 import S42, CATS42, NEW42, FN42, CODES42, ABBR42, TG42, TROUBLES42, MCQ42, COURSE42, SKADD42, LALIAS42, NT42, NTSRC42, NREF42, NGROUPS42
+AREAS = AREAS[:AREAS.index('技術')] + ['人事'] + AREAS[AREAS.index('技術'):]; CAT_AREA = dict(CAT_AREA); CAT_AREA['hcm'] = '人事'
 from masters import MASTERS, CONFIG, CONFIG_NOTE
 from codes import JANAME, JASRC
 from sources6 import S6, GROUPS6
@@ -174,6 +176,8 @@ MCQ27 = [dict(id='m27_' + x_['id'], q=x_['mcq']['q'], a=x_['mcq']['a'], exp=x_['
 assert not set(NT2) & set(NT) and not set(NREF2) & set(NREF)
 NT.update(NT2); NTSRC.update(NTSRC2); NREF.update(NREF2)
 assert not set(NT33) & set(NT); NT.update(NT33); NTSRC.update(NTSRC33); NREF.update(NREF33); TGROUPS = TGROUPS + TGROUPS33
+assert not set(NT42) & set(NT), set(NT42) & set(NT); NT.update(NT42); NTSRC.update(NTSRC42); NGROUPS = NGROUPS + NGROUPS42
+for k_, v_ in NREF42.items(): NREF[k_] = list(dict.fromkeys(NREF.get(k_, []) + v_))
 from cards11 import CATS11, NEW11, ABBR11
 from whys11 import WG11, WHYS11, TG11, TROUBLES11, CODES11
 from quiz11 import ORDER11, MCQ11, PAIRS11, WHY11, CASES11
@@ -181,6 +185,7 @@ S.update(S6); S.update(S7); S.update(S8); S.update(S9); S.update(S10); S.update(
 for k_ in DROP37 + DROP38: S.pop(k_, None)
 from gl41 import S41, CFG41, REKIND41, CAT41, SOBKZ41, SOBKZ_SRC, SCNOTE, STK41, STKNOTE, MVT41, MVTEN41, MVTX41, MVTG, ABAP41, ABAPG, GKNOTE41, ABAPURL, UPD41, NEW41, ABBR41
 assert not set(S41) & set(S), set(S41) & set(S); S.update(S41)
+assert not set(S42) & set(S), set(S42) & set(S); S.update(S42)
 TRAIN = train_apply()
 for _k in ED17: assert _k not in ED16, _k
 ED16 = {**ED16, **ED17}
@@ -190,12 +195,12 @@ XISSUES = XISSUES + XISSUES14 + XISSUES15 + XISSUES16; XG = XG + XG14 + XG15 + X
 RACI = RACI + RACI14 + RACI15 + RACI16; RACI_SRC = RACI_SRC + RACI14_SRC + RACI15_SRC + RACI16_SRC
 for _h in HEAR: _h['qs'] = _h['qs'] + HEAR14_ADD.get(_h['id'], []); _h['src'] = _h['src'] + [x for x in HEAR14_SRC.get(_h['id'], []) if x not in _h['src']]
 HEAR = HEAR + HEAR14 + HEAR17; HG = HG + HG14 + HG17
-TG = TG + TG9 + TG10 + TG11 + TG33
+TG = TG + TG9 + TG10 + TG11 + TG33 + TG42
 WG = WG + WG11
 WHYS = WHYS + WHYS10 + WHYS11
 for _t in TROUBLES: _t.update(TR_UPD.get(_t['id'], {}))
-TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34 + TROUBLES35 + TROUBLES36
-CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14 + CODES36
+TROUBLES = TROUBLES + TROUBLES9 + TROUBLES10 + TROUBLES11 + TROUBLES33 + TROUBLES34 + TROUBLES35 + TROUBLES36 + TROUBLES42
+CODES = CODES + CODES9 + CODES10 + CODES11 + CODES12 + CODES13 + CODES14 + CODES36 + CODES42
 _cn35 = {r_[0]: r_ for r_ in CODES}
 assert set(APPNAME35) <= set(_cn35) and set(APPJP35) <= set(_cn35)
 for k_, v_ in APPNAME35.items(): _cn35[k_][2] = v_
@@ -203,11 +208,13 @@ for k_, v_ in APPJP35.items(): _cn35[k_][3] = v_
 GROUPS = GROUPS + GROUPS6
 import re
 CATS = [CATS8[0], CATS6[0]] + CATS3[:7] + [('biz', '業務の用語')] + CATS11 + [CATS12[1]] + CATS3[7:] + [CATS6[1]] + CATS7 + [CATS12[0]] + CATS15 + CATS23 + CATS25
-CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29 + NEW36 + NEW41
+_i42 = [k_ for k_, _ in CATS].index('fin2'); CATS = CATS[:_i42 + 1] + CATS42 + CATS[_i42 + 1:]
+CARDS = CARDS + NEW + NEW3 + NEW4 + NEW5 + NEW6 + NEW7 + NEW8 + NEW10 + NEW11 + NEW12 + NEW13 + NEW14 + NEW15 + NEW17 + NEW18 + NEW21 + NEW22 + NEW23 + NEW25 + NEW26 + NEW29 + NEW36 + NEW41 + NEW42
 FN = dict(FN22)
 for _F in (FN22A, FN22B, FN22C, FN22D, FN22E, FN23, FN24, FN25):
     assert not set(_F) & set(FN), set(_F) & set(FN)
     FN.update(_F)
+assert not set(FN42) & set(FN), set(FN42) & set(FN); FN.update(FN42)
 FNX = {}
 for _F in (FNXA, FNXB, FNXC, FNXD, FNXE, FNXF):
     assert not set(_F) & set(FNX), set(_F) & set(FNX)
@@ -279,7 +286,7 @@ COURSE = [C0[0],
   dict(t='保守・運用と SAP サポート', goal='障害対応の流れ・SAP へのケースと優先度・KBA と SAP Note・EarlyWatch Alert・SAP Cloud ALM を知る。実務の手引きの「保守と運用」で、点検の画面を見る。', fig=['field', 'guide'],
     cards=['incident', 'scase', 'kba', 'ewa', 'calm']),
   dict(t='日本の商習慣・契約と SAP', goal='締め請求・全銀・消費税の端数処理・振込手数料と、請負と準委任・偽装請負を知る。実務の手引きの「日本の商習慣と SAP の対応」の表を見る。', fig=['field', 'guide'],
-    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21] + COURSE22 + COURSE23 + COURSE25 + COURSE26 + COURSE29 + COURSE36
+    cards=['isj', 'zengin', 'taxround', 'bankfee', 'ukeoi', 'gisou']), COURSE13, COURSE14, COURSE15, COURSE17, COURSE18, COURSE21] + COURSE22 + COURSE23 + COURSE25 + COURSE26 + COURSE29 + COURSE36 + COURSE42
 for c in CARDS:
     pt = PATCH3.get(c['id'])
     if pt:
@@ -293,7 +300,7 @@ for c in CARDS:
         c['src'] = c['src'] + [x for x in TABLE_SRC.get(c['id'], []) if x not in c['src']]
 FLOWS = dict(FLOWS); FLOWS['p2m'] = P2M
 ORDER_NOTE = dict(ORDER_NOTE); ORDER_NOTE['p2m'] = P2M_ORDER
-ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34 + MCQ35 + MCQ36 + MCQ38; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
+ORDER = ORDER + ORDER2 + ORDER3 + ORDER5 + ORDER7 + ORDER8 + ORDER10 + ORDER11; MCQ = MCQ + MCQ2 + MCQ3 + MCQ5 + MCQ7 + MCQ8 + MCQ9 + MCQ10 + MCQ11 + MCQ12 + MCQ13 + MCQ14 + MCQ15 + MCQ17 + MCQ18 + MCQ21 + MCQ22 + MCQ22F + MCQ23 + MCQ24 + MCQ25 + MCQ26 + MCQ27 + MCQ28 + MCQ29 + MCQ33 + MCQ34 + MCQ35 + MCQ36 + MCQ38 + MCQ42; PAIRS = PAIRS + PAIRS2 + PAIRS3 + PAIRS5 + PAIRS7 + PAIRS8 + PAIRS10 + PAIRS11
 WHY = WHY + WHY5 + WHY7 + WHY8 + WHY9 + WHY10 + WHY11 + WHY12 + WHY13 + WHY14 + WHY15 + WHY17 + WHY18 + WHY21 + WHY22
 TRACE = dict(TRACE); TRACE.update(TRACE3)
 for k, n in TRACE_NAMES.items(): TRACE[k]['name'] = n
@@ -406,6 +413,9 @@ for t_, k_, en_, m_, cd_, a_, s_, gg_ in CAT41:
 for t_, en_, m_, cd_, s_ in ABBR41:
     assert t_ not in GL, t_
     _gl41(t_, '略語', en_ + '：' + m_, cd_, '技術', s_, '')
+for t_, en_, m_, cd_, s_ in ABBR42:
+    if t_ in GL: GL[t_][5] = list(dict.fromkeys(list(GL[t_][5]) + s_))
+    else: _gl41(t_, '略語', en_ + '：' + m_, cd_, None, s_, '')
 for c_, en_, m_, cd_, n_ in SOBKZ41:
     t_ = '特殊在庫 ' + c_
     assert (t_ in GL) == (not m_), t_
@@ -467,7 +477,7 @@ for g in GL.values():
 GLOSS = sorted(GL.values(), key=lambda g: (['略語', 'トランザクション', 'アプリ', '移動タイプ', 'テーブル', '取引キー', 'BP ロール', '伝票タイプ', '出力タイプ', '区分・カテゴリ', '設定', 'ABAP の命令', 'コマンド', '転記キー', 'メッセージの種類'].index(g[1]), g[0]))
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKED = '2026-12-26'
+CHECKED = '2026-12-29'
 for _d in COURSE:
     if _d['t'] == '拡張と開発': _d['cards'] = _d['cards'] + ['abaplang']
 assert sum('abaplang' in _d['cards'] for _d in COURSE) == 1
@@ -743,6 +753,8 @@ if len(LIDS) != len(LEARN): err.append(('learn ids',))
 for x in LEARN:
     if len(x) != 6 or x[1] not in {k for k, _ in LKIND} or x[2] not in (True, False, None) or not (x[3] and x[4]) or x[5] not in S: err.append(('learn', x[0]))
 DRK = {k for k, _ in DROLES}
+assert set(SKADD42) <= {s_['id'] for s_ in SKILLS}
+for s_ in SKILLS: s_['cards'] = s_['cards'] + [c_ for c_ in SKADD42.get(s_['id'], []) if c_ not in s_['cards']]
 if len({s['id'] for s in SKILLS}) != len(SKILLS): err.append(('sk ids',))
 for s_ in SKILLS:
     if set(s_['w']) != DRK or any(v not in (0, 1, 2) for v in s_['w'].values()) or len(s_['qs']) != 4 or not s_['lead']: err.append(('sk', s_['id']))
@@ -960,6 +972,7 @@ LNOAUTO |= {'clf', 'grcons', 'network', 'ewm'}
 LALIAS.update({'機能場所': 'techobj', '保全計画': 'mplan', 'WBS 要素': 'wbs', 'プロジェクト定義': 'wbs', '有効予算チェック': 'psbudget', 'EWM': 'ewm', '在庫室管理': 'ewm',
   '棚番': 'ewmbin', '倉庫番号': 'ewmbin', '倉庫タスク': 'ewmwt', 'クラスタイプ': 'clf', 'バッチ決定': 'batch', 'バッチ管理': 'batch', 'シリアル番号': 'serial', '銀行取引明細': 'ebs',
   '紛争ケース': 'dispute', '税コード': 'taxcode', '連結単位': 'grcons', '連結グループ': 'grcons', '会社間の消去': 'icelim', 'アーカイブ': 'archive', 'ILM': 'archive'})
+LALIAS.update({k_: v_ for k_, v_ in LALIAS42.items() if k_ not in LALIAS})
 LK = {}
 for c in CARDS:
     if c['id'] in LNOAUTO: continue
